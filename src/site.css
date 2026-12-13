@@ -590,3 +590,7 @@ html{scroll-snap-type:y proximity}
 .trp{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
 @media(max-width:860px){.trt{grid-template-columns:1fr}.trt .trn{grid-column:1;grid-row:auto;margin-top:16px}}
 @media(max-width:700px){.trp{grid-template-columns:1fr!important}}
+.trp{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)!important;grid-template-rows:auto}.trp .g{grid-column:1;grid-row:1}.trp .m{grid-column:2;grid-row:1}
+.trp .m img{object-fit:contain;object-position:center}
+@media(max-width:700px){.trp{grid-template-columns:1fr!important}.trp .g,.trp .m{grid-column:1;grid-row:auto}}
+.trp .m,.trp .m img{background:#0d1015}
