@@ -644,3 +644,12 @@ html{scroll-snap-type:y proximity}
 .gtiles{position:relative}}
 @keyframes gdIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .czl figure{margin:0}
+/* v10 strict tile grid: tag, title and numbers on fixed lines */
+.gtx h3{height:calc(3em * 1.15);min-height:0;overflow:hidden}
+.gn small{min-height:2.6em;max-height:2.6em;overflow:hidden}
+@media(max-width:900px){.gtx h3{height:auto}}
+.gk{white-space:nowrap}
+/* v10 dark-mode safe colours for new sections */
+.czr div{background:#7E1915;color:#fff}
+.epc{color:inherit}.eph span{color:inherit;opacity:.7}
+.epo>div{min-width:66px;flex:none}
