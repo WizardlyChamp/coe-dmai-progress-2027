@@ -63,7 +63,7 @@ hsl = ''.join(f'<figure class="hsl{" on" if i == 0 else ""}" data-cap="{c}">{img
 hero_stats = [('150M+', 'Combined reach'), ('11', 'Major national &amp; international initiatives'), ('160', 'MoUs signed with creators'),
               ('₹5.18L', 'Earned through projects &amp; consultancy'), ('7+', 'Digital products built in-house'), ('5,000+', 'Hours of training delivered')]
 firsts = ['<b>World’s first</b> Creator Marathon: 692 reels in 120 hours', '<b>India’s first</b> Influencer Incubation Program', '<b>Only at CU:</b> India’s first university influencer certification',
-          '<b>Trending</b> on Google and Meta AI, with zero paid media', '<b>Biggest</b> creator gathering in the country: 200+ creators', '<b>₹0 spent:</b> 100+ creators came to Influencia 2.0 unpaid',
+          '<b>Trending</b> on Google and Meta AI, with zero paid media', '<b>Biggest</b> creator gathering in the country: 200+ creators', '<b>₹0 spent:</b> no influencer was paid at Influencia 2.0, Influencia 3.0 or World Influencer Day',
           '<b>First time in India:</b> joint certification with Schbang', '<b>₹5.18L</b> earned through projects and consultancy', '<b>7+</b> digital products built in-house',
           '<b>1.5M+</b> views a month on 7 student pages', '<b>Coming soon:</b> books by the CoE']
 rot = ['Real Events.', 'Real Clients.', 'Real Creators.', 'Real Students.', 'Real Impact.']
@@ -225,8 +225,9 @@ ev.append(f'''<div class="trend" id="cmtrend"><div class="trt rv">{badge('Trendi
 <figure class="rv m" style="--d:2">{img('cmp_meta2', 'Meta AI answer: Chandigarh University hosted India’s first Creator Marathon on 8 September 2026')}<figcaption>Meta AI · inside Instagram</figcaption></figure></div></div>''')
 media = ['IANS', 'PTC Punjabi', 'Ajit Samachar', 'Rozana Spokesman', 'Living India News', 'News State', 'Riyasat News']
 ev.append(f'''<div class="inf3 rv"><figure data-par=".08">{img('inf3_hall', 'Influencia 3.0 audience')}</figure><div class="inf3t">
-<p class="lbl lt">17 November 2026 · Creators’ Resolution &amp; Honour Ceremony</p>{badge('The biggest creator gathering in the country', True)}<h3>Influencia 3.0: 200+ creators. One promise to India.</h3>
+<p class="lbl lt">17 November 2026 · Creators’ Resolution &amp; Honour Ceremony</p>{badge('The biggest creator gathering in the country', True)}{badge('Zero-cost event · no influencer was paid', True)}<h3>Influencia 3.0: 200+ creators. One promise to India.</h3>
 <div class="fst lt">{''.join(f'<div><b>{num(a)}</b><span>{b}</span></div>' for a, b in [('200+', 'creators on one stage'), ('148M+', 'combined reach'), ('135', 'MoUs signed')])}</div>
+<p class="zero lt"><b>₹0</b><span>Zero-cost event. Not a single influencer was paid: 200+ creators came for the CoE.</span></p>
 {oo('Unite India’s creators behind one promise of responsible influence, on the Chandigarh University stage.', '200+ creators with 148M+ combined reach took the Creators’ Sankalp, 135 signed MoUs, and Creator X was launched.', True)}</div></div>
 <div class="g3 inf3c"><div class="card rv pc"><p class="lbl">On the day</p>{ul(['Creator X launched by the chief guest', 'Influencia trophy across eight themes', 'Meta masterclass by Sakshi Golhar', 'Panel: influence that builds a nation', 'Creators’ Sankalp: six promises to India', 'Punjabi folk, dance and live music'])}</div>
 <div class="card rv pc" style="--d:1"><p class="lbl">Chief guest</p><h3>Shri C. R. Paatil</h3><p>Union Minister of Jal Shakti</p><p class="lbl" style="margin-top:18px">Chancellor</p><h3>S. Satnam Singh Sandhu</h3><p>Chancellor, Chandigarh University · Member of Parliament, Rajya Sabha</p><p class="fs">Powered by Omjee Group · Media partner PTC Punjabi</p></div>
@@ -246,9 +247,10 @@ ev.append(f'''<div class="cx rv"><figure>{img('creatorx', 'Creator X launch')}</
 wid = [('Dr. Ishika Karnani', 'Health', 106), ('Pranav Sharma', 'Short films', 231), ('Harsh (Sasta Vlogger)', 'Vlogs', 69.5), ('Kirtika Sharma', 'Lifestyle &amp; travel', 215),
        ('Gandharv Malhotra', 'UGC &amp; lifestyle', 266), ('Vishwas Mahajan', 'Food', 146), ('Harshdeep Singh', 'YouTube', 232), ('Jomedy', 'Comedy', 414), ('Renu Singh Jangra', 'Sports MC', 481)]
 wr = ''.join(f'<div class="wr rv" style="--d:{i%5}"><span><b>{n}</b><small>{c}</small></span><div class="bar"><i style="--w:{f/481*100:.1f}%"></i></div><b>{f:g}K</b></div>' for i, (n, c, f) in enumerate(sorted(wid, key=lambda x: -x[2])))
-ev.append(f'''<div class="wid"><div class="widt rv"><p class="lbl">Online event · 2 December 2026</p><h3 class="h3b">World Influencer Day: creators for change</h3>
+ev.append(f'''<div class="wid"><div class="widt rv"><p class="lbl">Online event · 2 December 2026</p>{badge('Zero-cost event · no influencer was paid')}<h3 class="h3b">World Influencer Day: creators for change</h3>
 <p class="fs">Hosted by Chandigarh University and organised by the CoE, live on Google Meet. “Your feed is someone’s classroom.”</p>
 <div class="fst">{''.join(f'<div><b>{num(a)}</b><span>{b}</span></div>' for a, b in [('10', 'invited creators'), ('14', 'student creators'), ('2.5M+', 'combined reach'), ('2', 'panel discussions')])}</div>
+<p class="zero"><b>₹0</b><span>Zero-cost event. Not a single influencer was paid: 24 creators joined for the cause.</span></p>
 <p class="fs">Panel 1, invited creators: responsible content, ethical AI and “The Influence Dilemma”. Panel 2, student creators: challenges, authenticity and support.</p>
 {oo('Mark World Influencer Day with a national conversation on responsible content.', '24 creators with 2.5M+ combined reach spoke to students live, and 14 student creators joined the stage.')}</div>
 <div class="card pc rv"><p class="lbl">Invited creators by reach</p>{wr}<p class="fs">Also on the panel: Inderr Damie, comedy</p></div></div>''')
