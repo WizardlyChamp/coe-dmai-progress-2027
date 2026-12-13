@@ -96,7 +96,7 @@ gt = [('inf3_hall', 'Events', 'Influencia 3.0: the biggest creator gathering in 
       ('cm_hero', 'Creator Marathon', 'The world’s first Creator Marathon: 5 brands, 5 days, 692 reels', [('692', 'reels in 120 hours'), ('2.14M', 'views, zero paid media')], '#cmtrend'),
       ('cm_shopsy', 'Influencer Incubation Program', 'India’s first university-run influencer incubation program', [('500+', 'IIP registrations'), ('Only', 'CU certifies influencers in India')], '#iip'),
       ('CLIENTS', 'Projects &amp; consultancy', 'Real revenue from real brands, from startups to Swiggy', [('₹5.18L', 'earned through projects &amp; consultancy'), ('9', 'paying clients')], '#clients'),
-      ('p_ripplr', 'Digital products', 'A first in India: college students building software that real businesses use', [('7+', 'products shipped'), ('250+', 'verified creators on Ripplr')], '#built'),
+      ('p_ripplr', 'Digital products', '7+ SaaS tools built inside the CoE, ready to monetise', [('7+', 'SaaS tools built in-house'), ('₹4,999', 'Ripplr campaigns for brands start at')], '#built'),
       ('masterclass', 'Training', 'Globally acclaimed experts, teaching on our campus', [('5,000+', 'hours of training'), ('900+', 'students trained')], '#masterclasses'),
       ('PAGES', 'Digital reach', 'Seven student pages that put CU in every feed', [('1.5M+', 'views every month'), ('10,000+', 'followers')], '#pages'),
       ('felicitated', 'Partnerships', 'The most creator MoUs signed by any university in the world', [('160+', 'creator MoUs'), ('1st', 'joint certification with Schbang in India')], '#schbang')]
