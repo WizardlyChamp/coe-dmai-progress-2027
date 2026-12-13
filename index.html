@@ -664,6 +664,23 @@ html{scroll-snap-type:y proximity}
 .qev .ev{margin-top:12px}
 @media(max-width:1000px){.qev{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.qev{grid-template-columns:1fr}}
+/* v12 cover fills the screen: type scales with screen height, less dead space */
+@media(min-width:901px){
+.hero .hin{padding:clamp(84px,11vh,120px) 0 clamp(64px,8vh,90px);min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+.hin .prt{font-size:min(3.6vw,6.2vh);margin-bottom:min(2.6vh,26px)}
+.hin .h1a{font-size:min(2.9vw,4.6vh)}
+.hin .h1c{font-size:min(6.6vw,11.5vh);margin-top:min(1.6vh,14px)}
+.hero .h1b{font-size:min(2vw,3.4vh);margin-top:min(2vh,18px)}
+.hbtn{margin-top:min(3.4vh,30px)}
+.hstats{margin-top:min(5vh,44px)}
+.hstats div{padding:min(2.4vh,22px) 18px}
+.hstats dd{font-size:min(3.6vw,6.6vh)}
+.hstats dt{font-size:min(1vw,1.75vh);margin-top:min(1.2vh,10px)}}
+@media(min-width:901px){
+.hero .hin{padding-top:clamp(100px,14vh,140px)}
+.hstats dd{font-size:min(2.7vw,6vh)}
+.hstats dt{font-size:clamp(10px,min(.8vw,1.6vh),13px)}}
+@media(max-height:760px){.khint{display:none}}
 </style></head><body><header class="hero" id="top">
 <div class="hbg" aria-hidden="true"><figure class="hsl on" data-cap="Influencia 3.0 · 17 Nov 2026"><img src="img/inf3_hall.jpg" alt="" class=""></figure><figure class="hsl" data-cap="Creator X launch"><img src="img/creatorx.jpg" alt="" class=""></figure><figure class="hsl" data-cap="APEX Ad Sprint · 24-hour hackathon"><img src="img/adsprint.jpg" alt="" class=""></figure><figure class="hsl" data-cap="Creator Marathon · 692 reels"><img src="img/cm_hero.jpg" alt="" class=""></figure><figure class="hsl" data-cap="AI in Action · 100+ students"><img src="img/aiaction.jpg" alt="" class=""></figure><i class="shade"></i><i class="beam b1"></i><i class="beam b2"></i></div>
 <div class="htop"><div class="hlogos"><img src="img/coe.png" alt="Centre of Excellence in Digital Marketing and AI"><span></span><img src="img/cu_logo_dark.png" alt="Chandigarh University"></div>
