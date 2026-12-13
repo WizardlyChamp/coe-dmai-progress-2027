@@ -58,7 +58,7 @@ add = H.append
 
 # ------------------------------------------------------------ HERO (full-bleed, cinematic)
 slides = [('inf3_hall', 'Influencia 3.0 · 17 Nov 2026'), ('creatorx', 'Creator X launch'), ('adsprint', 'APEX Ad Sprint · 24-hour hackathon'),
-          ('cm1', 'Creator Marathon · 692 reels'), ('aiaction', 'AI in Action · 100+ students')]
+          ('cm_hero', 'Creator Marathon · 692 reels'), ('aiaction', 'AI in Action · 100+ students')]
 hsl = ''.join(f'<figure class="hsl{" on" if i == 0 else ""}" data-cap="{c}">{img(n, "", lazy=False)}</figure>' for i, (n, c) in enumerate(slides))
 hero_stats = [('150M+', 'Combined reach'), ('11', 'Major national &amp; international initiatives'), ('160', 'MoUs signed with creators'),
               ('₹5.18L', 'Earned through projects &amp; consultancy'), ('7+', 'Digital products built in-house'), ('5,000+', 'Hours of training delivered')]
@@ -93,7 +93,7 @@ add(f'''<nav class="nav" id="nav" aria-label="Sections menu"><div class="navin">
 
 # ------------------------------------------------------------ GATE: doors open on scroll to reveal achievements
 gt = [('inf3_hall', 'Events', '200+ creators on one stage: the biggest creator gathering in the country', [('200+', 'creators'), ('148M+', 'combined reach')], '#events'),
-      ('cm1', 'World first', 'Never done anywhere in the world: 5 brands, 5 days, 692 reels', [('692', 'reels in 120 hours'), ('2.14M', 'views, zero paid media')], '#cmtrend'),
+      ('cm_hero', 'World first', 'Never done anywhere in the world: 5 brands, 5 days, 692 reels', [('692', 'reels in 120 hours'), ('2.14M', 'views, zero paid media')], '#cmtrend'),
       ('cm_shopsy', 'India first', 'India’s first influencer school inside a university', [('500+', 'IIP registrations'), ('Only', 'CU certifies influencers in India')], '#iip'),
       ('CLIENTS', 'Projects &amp; consultancy', 'Real revenue from real brands, from startups to Swiggy', [('₹5.18L', 'earned through projects &amp; consultancy'), ('9', 'paying clients')], '#clients'),
       ('p_ripplr', 'Digital products', 'Seven products built in-house, used by real people', [('7+', 'products shipped'), ('250+', 'verified creators on Ripplr')], '#built'),
@@ -155,13 +155,13 @@ add(sec('delivered', 'Eight months in numbers', 'Eight months.|Everything delive
 {''.join(f'<div class="rrow"><div class="rt"><span>{a} · {b}</span><b>{v}</b></div><div class="bar"><i style="--w:{max(n/148*100, 3):.1f}%"></i></div></div>' for a, b, n, v in reach)}
 <div class="rfl">{''.join(f'<span>★ {x}</span>' for x in fl)}</div></div>
 <div class="sboard">{sb}</div></div>
-<div class="strip">{''.join(f'<figure class="rv" style="--d:{i}">{img(p)}</figure>' for i, p in enumerate(['adsprint', 'cm1', 'paatil', 'creatorx', 'inf2']))}</div>''', 'dark'))
+<div class="strip">{''.join(f'<figure class="rv" style="--d:{i}">{img(p)}</figure>' for i, p in enumerate(['adsprint', 'cm_hero', 'paatil', 'creatorx', 'inf2']))}</div>''', 'dark'))
 
 # ------------------------------------------------------------ TIMELINE
 tl = [('21 Feb', 'CoE launch', 'India’s first CoE in DM &amp; AI', None), ('21–22 Feb', 'APEX Ad Sprint', 'India’s first 24-hour AI hackathon', 'adsprint'),
       ('28 Mar', 'Content Masterclass', 'Global expert · 80+ students', 'masterclass'), ('15 Apr', 'AI in Action', 'Global expert · 100+ students', 'aiaction'),
       ('17 Apr', 'Influencia 2.0', 'Zero-cost · 100+ creators · 25 MoUs', 'inf2'), ('20 May', 'IIP launch', 'India’s first · 500+ registrations', 'cm_shopsy'),
-      ('Jul', 'MBA – AI for Business', '80+ admissions', 'GRAD'), ('8–12 Sep', 'Creator Marathon', 'World’s first · 692 reels · 2.14M views', 'cm1'),
+      ('Jul', 'MBA – AI for Business', '80+ admissions', 'GRAD'), ('8–12 Sep', 'Creator Marathon', 'World’s first · 692 reels · 2.14M views', 'cm_hero'),
       ('17 Nov', 'Influencia 3.0', 'Biggest creator gathering in the country', 'inf3_hall'), ('17 Nov', 'Creator X', 'Creator Lab + certification', 'creatorx'),
       ('2 Dec', 'World Influencer Day', '24 creators · 2.5M+ combined reach', 'wid')]
 def tthumb(p):
@@ -211,7 +211,7 @@ cm_days = [('Day 1', '8 Sep', 'BBLUNT', 'Salon Secret Hair Colour', 140, 797000)
            ('Day 3', '10 Sep', 'upGrad', 'Rise ₹999 gift voucher', 111, 286000), ('Day 4', '11 Sep', 'Aqualogica', 'Serum and sunscreen', 206, 636600),
            ('Day 5', '12 Sep', 'Charmacy Milano', 'Glow drip, blush drip, lip balm', 102, 87100)]
 cmrows = ''.join(f'<div class="cmr rv" style="--d:{i}"><div class="cml"><span>{a} · {b}</span><b>{c}</b><small>{d} · {r} reels</small></div><div class="bar"><i style="--w:{v/797000*100:.1f}%"></i></div><b class="cmv">{inr(v)}</b></div>'.replace(',', ',') for i, (a, b, c, d, r, v) in enumerate(cm_days))
-ev.append(feat('8–12 September 2026', 'Creator Marathon: five brands in five days', 'Each day had one brand, one product and one brief. Creators collected the product at 11 am, the brief unlocked at 6 pm, and they had 24 hours to make, post and submit a reel.', 'cm1',
+ev.append(feat('8–12 September 2026', 'Creator Marathon: five brands in five days', 'Each day had one brand, one product and one brief. Creators collected the product at 11 am, the brief unlocked at 6 pm, and they had 24 hours to make, post and submit a reel.', 'cm_hero',
                [('692', 'reels submitted'), ('2.14M', 'confirmed views'), ('695', 'creators registered'), ('76', 'finished all five days')],
                '<p class="fs">Built and run by the CoE and Xperiia Digital AI LLP with Apex Institute of Management, on a platform the CoE built itself.</p>' +
                oo('Prove that students can create brand content at real speed and scale, for real brands.', '692 reels and 2.14M confirmed views in 120 hours, with no paid media at all.'),
