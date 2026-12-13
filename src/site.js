@@ -45,6 +45,14 @@ const tl = document.getElementById('tl'), tlf = document.getElementById('tlfill'
 const six = document.getElementById('six'), sixf = document.getElementById('sixf'), s6 = six ? [...six.querySelectorAll('.s6')] : [];
 const dots = [...document.querySelectorAll('.dots a')];
 const dsecs = dots.map(a => document.querySelector(a.getAttribute('href')));
+const gate = document.getElementById('gate'), wide = matchMedia('(min-width: 901px)');
+if (gate) {
+  if (reduce) gate.style.cssText = '--gd:1;--go:1;--gp:1';
+  const gio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !wide.matches) { gate.classList.add('open'); gate.querySelectorAll('.cnt').forEach(runCount); } }), {threshold: .25});
+  gio.observe(gate);
+  let gc = false;
+  addEventListener('scroll', () => { if (!gc && wide.matches && gate.style.getPropertyValue('--gp') > .05) { gc = true; gate.querySelectorAll('.cnt').forEach(runCount); } }, {passive: true});
+}
 let active = null, dact = null, ticking = false;
 const navEl = document.getElementById('nav'), heroEl = document.getElementById('top');
 const frame = () => {
@@ -70,6 +78,13 @@ const frame = () => {
     const k = parseFloat(el.dataset.par), c = (r.top + r.height / 2 - h / 2);
     const t = el.querySelector('img') || el;
     t.style.transform = `translateY(${(-c * k).toFixed(1)}px)`;
+  }
+  if (gate && wide.matches) {
+    const r = gate.getBoundingClientRect(), p = Math.max(0, Math.min(1, -r.top / (r.height - h)));
+    const cl = v => Math.max(0, Math.min(1, v)), ez = v => 1 - (1 - v) ** 3;
+    const q = cl(p / .36); gate.style.setProperty('--gd', (q < .5 ? 4 * q ** 3 : 1 - (-2 * q + 2) ** 3 / 2).toFixed(4));
+    gate.style.setProperty('--go', cl((p - .1) / .16).toFixed(4));
+    gate.style.setProperty('--gp', cl((p - .18) / .6).toFixed(4));
   }
   if (tl) { const r = tl.getBoundingClientRect(); tlf.style.height = Math.max(0, Math.min(1, (h * .6 - r.top) / r.height)) * 100 + '%'; }
   if (six) {
@@ -123,7 +138,7 @@ score();
 
 /* presenting: arrow keys / page keys move section by section */
 {
-  const stops = [...document.querySelectorAll('header.hero,section.band,footer.foot')];
+  const stops = [...document.querySelectorAll('header.hero,section.gate,section.band,footer.foot')];
   const navH = 67;
   const go = dir => {
     const h = innerHeight, y = scrollY;

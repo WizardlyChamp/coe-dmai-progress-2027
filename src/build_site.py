@@ -60,30 +60,59 @@ add = H.append
 slides = [('inf3_hall', 'Influencia 3.0 · 17 Nov 2026'), ('creatorx', 'Creator X launch'), ('adsprint', 'APEX Ad Sprint · 24-hour hackathon'),
           ('cm1', 'Creator Marathon · 692 reels'), ('aiaction', 'AI in Action · 100+ students')]
 hsl = ''.join(f'<figure class="hsl{" on" if i == 0 else ""}" data-cap="{c}">{img(n, "", lazy=False)}</figure>' for i, (n, c) in enumerate(slides))
-hero_stats = [('150M+', 'Audience reached by our flagship events'), ('11', 'Major initiatives delivered'), ('160', 'MoUs signed with creators'), ('₹5.18L', 'Client work from 9 clients')]
+hero_stats = [('150M+', 'Combined reach'), ('11', 'Major national &amp; international initiatives'), ('160', 'MoUs signed with creators'),
+              ('₹5.18L', 'Earned by students on live client work'), ('7+', 'Digital products built in-house'), ('5,000+', 'Hours of training delivered')]
+firsts = ['World’s first Creator Marathon', 'India’s first Influencer Incubation Program', 'India’s first university influencer certification', 'Trending on Google and Meta AI',
+          'Biggest creator gathering in the country', 'Zero-cost Influencia 2.0: no influencer was paid', 'First-ever joint certification with Schbang', '2.14M reel views in 120 hours',
+          '7 student pages · 1.5M+ views a month', 'Upcoming books by the CoE']
 rot = ['Real Events.', 'Real Clients.', 'Real Creators.', 'Real Students.', 'Real Impact.']
 add(f'''<header class="hero" id="top">
 <div class="hbg" aria-hidden="true">{hsl}<i class="shade"></i><i class="beam b1"></i><i class="beam b2"></i></div>
 <div class="htop"><div class="hlogos"><img src="img/coe.png" alt="Centre of Excellence in Digital Marketing and AI"><span></span><img src="img/cu_logo_dark.png" alt="Chandigarh University"></div>
 <p class="hcount"><b id="hn">01</b> / {len(slides):02d}<i><em id="hbar"></em></i><span id="hcap">{slides[0][1]}</span></p></div>
 <div class="wrap hin">
-<p class="eyb">Progress report · February to December 2026 · Roadmap 2027</p>
-<p class="phr"><span>Eight months.</span> <span>Eleven initiatives.</span> <span class="hl">One mission.</span></p>
-<h1><span class="h1a">India’s First Centre of Excellence in Digital Marketing &amp; AI.</span>
-<span class="h1b">Built On <span class="rot" aria-hidden="true">{''.join(f'<span{" class=on" if i == 0 else ""}>{w}</span>' for i, w in enumerate(rot))}</span><span class="sr">Real events, clients, creators and students.</span></span></h1>
-<p class="lead"><b>Chandigarh University · Apex Institute of Management.</b> What eight months of events, programmes, client work and digital reach delivered, and the plan that takes the CoE into 2027.</p>
-<div class="hbtn"><a class="btn red" href="#pillars">Begin <span>↓</span></a><a class="btn ghost" href="#goals">See the 2027 roadmap <span>→</span></a></div>
+<h1><span class="h1a">India’s First</span>
+<span class="h1c">Centre of Excellence in Digital&nbsp;Marketing&nbsp;&amp;&nbsp;AI</span></h1>
+<p class="prt"><span>Progress Report 2026</span><i></i><span>Roadmap 2027</span></p>
+<p class="h1b">Built On <span class="rot" aria-hidden="true">{''.join(f'<span{" class=on" if i == 0 else ""}>{w}</span>' for i, w in enumerate(rot))}</span><span class="sr">Real events, clients, creators and students.</span></p>
+<div class="hbtn"><a class="btn red" href="#gate">Open the achievements <span>↓</span></a><a class="btn ghost" href="#goals">See the 2027 roadmap <span>→</span></a></div>
 <dl class="hstats">{''.join(f'<div><dd>{num(a)}</dd><dt>{b}</dt></div>' for a, b in hero_stats)}</dl>
 </div>
+<div class="tick" aria-label="Firsts and highlights"><div class="tk">{''.join(f'<span>{x}</span>' for x in firsts * 2)}</div></div>
 <p class="khint" aria-hidden="true">Presenting? <kbd>↑</kbd><kbd>↓</kbd> sections</p>
-<a class="cue" href="#pillars" aria-label="Scroll to the first section"><i></i></a>
+<a class="cue" href="#gate" aria-label="Scroll to the first section"><i></i></a>
 </header>''')
 
 # ------------------------------------------------------------ NAV
-navs = [('pillars', 'Who we are'), ('delivered', 'Delivered'), ('timeline', 'Timeline'), ('events', 'Events'), ('clients', 'Clients'), ('pages', 'Student pages'),
+navs = [('gate', 'Highlights'), ('pillars', 'Who we are'), ('delivered', 'Delivered'), ('timeline', 'Timeline'), ('events', 'Events'), ('clients', 'Clients'), ('built', 'Products built'), ('pages', 'Student pages'),
         ('goals', '2027 goals'), ('schbang', 'Schbang'), ('products', 'Products'), ('board', 'Advisory Board'), ('council', 'Council'), ('mous', 'MoUs'), ('magazine', 'Magazine'), ('calendar', '2027 events'), ('march', 'By March')]
 add(f'''<nav class="nav" id="nav" aria-label="Sections menu"><div class="navin"><a href="#top" class="nl"><img src="img/coe_d.png" alt="CoE"></a>
 <div class="links scroll">{''.join(f'<a href="#{a}">{b}</a>' for a, b in navs)}</div><img src="img/cu_real.png" alt="Chandigarh University" class="cu"></div><div class="prog" id="prog"></div></nav>''')
+
+
+# ------------------------------------------------------------ GATE: doors open on scroll to reveal achievements
+gt = [('inf3_hall', 'Events', 'The biggest creator gathering in the country', [('200+', 'creators on one stage'), ('148M+', 'combined reach')], '#events'),
+      ('cm1', 'World first', 'The world’s first Creator Marathon', [('692', 'reels in 120 hours'), ('2.14M', 'views · trending on Google and Meta AI')], '#cmtrend'),
+      ('cm_shopsy', 'IIP', 'India’s first Influencer Incubation Program', [('500+', 'registrations'), ('1st', 'university influencer certification in India')], '#iip'),
+      ('CLIENTS', 'Projects &amp; consultancy', 'Real clients. Real revenue.', [('₹5.18L', 'earned by students on live client work'), ('9', 'clients, from startups to Swiggy')], '#clients'),
+      ('p_ripplr', 'Digital products', '7+ products built in-house', [('7+', 'digital products'), ('250+', 'verified creators on Ripplr')], '#built'),
+      ('masterclass', 'Training', 'Globally acclaimed experts on campus', [('5,000+', 'hours of training'), ('900+', 'students trained or engaged')], '#masterclasses'),
+      ('PAGES', 'Digital reach', 'Seven student pages, one engine', [('1.5M+', 'views a month'), ('7', 'pages run by the CoE')], '#pages'),
+      ('felicitated', 'Partnerships', 'Creators, brands and Schbang', [('160', 'MoUs signed with creators'), ('1st', 'joint certification with Schbang in India')], '#schbang')]
+def gvis(k):
+    if k == 'CLIENTS':
+        return '<div class="gv red"><div class="glg">' + ''.join(f'<img src="img/{p}" alt="">' for p in ['millipixel.png', 'skilllab.png', 'yellowstone.png', 'b_swiggy.png']) + '</div></div>'
+    if k == 'PAGES':
+        return '<div class="gv red"><div class="gav">' + ''.join(f'<img src="img/av_{a}.png" alt="">' for a in ['coe', 'zindagi', 'ladlee', 'litti', 'iip', 'upvibes', 'south']) + '</div></div>'
+    return f'<div class="gv">{img(k)}</div>'
+gtiles = ''.join(f'<a class="gt" href="{h}" style="--d:{i}">{gvis(v)}<div class="gtx"><span class="gk">{k}</span><h3>{t}</h3><div class="gn">' + ''.join(f'<div><b>{num(a)}</b><small>{b}</small></div>' for a, b in st) + '</div></div></a>' for i, (v, k, t, st, h) in enumerate(gt))
+add(f"""<section class="gate" id="gate" aria-label="Achievements at a glance"><div class="gstick">
+<div class="ginner"><p class="glbl">Eight months · February to December 2026</p><h2 class="gh">Eight months of <em>firsts.</em></h2>
+<div class="gtiles">{gtiles}</div></div>
+<div class="door dl" aria-hidden="true"><div class="dpan"><i></i><i></i></div><div class="dtxt"><small>Centre of Excellence</small><b>Eight</b></div><span class="knob"></span></div>
+<div class="door dr" aria-hidden="true"><div class="dpan"><i></i><i></i></div><div class="dtxt"><small>Digital Marketing &amp; AI</small><b>months</b></div><span class="knob"></span></div>
+<div class="gseal" aria-hidden="true"><img src="img/coe.png" alt=""><span>Scroll to open</span></div>
+</div></section>""")
 
 # ------------------------------------------------------------ PARTS
 parts = [('What we delivered', 'Eleven initiatives in eight months: flagship events, learning sessions and two new programmes.', '#delivered'),
@@ -105,22 +134,24 @@ add(sec('pillars', 'CoE framework', 'Four pillars.|One closed loop.', 'Research 
 <div class="g3 parts">{''.join(f'<a class="part rv" style="--d:{i}" href="{h}"><span class="pn">Part {i+1}</span><h3>{t}</h3><p>{d}</p></a>' for i, (t, d, h) in enumerate(parts))}</div>'''))
 
 # ------------------------------------------------------------ DELIVERED (dark)
-reach = [('Influencia 3.0', 'creator followers', 148, '148M+'), ('World Influencer Day', 'followers', 2.5, '2.5M+'), ('Creator Marathon', 'reel views', 2.14, '2.14M')]
-tiles = [('cal', '11', 'major initiatives delivered'), ('users', '900+', 'students trained or engaged'), ('hand', '160', 'MoUs signed with creators'),
-         ('rupee', '₹5.18L', 'client work from 9 clients'), ('phone', '1.5M+', 'monthly views on our student pages'), ('grad', '80+', 'MBA – AI for Business admissions')]
-add(sec('delivered', 'Eight months in numbers', 'Eight months.|Everything delivered.', 'From the February launch to December 2026, every planned initiative was delivered.',
-        f'''<div class="dgrid"><div class="reach rv"><p class="lbl lt">Combined event reach</p><div class="big">{num('150M+')}</div><p>audience reached by our flagship events</p>
+reach = [('Influencia 3.0', 'combined reach', 148, '148M+'), ('World Influencer Day', 'combined reach', 2.5, '2.5M+'), ('Creator Marathon', 'reel views', 2.14, '2.14M')]
+tiles = [('cal', '11', 'major national and international initiatives'), ('users', '900+', 'students trained or engaged'), ('hand', '160', 'MoUs signed with creators'),
+         ('rupee', '₹5.18L', 'earned by students on live client work'), ('cpu', '7+', 'digital products built in-house'), ('grad', '5,000+', 'hours of training delivered'),
+         ('phone', '1.5M+', 'monthly views on our student pages'), ('spark', '692', 'reels made in 120 hours'), ('globe', '2.14M', 'confirmed reel views, zero paid media'),
+         ('mic', '200+', 'creators on one stage at Influencia 3.0'), ('award', '500+', 'IIP registrations'), ('school', '80+', 'MBA – AI for Business admissions')]
+add(sec('delivered', 'Eight months in numbers', 'Eight months.|Everything delivered.', 'From the February launch to December 2026: world firsts, India firsts and every planned initiative delivered.',
+        f'''<div class="dgrid"><div class="reach rv"><p class="lbl lt">Combined reach</p><div class="big">{num('150M+')}</div><p>audience reached by our flagship events</p>
 {''.join(f'<div class="rrow"><div class="rt"><span>{a} · {b}</span><b>{v}</b></div><div class="bar"><i style="--w:{max(n/148*100, 3):.1f}%"></i></div></div>' for a, b, n, v in reach)}</div>
 <div class="g3 tiles">{''.join(f'<div class="tile rv" style="--d:{i}">{ic(c)}<b>{num(n)}</b><span>{l}</span></div>' for i, (c, n, l) in enumerate(tiles))}</div></div>
 <div class="strip">{''.join(f'<figure class="rv" style="--d:{i}">{img(p)}</figure>' for i, p in enumerate(['adsprint', 'cm1', 'paatil', 'creatorx', 'inf2']))}</div>''', 'dark'))
 
 # ------------------------------------------------------------ TIMELINE
-tl = [('21 Feb', 'CoE launch', 'India’s first CoE in DM &amp; AI', None), ('21–22 Feb', 'APEX Ad Sprint', '24-hour AI hackathon', 'adsprint'),
-      ('28 Mar', 'Content Masterclass', '80+ students trained', 'masterclass'), ('15 Apr', 'AI in Action', '100+ students trained', 'aiaction'),
-      ('17 Apr', 'Influencia 2.0', '100+ creators · 25 MoUs', 'inf2'), ('20 May', 'IIP launch', '500+ registrations', 'cm_shopsy'),
-      ('Jul', 'MBA – AI for Business', '80+ admissions', 'GRAD'), ('8–12 Sep', 'Creator Marathon', '692 reels · 2.14M views', 'cm1'),
-      ('17 Nov', 'Influencia 3.0', '200+ creators · 135 MoUs', 'inf3_hall'), ('17 Nov', 'Creator X', 'Creator Lab + certification', 'creatorx'),
-      ('2 Dec', 'World Influencer Day', '24 creators · 2.5M+ followers', 'wid')]
+tl = [('21 Feb', 'CoE launch', 'India’s first CoE in DM &amp; AI', None), ('21–22 Feb', 'APEX Ad Sprint', 'India’s first 24-hour AI hackathon', 'adsprint'),
+      ('28 Mar', 'Content Masterclass', 'Global expert · 80+ students', 'masterclass'), ('15 Apr', 'AI in Action', 'Global expert · 100+ students', 'aiaction'),
+      ('17 Apr', 'Influencia 2.0', 'Zero-cost · 100+ creators · 25 MoUs', 'inf2'), ('20 May', 'IIP launch', 'India’s first · 500+ registrations', 'cm_shopsy'),
+      ('Jul', 'MBA – AI for Business', '80+ admissions', 'GRAD'), ('8–12 Sep', 'Creator Marathon', 'World’s first · 692 reels · 2.14M views', 'cm1'),
+      ('17 Nov', 'Influencia 3.0', 'Biggest creator gathering in the country', 'inf3_hall'), ('17 Nov', 'Creator X', 'Creator Lab + certification', 'creatorx'),
+      ('2 Dec', 'World Influencer Day', '24 creators · 2.5M+ combined reach', 'wid')]
 def tthumb(p):
     if p is None: return '<div class="tth red"><img src="img/coe.png" alt="CoE logo" class="lgo"></div>'
     if p == 'GRAD': return f'<div class="tth red">{ic("grad")}</div>'
@@ -130,38 +161,62 @@ add(sec('timeline', 'February to December 2026', 'Eleven initiatives.|All delive
             f'<div class="ti rv {"r" if i % 2 else "l"}"><span class="dot"></span><div class="tc">{tthumb(p)}<div><span class="td">{d}</span><h3>{t}</h3><p>{s}</p></div></div></div>' for i, (d, t, s, p) in enumerate(tl)) + '</div>'))
 
 # ------------------------------------------------------------ EVENTS
-def feat(label, title, sub, photo, stats, body, rev=False, cls=''):
+def badge(t, lt=False): return f'<p class="first{" lt" if lt else ""}"><span>★</span>{t}</p>'
+def oo(obj, out, lt=False): return f'<div class="oo{" lt" if lt else ""}"><div><small>Objective</small><p>{obj}</p></div><div><small>Outcome</small><p>{out}</p></div></div>'
+def feat(label, title, sub, photo, stats, body, rev=False, cls='', bd='', id_=''):
     st = ''.join(f'<div><b>{num(a)}</b><span>{b}</span></div>' for a, b in stats)
-    return f'''<div class="feat {"rev" if rev else ""} {cls}"><figure class="fimg rv" data-par=".05">{img(photo, title)}</figure>
-<div class="ftxt rv"><p class="lbl">{label}</p><h3 class="h3b">{title}</h3><p class="fs">{sub}</p><div class="fst">{st}</div>{body}</div></div>'''
+    return f'''<div class="feat {"rev" if rev else ""} {cls}"{f' id="{id_}"' if id_ else ''}><figure class="fimg rv" data-par=".05">{img(photo, title)}</figure>
+<div class="ftxt rv"><p class="lbl">{label}</p>{bd}<h3 class="h3b">{title}</h3><p class="fs">{sub}</p><div class="fst">{st}</div>{body}</div></div>'''
 ul = lambda xs: '<ul>' + ''.join(f'<li>{x}</li>' for x in xs) + '</ul>'
 ev = []
-ev.append(feat('21–22 February 2026', 'APEX Ad Sprint: a 24-hour AI marketing hackathon', 'Billed as India’s first 24-hour agentic-AI-driven digital marketing hackathon, held during AI Fest and InnovFest on the day the CoE launched.', 'adsprint',
+ev.append(feat('21–22 February 2026', 'APEX Ad Sprint: a 24-hour AI marketing hackathon', 'Held during AI Fest and InnovFest, on the day the CoE launched.', 'adsprint',
                [('₹1 Cr', 'worth of certifications'), ('₹3L', 'cash prizes')],
-               ul(['Students built, ran and optimised real campaigns in an AI-powered simulation (SimBound).', 'Real problem statements from startups and industry partners.']) + '<p class="next"><b>Next:</b> AdSprint 2.0 returns in February 2027 on AdVerse, our own ad simulation platform.</p>'))
-sess = [('masterclass', '28 March 2026', 'Masterclass: Content Marketing', '80+', 'Ojasvi Barotia (BEXO Technologies) and creator Dhruv', 'Content strategy, storytelling and formats.'),
-        ('aiaction', '15 April 2026', 'AI in Action: Design to Deployment', '100+', 'Shayak Mazumder, Founder, Adya.ai', 'How AI agents are built and taken to real-world deployment.')]
-ev.append('<div class="g2 sess">' + ''.join(f'<article class="card rv" style="--d:{i}"><div class="si">{img(p, t)}</div><div class="pc"><p class="lbl">{d}</p><h3>{t}</h3><p class="bign">{num(n)} <small>students trained</small></p><p><b>{w}</b></p><p>{x}</p></div></article>' for i, (p, d, t, n, w, x) in enumerate(sess)) + '</div>')
+               ul(['Students built, ran and optimised real campaigns in an AI-powered simulation (SimBound).', 'Real problem statements from startups and industry partners.']) +
+               oo('Let students run real ad campaigns with AI, under real time pressure, on day one of the CoE.', 'Student teams planned, launched and optimised live-style campaigns in 24 hours, judged on real results.') +
+               '<p class="next"><b>Next:</b> AdSprint 2.0 returns in February 2027 on AdVerse, our own ad simulation platform.</p>', bd=badge('India’s first 24-hour agentic-AI marketing hackathon')))
+sess = [('masterclass', '28 March 2026', 'Masterclass: Content Marketing', '80+', 'Ojasvi Barotia', 'BEXO Technologies, with creator Dhruv', 'Content strategy, storytelling and formats that win attention.',
+         'Teach students how professional content is planned, written and shot.', 'Every student left with a content plan and formats they could post the same week.'),
+        ('aiaction', '15 April 2026', 'AI in Action: Design to Deployment', '100+', 'Shayak Mazumder', 'Founder, Adya.ai', 'How AI agents are designed, built and taken to real-world deployment.',
+         'Show students how AI products move from an idea to a live deployment.', 'Students mapped real AI use cases for marketing and business, guided by a founder who ships them.')]
+ev.append(f'''<div class="mch rv" id="masterclasses">{badge('Two masterclasses by globally acclaimed experts')}<h3 class="h3b">Learning from the people who do it best</h3>
+<div class="mcn"><div><b>{num('2')}</b><span>masterclasses</span></div><div><b>{num('180+')}</b><span>students trained</span></div><div><b>{num('2')}</b><span>industry leaders on campus</span></div></div></div>''')
+ev.append('<div class="g2 sess">' + ''.join(f'<article class="card rv" style="--d:{i}"><div class="si">{img(p, t)}</div><div class="pc"><p class="lbl">{d}</p><h3>{t}</h3><p class="bign">{num(n)} <small>students trained</small></p><p class="exp"><small>Globally acclaimed expert</small><b>{w}</b><span>{w2}</span></p><p>{x}</p>{oo(o1, o2)}</div></article>' for i, (p, d, t, n, w, w2, x, o1, o2) in enumerate(sess)) + '</div>')
 ev.append(feat('17 April 2026', 'Influencia 2.0: honouring influencers', 'Chief guest Mr. Anurag Dixit, Senior Editor and Anchor, News Nation. Featured: Munish Sahni, Sam Narula, Nischay Ralhan and Dr. Vegaas Singh.', 'inf2',
                [('25', 'MoUs signed with creators'), ('100+', 'creators participated')],
-               ul(['Masterclass, award ceremony and panel discussion', 'MoU signing with self-built influencers', 'Influencer Arena with an AI Makeup Studio and AI Creator Zone']), rev=True))
-progs = [('cm_shopsy', '20 May 2026', 'Influencer Incubation Program', '500+', 'registrations from students and faculty', ['Grows potential influencers: scripting, shooting, growth and brand deals.', 'Free Profile Lab audit scores any Instagram profile out of 100.', 'IIP talent ran two paid Swiggy campaigns.']),
-         ('GRAD', 'July 2026', 'MBA – AI for Business', '80+', 'admissions in the first intake', ['A new specialisation at Apex Institute of Management that integrates AI into business strategy.', 'First intake joined for the 2026–27 session.', 'Students work on CoE live projects alongside their coursework.'])]
-ev.append('<h3 class="h3b rv mid">Two programmes that build talent</h3><div class="g2 sess">' + ''.join(
+               ul(['Masterclass, award ceremony and panel discussion', 'MoU signing with self-built influencers', 'Influencer Arena with an AI Makeup Studio and AI Creator Zone']) +
+               '<p class="zero"><b>₹0</b><span>Zero-cost event. Not a single influencer was paid to come: 100+ creators came for the CoE.</span></p>' +
+               oo('Bring self-built creators to campus and turn the relationship into signed partnerships.', '25 creators signed MoUs with the CoE, and the format grew into Influencia 3.0.'), rev=True, bd=badge('Zero-cost event · no influencer was paid to attend')))
+progs = [('cm_shopsy', '20 May 2026', 'Influencer Incubation Program', '500+', 'registrations from students and faculty', ['Grows potential influencers: scripting, shooting, growth and brand deals.', 'IIP students promote CU events, admissions and campus life on Instagram and YouTube, creating content for the university every week.', 'Free Profile Lab audit scores any Instagram profile out of 100.', 'IIP talent ran two paid Swiggy campaigns.'],
+          badge('India’s first Influencer Incubation Program') + badge('India’s first influencer certification by a university, only at Chandigarh University'),
+          oo('Turn students into skilled, ethical creators who can earn from brand work.', '500+ registrations, a certified creator pool, and a student content engine that promotes CU every day.')),
+         ('GRAD', 'July 2026', 'MBA – AI for Business', '80+', 'admissions in the first intake', ['A new specialisation at Apex Institute of Management that integrates AI into business strategy.', 'First intake joined for the 2026–27 session.', 'Students work on CoE live projects alongside their coursework.'],
+          badge('New specialisation at Apex Institute of Management'),
+          oo('Give MBA students AI skills that employers now ask for.', '80+ admissions in the first intake, with CoE live projects built into the course.'))]
+ev.append('<h3 class="h3b rv mid" id="iip">Two programmes that build talent</h3><div class="g2 sess">' + ''.join(
     f'<article class="card rv" style="--d:{i}">' + (f'<div class="si">{img(p, t)}</div>' if p != 'GRAD' else f'<div class="si red">{ic("grad")}</div>') +
-    f'<div class="pc"><p class="lbl">{d}</p><h3>{t}</h3><p class="bign">{num(n)} <small>{l}</small></p>{ul(x)}</div></article>' for i, (p, d, t, n, l, x) in enumerate(progs)) + '</div>')
+    f'<div class="pc"><p class="lbl">{d}</p>{bd}<h3>{t}</h3><p class="bign">{num(n)} <small>{l}</small></p>{ul(x)}{o}</div></article>' for i, (p, d, t, n, l, x, bd, o) in enumerate(progs)) + '</div>')
 cm_days = [('Day 1', '8 Sep', 'BBLUNT', 'Salon Secret Hair Colour', 140, 797000), ('Day 2', '9 Sep', 'Shopsy', 'Perfume, face wash, ubtan', 133, 333500),
            ('Day 3', '10 Sep', 'upGrad', 'Rise ₹999 gift voucher', 111, 286000), ('Day 4', '11 Sep', 'Aqualogica', 'Serum and sunscreen', 206, 636600),
            ('Day 5', '12 Sep', 'Charmacy Milano', 'Glow drip, blush drip, lip balm', 102, 87100)]
 cmrows = ''.join(f'<div class="cmr rv" style="--d:{i}"><div class="cml"><span>{a} · {b}</span><b>{c}</b><small>{d} · {r} reels</small></div><div class="bar"><i style="--w:{v/797000*100:.1f}%"></i></div><b class="cmv">{inr(v)}</b></div>'.replace(',', ',') for i, (a, b, c, d, r, v) in enumerate(cm_days))
 ev.append(feat('8–12 September 2026', 'Creator Marathon: five brands in five days', 'Each day had one brand, one product and one brief. Creators collected the product at 11 am, the brief unlocked at 6 pm, and they had 24 hours to make, post and submit a reel.', 'cm1',
                [('692', 'reels submitted'), ('2.14M', 'confirmed views'), ('695', 'creators registered'), ('76', 'finished all five days')],
-               '<p class="fs">Built and run by the CoE and Xperiia Digital AI LLP with Apex Institute of Management, on a platform the CoE built itself.</p>'))
+               '<p class="fs">Built and run by the CoE and Xperiia Digital AI LLP with Apex Institute of Management, on a platform the CoE built itself.</p>' +
+               oo('Prove that students can create brand content at real speed and scale, for real brands.', '692 reels and 2.14M confirmed views in 120 hours, with no paid media at all.'),
+               bd=badge('World’s first Creator Marathon · never done before anywhere in the world')))
 ev.append(f'<div class="card cmbox rv"><p class="lbl">Views by brand day · 1,315 product units sent · 24,489 likes</p>{cmrows}</div>')
+cmf = [('Page 1', 'on Google for 4 of 4 search wordings'), ('0', 'press releases or paid placements'), ('629', 'verified #ChandigarhUniversity mentions'), ('40', 'reels in the peak hour'), ('255', 'students published reels'), ('47', 'departments took part')]
+ev.append(f'''<div class="trend" id="cmtrend"><div class="trt rv">{badge('Trending on Google and Meta AI', True)}<h3>The Creator Marathon is now an answer, not just an event.</h3>
+<p>Ask Google or Meta AI inside Instagram about a creator marathon, and they describe ours. It ranks ahead of the Chandigarh Marathon running event, without a single paid placement.</p>
+<div class="trn">{''.join(f'<div><b>{num(a)}</b><span>{b}</span></div>' for a, b in cmf)}</div></div>
+<div class="trp"><figure class="rv" style="--d:1">{img('cm_google', 'Google AI Overview describing the Creator Marathon')}<figcaption>Google · AI Overview</figcaption></figure>
+<figure class="rv" style="--d:2">{img('cm_meta', 'Meta AI answer describing the Creator Marathon')}<figcaption>Meta AI · inside Instagram</figcaption></figure>
+<figure class="rv wide" style="--d:3">{img('cm_metagrid', 'Creator Marathon reels surfaced by Meta AI')}<figcaption>Meta AI surfaces the marathon reels</figcaption></figure></div></div>''')
 media = ['IANS', 'PTC Punjabi', 'Ajit Samachar', 'Rozana Spokesman', 'Living India News', 'News State', 'Riyasat News']
 ev.append(f'''<div class="inf3 rv"><figure data-par=".08">{img('inf3_hall', 'Influencia 3.0 audience')}</figure><div class="inf3t">
-<p class="lbl lt">17 November 2026 · Creators’ Resolution &amp; Honour Ceremony</p><h3>Influencia 3.0: 200+ creators. One promise to India.</h3>
-<div class="fst lt">{''.join(f'<div><b>{num(a)}</b><span>{b}</span></div>' for a, b in [('200+', 'creators on one stage'), ('148M+', 'followers and subscribers'), ('135', 'MoUs signed')])}</div></div></div>
+<p class="lbl lt">17 November 2026 · Creators’ Resolution &amp; Honour Ceremony</p>{badge('The biggest creator gathering in the country', True)}<h3>Influencia 3.0: 200+ creators. One promise to India.</h3>
+<div class="fst lt">{''.join(f'<div><b>{num(a)}</b><span>{b}</span></div>' for a, b in [('200+', 'creators on one stage'), ('148M+', 'combined reach'), ('135', 'MoUs signed')])}</div>
+{oo('Unite India’s creators behind one promise of responsible influence, on the Chandigarh University stage.', '200+ creators with 148M+ combined reach took the Creators’ Sankalp, 135 signed MoUs, and Creator X was launched.', True)}</div></div>
 <div class="g3 inf3c"><div class="card rv pc"><p class="lbl">On the day</p>{ul(['Creator X launched by the chief guest', 'Influencia trophy across eight themes', 'Meta masterclass by Sakshi Golhar', 'Panel: influence that builds a nation', 'Creators’ Sankalp: six promises to India', 'Punjabi folk, dance and live music'])}</div>
 <div class="card rv pc" style="--d:1"><p class="lbl">Chief guest</p><h3>Shri C. R. Paatil</h3><p>Union Minister of Jal Shakti</p><p class="lbl" style="margin-top:18px">Chancellor</p><h3>S. Satnam Singh Sandhu</h3><p>Chancellor, Chandigarh University · Member of Parliament, Rajya Sabha</p><p class="fs">Powered by Omjee Group · Media partner PTC Punjabi</p></div>
 <div class="card rv pc" style="--d:2"><p class="lbl">In the news</p><div class="chips">{''.join(f'<span>{m}</span>' for m in media)}</div></div></div>''')
@@ -175,16 +230,18 @@ ev.append(f'''<div class="galw rv"><div class="galh"><h3 class="h3b">Influencia 
 <div class="gal" id="gal">{''.join(f'<figure>{img(p, c)}<figcaption>{c}</figcaption></figure>' for p, c in gal)}</div></div>''')
 ev.append(f'''<div class="cx rv"><figure>{img('creatorx', 'Creator X launch')}</figure><div class="cxt"><p class="lbl lt">Launched 17 November 2026</p><h3>Creator X</h3><p class="cq">“Create responsibly. Influence meaningfully.”</p>
 <p>The CoE’s umbrella initiative for creators, unveiled on stage at Influencia 3.0 by Shri C. R. Paatil and S. Satnam Singh Sandhu.</p>
+{oo('Give student creators one home for tools, studio support and certification.', 'An AI-powered Creator Lab and a certification track, launched in front of 200+ creators.', True)}
 <div class="cxl"><div>{ic('cpu')}<b>AI-Powered Creator Lab</b><span>Tools and studio support for student creators</span></div><div>{ic('award')}<b>Certification Program</b><span>Influencer Marketing &amp; Content Creation</span></div></div></div></div>''')
 wid = [('Dr. Ishika Karnani', 'Health', 106), ('Pranav Sharma', 'Short films', 231), ('Harsh (Sasta Vlogger)', 'Vlogs', 69.5), ('Kirtika Sharma', 'Lifestyle &amp; travel', 215),
        ('Gandharv Malhotra', 'UGC &amp; lifestyle', 266), ('Vishwas Mahajan', 'Food', 146), ('Harshdeep Singh', 'YouTube', 232), ('Jomedy', 'Comedy', 414), ('Renu Singh Jangra', 'Sports MC', 481)]
 wr = ''.join(f'<div class="wr rv" style="--d:{i%5}"><span><b>{n}</b><small>{c}</small></span><div class="bar"><i style="--w:{f/481*100:.1f}%"></i></div><b>{f:g}K</b></div>' for i, (n, c, f) in enumerate(sorted(wid, key=lambda x: -x[2])))
 ev.append(f'''<div class="wid"><div class="widt rv"><p class="lbl">Online event · 2 December 2026</p><h3 class="h3b">World Influencer Day: creators for change</h3>
 <p class="fs">Hosted by Chandigarh University and organised by the CoE, live on Google Meet. “Your feed is someone’s classroom.”</p>
-<div class="fst">{''.join(f'<div><b>{num(a)}</b><span>{b}</span></div>' for a, b in [('10', 'invited creators'), ('14', 'student creators'), ('2.5M+', 'combined followers'), ('2', 'panel discussions')])}</div>
-<p class="fs">Panel 1, invited creators: responsible content, ethical AI and “The Influence Dilemma”. Panel 2, student creators: challenges, authenticity and support.</p></div>
-<div class="card pc rv"><p class="lbl">Invited creators by followers</p>{wr}<p class="fs">Also on the panel: Inderr Damie, comedy</p></div></div>''')
-add(sec('events', 'Flagship events and programmes', 'Every event,|built to be remembered.', 'From a 24-hour hackathon in February to a national creator stage in November.', ''.join(ev)))
+<div class="fst">{''.join(f'<div><b>{num(a)}</b><span>{b}</span></div>' for a, b in [('10', 'invited creators'), ('14', 'student creators'), ('2.5M+', 'combined reach'), ('2', 'panel discussions')])}</div>
+<p class="fs">Panel 1, invited creators: responsible content, ethical AI and “The Influence Dilemma”. Panel 2, student creators: challenges, authenticity and support.</p>
+{oo('Mark World Influencer Day with a national conversation on responsible content.', '24 creators with 2.5M+ combined reach spoke to students live, and 14 student creators joined the stage.')}</div>
+<div class="card pc rv"><p class="lbl">Invited creators by reach</p>{wr}<p class="fs">Also on the panel: Inderr Damie, comedy</p></div></div>''')
+add(sec('events', 'Flagship events and programmes', 'Firsts for India.|Firsts for the world.', 'From India’s first 24-hour AI marketing hackathon in February to the biggest creator gathering in the country in November. Every event had a clear objective and a measured outcome.', ''.join(ev)))
 
 # ------------------------------------------------------------ CLIENTS
 cat = [('Consultancy &amp; strategy', '3 clients: Millipixel, SkillLab, YellowStone', 400000, '#7E1915'), ('Influencer marketing', '2 Swiggy campaigns via IIP', 45000, '#E5322D'),
@@ -202,6 +259,18 @@ cc = ''.join(f'<article class="card cli rv" style="--d:{i%3}">' + (f'<img src="i
 add(sec('clients', 'Consultancy and client engagements · 2026', 'Real clients.|Real revenue.', 'Students deliver client work under faculty guidance: it earns revenue and becomes a live case for the classroom.',
         f'<div class="dwrap">{donut}<div class="lg">{legend}</div></div><h3 class="h3b rv mid">Nine clients, from startups to Swiggy</h3><div class="g3 col3">{cc}</div>'))
 
+
+# ------------------------------------------------------------ DIGITAL PRODUCTS BUILT
+bp = [('p_hallmark', 'Hallmark', 'Job-readiness engine', 'Maps every student to a real job role, finds the skill gap and closes it. Also runs the Creator Marathon backend.', 'hallmark-one.vercel.app'),
+      ('p_ripplr', 'Ripplr', 'Creator marketplace', '250+ verified creators in 20 niches. Brands launch a campaign from ₹4,999 with escrow and UPI payouts.', 'ripplr-seven.vercel.app'),
+      ('p_profilelabs', 'Profile Lab', 'Profile intelligence', 'Scores any Instagram profile out of 100 and tells the creator exactly what to fix.', 'profilelabs.xperiia.com'),
+      ('p_nichefinder', 'Niche Finder', 'Creator niche match', 'Matches a new creator to the niche where they can grow fastest.', 'xperiia-niche-finder.vercel.app'),
+      ('p_seoterminal', 'SEO Terminal', 'Website intelligence', 'Audits any website for search and AI-search readiness in minutes.', 'terminalseo.vercel.app'),
+      ('p_xperiiapulse', 'Xperiia Pulse', 'Attendance &amp; operations', 'Runs attendance and day-to-day operations for CoE teams and events.', 'pulse.xperiia.cloud'),
+      ('p_dhvani', 'Dhvani', 'Social listening command centre', 'Listens across 14 sources in 22 languages: sentiment, alerts and a daily brief. Built for an exclusive in-house user.', '')]
+bc = ''.join(f'''<article class="card bp rv" style="--d:{i%4}"><div class="bpi">{img(p, n)}</div><div class="pc"><small>{t}</small><h3>{n}</h3><p>{d}</p>{f'<a href="https://{u}" target="_blank" rel="noopener">{u} ↗</a>' if u else '<span class="inh">In-house · not for sale</span>'}</div></article>''' for i, (p, n, t, d, u) in enumerate(bp))
+add(sec('built', 'Digital products · built and shipped at the CoE', '7+ digital products.|Built in-house.', 'Students and mentors at the CoE designed, built and launched these tools themselves. They now power our events, programmes and client work.',
+        f'''<div class="bpgrid">{bc}<div class="card bp more rv" style="--d:3"><div class="pc"><b class="bpn">{num('7+')}</b><h3>and growing</h3><p>Plus the Creator Marathon platform, built for one event and reused for a second.</p><p class="fs">Next: Niche Finder and Profile Lab merge into one all-in-one creator suite.</p></div></div></div>'''))
 # ------------------------------------------------------------ STUDENT PAGES
 pages = [('coe', '@coe_dmai', 'Official CoE handle', '758,968', 'views · 30 days', '388', 'coe', '↑ 842.6%'), ('zindagi', '@zindagiatcu', 'Zindagi@CU · campus life', '4.0M', 'views · 90 days', '8,652', 'zindagi', '↑ 23.9%'),
          ('ladlee', '@ladleecuke', 'Ladlee hai bhyi CU ke', '494,463', 'views · 30 days', '636', 'ladlee', ''), ('litti', '@culittichokha', 'CU Litti Chokha · Bihar', '8.3K', 'views · 30 days', '36', None, ''),
@@ -222,7 +291,7 @@ add(sec('goals', 'Part 3 · What’s next', '2027.|Four goals at a glance.', 'Fo
         '<div class="goals">' + ''.join(f'<div class="goal rv" style="--d:{i}">{ic(c)}<h3>{t}</h3><div class="gn"><b>{num(n)}</b><span>{u}</span></div><p>{d}</p></div>' for i, (c, t, n, u, d) in enumerate(goals)) + '</div>', 'dark'))
 
 # ------------------------------------------------------------ SCHBANG
-add(sec('schbang', 'Industry partnership · introducing in 2027', 'CoE × Schbang:|co-branded certifications.', '',
+add(sec('schbang', 'Industry partnership · introducing in 2027', 'A joint certification with Schbang.|First time ever in India.', 'CoE × Schbang: co-branded certifications from a university and a leading agency, together for the first time in India.',
         f'''<div class="sch"><div class="card pc rv"><img src="img/schbang.png" alt="Schbang" class="schl"><p>One of India’s leading creative, media and technology agencies, working in India and the UK.</p>
 <div class="fst">{''.join(f'<div><b>{num(a)}</b><span>{b}</span></div>' for a, b in [('1,000+', 'specialists'), ('350+', 'brands served')])}</div>
 <div class="chips">{''.join(f'<span>{x}</span>' for x in ['Brand', 'Media', 'Tech', 'Research', 'Film &amp; Photography'])}</div>
@@ -282,9 +351,9 @@ add(sec('board', 'Industry liaisoning &amp; innovation · 2027', 'One office.|Si
 # ------------------------------------------------------------ COUNCIL
 themes = [('Kala &amp; Gaurav', 5.7, 88), ('Virasat', 3.8, 30), ('Yuva Shakti', 2.0, 15), ('Jagriti', 1.2, 14), ('Sehat', 1.1, 12), ('Dharti', 0.9, 20), ('Samavesh', 0.8, 12), ('Seva', 0.3, 8)]
 top = [('Omjee Group (Lokdhun)', 'Punjabi music label', '1.88 cr'), ('Rachit Rojha', 'Comedy &amp; acting', '1.83 cr'), ('Devanshu Mahajan (Chimkandi)', 'Comedy', '1.51 cr')]
-add(sec('council', 'Creator &amp; Brand Council of India · proposed by CoE-DMAI', 'A council with|15.8 crore followers behind it.', 'Its first 16 seats come from the Influencia 3.0 Guests of Honour; the 199-creator network speaks through it.',
-        f'''<div class="g4 bst">{''.join(f'<div class="card bs rv" style="--d:{i}"><b>{num(a)}</b><span>{b}</span></div>' for i, (a, b) in enumerate([('199', 'creators in the Influencia 3.0 network'), ('15.8 cr', 'combined followers'), ('8', 'themes'), ('16', 'first council seats')]))}</div>
-<div class="cgrid"><div class="card pc rv"><p class="lbl">Followers by theme</p>{''.join(f'<div class="wr"><span><b>{a}</b></span><div class="bar"><i style="--w:{v/5.7*100:.1f}%"></i></div><b>{v} cr <small>· {n}</small></b></div>' for a, v, n in themes)}</div>
+add(sec('council', 'Creator &amp; Brand Council of India · proposed by CoE-DMAI', 'A council with|15.8 crore combined reach.', 'Its first 16 seats come from the Influencia 3.0 Guests of Honour; the 199-creator network speaks through it.',
+        f'''<div class="g4 bst">{''.join(f'<div class="card bs rv" style="--d:{i}"><b>{num(a)}</b><span>{b}</span></div>' for i, (a, b) in enumerate([('199', 'creators in the Influencia 3.0 network'), ('15.8 cr', 'combined reach'), ('8', 'themes'), ('16', 'first council seats')]))}</div>
+<div class="cgrid"><div class="card pc rv"><p class="lbl">Combined reach by theme</p>{''.join(f'<div class="wr"><span><b>{a}</b></span><div class="bar"><i style="--w:{v/5.7*100:.1f}%"></i></div><b>{v} cr <small>· {n}</small></b></div>' for a, v, n in themes)}</div>
 <div class="dest rv"><p class="lbl lt">Largest voices in the network</p>{''.join(f'<div class="tv"><em>{i+1}</em><div><b>{a}</b><small>{b}</small></div><strong>{c}</strong></div>' for i, (a, b, c) in enumerate(top))}
 <p>Council members brief students, judge our events and lend their reach to CoE campaigns.</p></div></div>
 <p class="note">Source: Influencia 3.0 confirmed list, 17 Nov 2026. Seats are invitations.</p>''', 'tint'))
@@ -316,8 +385,8 @@ add(sec('mous', 'Transforming MoUs into activities', 'From a signed paper|to a w
 <p class="note">Company records from the department MoU sheet; activities are proposals.</p>'''))
 
 # ------------------------------------------------------------ VISITS + CASEBOOK
-days = [('day_vegaas', 'Dr. Vegaas Singh', 'Doctor · health, fitness &amp; nutrition · 1M followers', 'MBA Healthcare'), ('day_kailash', 'Kailashvati', 'Greens, health &amp; lifestyle · 15.9L followers', 'BBA Digital Marketing'),
-        ('day_sangram', 'Sangram Chougule', 'Bodybuilder, 2× world champion · 36.4L followers', 'MBA Strategic HR')]
+days = [('day_vegaas', 'Dr. Vegaas Singh', 'Doctor · health, fitness &amp; nutrition · 1M reach', 'MBA Healthcare'), ('day_kailash', 'Kailashvati', 'Greens, health &amp; lifestyle · 15.9L reach', 'BBA Digital Marketing'),
+        ('day_sangram', 'Sangram Chougule', 'Bodybuilder, 2× world champion · 36.4L reach', 'MBA Strategic HR')]
 pipe = [('30', 'Problems', 'collected from MoU partners'), ('10', 'Prototypes', 'AI tools built by student teams'), ('3', 'Pilots', 'tested inside partner companies'), ('2', 'Ventures', 'grown into student start-ups')]
 partners = ['IBM', 'SAS', 'SBI', 'Moody’s Analytics', 'Tally', 'AON', 'CII Institute of Logistics', 'Adobe', 'Meta', 'HubSpot', 'Max Healthcare Institute', 'KPMG', 'NAL Academy', 'Millipixels']
 add(sec('visits', 'Industry and creator visits · 2027', 'Students go|where the work happens.', '',
@@ -337,13 +406,15 @@ add(sec('visits', 'Industry and creator visits · 2027', 'Students go|where the 
 issues = [('mag1', 'Mar 2027', 'The Alphas'), ('mag2', 'Jun 2027', 'Ideas Stage'), ('mag3', 'Sep 2027', 'Brands Built'), ('mag4', 'Dec 2027', 'Year of AI')]
 secs = [('Cover Story', 'One leader, one long conversation'), ('Creator Files', 'Ten creators from the network'), ('Brand Desk', 'Two CXO interviews'),
         ('AI Lab', 'Our own prototypes and pilots'), ('Campus Creators', 'Student work and briefs'), ('Data Room', 'Numbers from our events')]
-add(sec('magazine', 'Influencia Digital · a quarterly magazine of India’s creator economy', 'Every partner, creator and student,|in print.', '',
+books = ''.join(f'<div class="bk rv" style="--d:{i};--h:{h}px;--c:{c}"><span>CoE · DM&amp;AI</span><b>Coming soon</b></div>' for i, (h, c) in enumerate([(230, '#7E1915'), (250, '#E5322D'), (215, '#17171A'), (240, '#B3221E')]))
+add(sec('magazine', 'Publications · Influencia Digital and upcoming books', 'Every partner, creator and student,|in print.', '',
         f'''<div class="covers">{''.join(f'<figure class="cv rv" style="--d:{i}">{img(p, t)}<figcaption><b>{t}</b><span>{m}</span></figcaption></figure>' for i, (p, m, t) in enumerate(issues))}</div>
 <div class="g4 bst">{''.join(f'<div class="card bs rv" style="--d:{i}"><b>{num(a)}</b><span>{b}</span></div>' for i, (a, b) in enumerate([('4', 'issues: Mar, Jun, Sep, Dec'), ('40', 'creators featured'), ('8', 'CXO interviews'), ('12', 'podcast episodes, one a month')]))}</div>
 <div class="g2 magb"><div class="card pc rv"><p class="lbl">Six sections in every issue</p>{''.join(f'<div class="secr"><b>{a}</b><span>{b}</span></div>' for a, b in secs)}</div>
 <div class="card pc rv"><p class="lbl">Recorded once. Published four times.</p><div class="flow">{''.join(f'<span>{x}</span>' for x in ['Invite', 'Record', 'Go live', 'Publish', 'Cut'])}</div>
 <p>Long read in the issue, a video podcast, Instagram and LinkedIn Lives hosted by students, then reels and carousels across the month.</p>
-<p class="fs">Publisher and owner: <b>Sameep Kaur Gill</b> · made at CoE-DMAI · student editors from the Earn While You Learn Studio. Cover lines are working titles.</p></div></div>''', 'dark'))
+<p class="fs">Publisher and owner: <b>Sameep Kaur Gill</b> · made at CoE-DMAI · student editors from the Earn While You Learn Studio. Cover lines are working titles.</p></div></div>
+<div class="books"><div class="bks">{books}</div><div class="bkt rv"><p class="first lt"><span>★</span>Upcoming</p><h3>Books by the CoE, to be launched soon</h3><p>The CoE is publishing its own books, drawn from eight months of real events, client work and creator programmes. Titles and launch dates will be announced soon.</p></div></div>''', 'dark'))
 
 # ------------------------------------------------------------ PEOPLE
 pods = [('Web &amp; SEO', 6), ('Content &amp; Social', 8), ('Design &amp; Video', 7), ('Product', 8), ('Sales &amp; Clients', 8), ('Events &amp; Schools', 8)]
@@ -379,7 +450,7 @@ add(sec('march', 'First 90 days · by 31 March 2027', 'What we will deliver|by M
 
 
 # ------------------------------------------------------------ SECTION DOTS (fixed, right side)
-dotl = [('top', 'Cover'), ('pillars', 'Who we are'), ('delivered', 'Delivered'), ('timeline', 'Timeline'), ('events', 'Events'), ('clients', 'Clients'),
+dotl = [('top', 'Cover'), ('gate', 'Eight months of firsts'), ('pillars', 'Who we are'), ('delivered', 'Delivered'), ('timeline', 'Timeline'), ('events', 'Events'), ('clients', 'Clients'), ('built', '7+ digital products'),
         ('pages', 'Student pages'), ('goals', '2027 goals'), ('schbang', 'CoE × Schbang'), ('products', 'IIP and products'), ('board', 'Advisory Board'),
         ('council', 'Creator &amp; Brand Council'), ('mous', 'MoUs into activities'), ('visits', 'Industry visits'), ('magazine', 'Magazine'), ('people', 'People'),
         ('calendar', '2027 events'), ('sides', 'What each side gets'), ('march', 'By March 2027'), ('end', 'Thank you')]
