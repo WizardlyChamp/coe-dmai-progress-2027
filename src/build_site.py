@@ -99,7 +99,7 @@ gt = [('inf3_hall', 'Events', '200+ creators on one stage: the biggest creator g
       ('p_ripplr', 'India first · Digital products', 'College students building products that real businesses use to solve real corporate problems', [('7+', 'products shipped'), ('250+', 'verified creators on Ripplr')], '#built'),
       ('masterclass', 'Training', 'Globally acclaimed experts, teaching on our campus', [('5,000+', 'hours of training'), ('900+', 'students trained')], '#masterclasses'),
       ('PAGES', 'Digital reach', 'Seven student pages that put CU in every feed', [('1.5M+', 'views every month'), ('10,000+', 'followers')], '#pages'),
-      ('felicitated', 'Partnerships', '160 creator MoUs and India’s first joint certification with Schbang', [('160', 'creator MoUs'), ('1st', 'Schbang joint certification')], '#schbang')]
+      ('felicitated', 'World first · Partnerships', '160+ creator MoUs: the most signed by any university in the world', [('160+', 'creator MoUs'), ('1st', 'Schbang joint certification')], '#schbang')]
 gband = [('11', 'national &amp; international initiatives'), ('150M+', 'combined reach'), ('2.14M', 'Creator Marathon views'), ('629', '#ChandigarhUniversity mentions'), ('₹0', 'paid to 200+ creators at Influencia 3.0'), ('80+', 'MBA – AI for Business admissions')]
 dl_st = [('150M+', 'combined reach'), ('11', 'major initiatives'), ('160', 'creator MoUs')]
 dr_st = [('₹5.18L', 'projects &amp; consultancy'), ('7+', 'digital products'), ('2.14M', 'reel views')]
