@@ -29,7 +29,8 @@ if (root.classList.contains('js')) {
       io.unobserve(e.target);
     }
   }, {threshold: 0, rootMargin: '0px 0px -4% 0px'});
-  document.querySelectorAll('.rv,.sbar i').forEach(el => io.observe(el));
+  document.querySelectorAll('.sh').forEach(h => h.querySelectorAll('.w>span').forEach((s, i) => s.style.setProperty('--i', i)));
+  document.querySelectorAll('.rv,.sbar i,.sh').forEach(el => io.observe(el));
   /* counters outside a reveal block */
   const cio = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { if (!e.target.closest('.rv')) runCount(e.target); cio.unobserve(e.target); } }, {threshold: .6});
   document.querySelectorAll('.cnt').forEach(el => cio.observe(el));
@@ -45,8 +46,10 @@ const six = document.getElementById('six'), sixf = document.getElementById('sixf
 const dots = [...document.querySelectorAll('.dots a')];
 const dsecs = dots.map(a => document.querySelector(a.getAttribute('href')));
 let active = null, dact = null, ticking = false;
+const navEl = document.getElementById('nav'), heroEl = document.getElementById('top');
 const frame = () => {
   ticking = false;
+  navEl.classList.toggle('show', heroEl.getBoundingClientRect().bottom < 80);
   const h = innerHeight, y = scrollY, max = document.body.scrollHeight - h;
   prog.style.width = (max > 0 ? y / max * 100 : 0) + '%';
   let cur = null;
@@ -99,3 +102,46 @@ document.getElementById('sreset').addEventListener('click', () => { mi.forEach(b
 /* start with a realistic example so the gauge is not empty */
 [0, 1, 3, 4].forEach(i => mi[i] && mi[i].setAttribute('aria-pressed', 'true'));
 score();
+
+/* hero slideshow + rotating word */
+{
+  const sl = [...document.querySelectorAll('.hsl')], hn = document.getElementById('hn'), hcap = document.getElementById('hcap'), hbar = document.getElementById('hbar');
+  const rw = [...document.querySelectorAll('.rot span')];
+  let k = 0, r = 0;
+  const DUR = 5500;
+  const barRun = () => { if (!hbar || reduce) return; hbar.style.transition = 'none'; hbar.style.width = '0'; hbar.offsetWidth; hbar.style.transition = `width ${DUR}ms linear`; hbar.style.width = '100%'; };
+  const show = i => {
+    sl[k].classList.remove('on'); k = (i + sl.length) % sl.length; sl[k].classList.add('on');
+    hn.textContent = String(k + 1).padStart(2, '0'); hcap.textContent = sl[k].dataset.cap; barRun();
+  };
+  if (!reduce && sl.length > 1) {
+    barRun();
+    setInterval(() => { if (!document.hidden) show(k + 1); }, DUR);
+    setInterval(() => { if (document.hidden) return; const o = rw[r]; o.classList.remove('on'); o.classList.add('out'); setTimeout(() => o.classList.remove('out'), 700); r = (r + 1) % rw.length; rw[r].classList.add('on'); }, 2200);
+  }
+}
+
+/* presenting: arrow keys / page keys move section by section */
+{
+  const stops = [...document.querySelectorAll('header.hero,section.band,footer.foot')];
+  const navH = 67;
+  const go = dir => {
+    const h = innerHeight, y = scrollY;
+    const tops = stops.map(s => s.getBoundingClientRect().top + y - (s.matches('header') ? 0 : navH));
+    let cur = 0; tops.forEach((t, i) => { if (t <= y + 4) cur = i; });
+    const s = stops[cur], bottom = s.getBoundingClientRect().bottom;
+    if (dir > 0) {
+      if (bottom > h + 8) { scrollBy({top: Math.min(h * .85, bottom - h), behavior: reduce ? 'auto' : 'smooth'}); return; }
+      if (cur + 1 < stops.length) scrollTo({top: tops[cur + 1], behavior: reduce ? 'auto' : 'smooth'});
+    } else {
+      if (y - tops[cur] > 8) { scrollTo({top: Math.max(tops[cur], y - h * .85), behavior: reduce ? 'auto' : 'smooth'}); return; }
+      if (cur > 0) scrollTo({top: tops[cur - 1], behavior: reduce ? 'auto' : 'smooth'});
+    }
+  };
+  addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const t = e.target; if (t.closest && t.closest('input,textarea,select,[contenteditable],#gal')) return;
+    if (['ArrowDown', 'PageDown'].includes(e.key) || (e.key === ' ' && !e.shiftKey)) { e.preventDefault(); go(1); }
+    else if (['ArrowUp', 'PageUp'].includes(e.key) || (e.key === ' ' && e.shiftKey)) { e.preventDefault(); go(-1); }
+  });
+}
