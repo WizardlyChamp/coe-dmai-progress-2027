@@ -64,7 +64,7 @@ hero_stats = [('150M+', 'Audience reached by our flagship events'), ('11', 'Majo
 rot = ['Real Events.', 'Real Clients.', 'Real Creators.', 'Real Students.', 'Real Impact.']
 add(f'''<header class="hero" id="top">
 <div class="hbg" aria-hidden="true">{hsl}<i class="shade"></i><i class="beam b1"></i><i class="beam b2"></i></div>
-<div class="htop"><div class="hlogos"><img src="img/coe.png" alt="Centre of Excellence in Digital Marketing and AI"><span></span><img src="img/cu_white.png" alt="Chandigarh University"></div>
+<div class="htop"><div class="hlogos"><img src="img/coe.png" alt="Centre of Excellence in Digital Marketing and AI"><span></span><img src="img/cu_logo_dark.png" alt="Chandigarh University"></div>
 <p class="hcount"><b id="hn">01</b> / {len(slides):02d}<i><em id="hbar"></em></i><span id="hcap">{slides[0][1]}</span></p></div>
 <div class="wrap hin">
 <p class="eyb">Progress report · February to December 2026 · Roadmap 2027</p>

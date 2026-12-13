@@ -76,9 +76,9 @@ ul li:before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;b
 .hero h1{margin-top:12px;max-width:1180px}
 .h1a{display:block;font-size:clamp(38px,5.2vw,74px);line-height:1.0;letter-spacing:-.025em;animation:rise 1s var(--ease) .45s both}
 .h1b{display:block;font-size:clamp(24px,2.9vw,40px);line-height:1.15;margin-top:12px;color:rgba(255,255,255,.88);animation:rise 1s var(--ease) .65s both}
-.rot{display:inline-grid;vertical-align:top;line-height:inherit;color:#FF7A6E;overflow:hidden}
-.rot span{grid-area:1/1;transform:translateY(105%);opacity:0;transition:transform .7s var(--ease),opacity .7s}
-.rot span.on{transform:none;opacity:1}.rot span.out{transform:translateY(-105%);opacity:0}
+.rot{display:inline-grid;color:#FF7A6E}
+.rot span{grid-area:1/1;opacity:0;filter:blur(6px);transition:opacity .6s ease,filter .6s ease;white-space:nowrap}
+.rot span.on{opacity:1;filter:none}.rot span.out{opacity:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .hero .lead{font-size:17px;color:rgba(255,255,255,.78);margin-top:22px;max-width:640px;animation:rise 1s var(--ease) .8s both}.hero .lead b{color:#fff}
 .hbtn{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;animation:rise 1s var(--ease) .95s both}.hbtn .btn{margin:0;gap:10px}
@@ -439,7 +439,7 @@ html{scroll-snap-type:y proximity}
 @media(min-width:901px) and (max-height:860px){.hin{padding:96px 0 62px}.h1a{font-size:min(5.2vw,8vh)}.h1b{font-size:min(2.9vw,4.4vh)}.hstats{margin-top:26px}.hstats div{padding:14px 22px}.hbtn{margin-top:22px}.hero .lead{margin-top:16px}}
 </style></head><body><header class="hero" id="top">
 <div class="hbg" aria-hidden="true"><figure class="hsl on" data-cap="Influencia 3.0 · 17 Nov 2026"><img src="img/inf3_hall.jpg" alt="" class=""></figure><figure class="hsl" data-cap="Creator X launch"><img src="img/creatorx.jpg" alt="" class=""></figure><figure class="hsl" data-cap="APEX Ad Sprint · 24-hour hackathon"><img src="img/adsprint.jpg" alt="" class=""></figure><figure class="hsl" data-cap="Creator Marathon · 692 reels"><img src="img/cm1.jpg" alt="" class=""></figure><figure class="hsl" data-cap="AI in Action · 100+ students"><img src="img/aiaction.jpg" alt="" class=""></figure><i class="shade"></i><i class="beam b1"></i><i class="beam b2"></i></div>
-<div class="htop"><div class="hlogos"><img src="img/coe.png" alt="Centre of Excellence in Digital Marketing and AI"><span></span><img src="img/cu_white.png" alt="Chandigarh University"></div>
+<div class="htop"><div class="hlogos"><img src="img/coe.png" alt="Centre of Excellence in Digital Marketing and AI"><span></span><img src="img/cu_logo_dark.png" alt="Chandigarh University"></div>
 <p class="hcount"><b id="hn">01</b> / 05<i><em id="hbar"></em></i><span id="hcap">Influencia 3.0 · 17 Nov 2026</span></p></div>
 <div class="wrap hin">
 <p class="eyb">Progress report · February to December 2026 · Roadmap 2027</p>
