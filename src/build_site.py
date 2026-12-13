@@ -72,9 +72,9 @@ add(f'''<header class="hero" id="top">
 <div class="htop"><div class="hlogos"><img src="img/coe.png" alt="Centre of Excellence in Digital Marketing and AI"><span></span><img src="img/cu_logo_dark.png" alt="Chandigarh University"></div>
 <p class="hcount"><b id="hn">01</b> / {len(slides):02d}<i><em id="hbar"></em></i><span id="hcap">{slides[0][1]}</span></p></div>
 <div class="wrap hin">
+<p class="prt"><span>Progress Report 2026</span><i></i><span>Roadmap 2027</span></p>
 <h1><span class="h1a">India’s First</span>
 <span class="h1c">Centre of Excellence in Digital&nbsp;Marketing&nbsp;&amp;&nbsp;AI</span></h1>
-<p class="prt"><span>Progress Report 2026</span><i></i><span>Roadmap 2027</span></p>
 <p class="h1b">Built On <span class="rot" aria-hidden="true">{''.join(f'<span{" class=on" if i == 0 else ""}>{w}</span>' for i, w in enumerate(rot))}</span><span class="sr">Real events, clients, creators and students.</span></p>
 <div class="hbtn"><a class="btn red" href="#gate">Open the achievements <span>↓</span></a><a class="btn ghost" href="#goals">See the 2027 roadmap <span>→</span></a></div>
 <dl class="hstats">{''.join(f'<div><dd>{num(a)}</dd><dt>{b}</dt></div>' for a, b in hero_stats)}</dl>
@@ -85,7 +85,7 @@ add(f'''<header class="hero" id="top">
 </header>''')
 
 # ------------------------------------------------------------ NAV
-navs = [('gate', 'Highlights'), ('pillars', 'Who we are'), ('delivered', 'Delivered'), ('timeline', 'Timeline'), ('events', 'Events'), ('clients', 'Clients'), ('built', 'Products built'), ('pages', 'Student pages'),
+navs = [('gate', 'Milestones'), ('pillars', 'Who we are'), ('delivered', 'Delivered'), ('timeline', 'Timeline'), ('events', 'Events'), ('clients', 'Clients'), ('built', 'Products built'), ('pages', 'Student pages'),
         ('goals', '2027 goals'), ('schbang', 'Schbang'), ('products', 'Products'), ('board', 'Advisory Board'), ('council', 'Council'), ('mous', 'MoUs'), ('magazine', 'Magazine'), ('calendar', '2027 events'), ('march', 'By March')]
 add(f'''<nav class="nav" id="nav" aria-label="Sections menu"><div class="navin"><a href="#top" class="nl"><img src="img/coe_d.png" alt="CoE"></a>
 <div class="links scroll">{''.join(f'<a href="#{a}">{b}</a>' for a, b in navs)}</div><img src="img/cu_real.png" alt="Chandigarh University" class="cu"></div><div class="prog" id="prog"></div></nav>''')
@@ -115,7 +115,7 @@ gtiles = ''.join(f'<a class="gt" href="{h}" style="--d:{i}">{gvis(v)}<div class=
 dst = lambda xs: '<div class="dst">' + ''.join(f'<div><b>{num(a)}</b><small>{b}</small></div>' for a, b in xs) + '</div>'
 dfs = lambda xs: '<ul class="dfs">' + ''.join(f'<li>★ {x}</li>' for x in xs) + '</ul>'
 add(f"""<section class="gate" id="gate" aria-label="Achievements at a glance"><div class="gstick">
-<div class="ginner"><p class="glbl">Eight months · February to December 2026</p><h2 class="gh">Eight months of <em>firsts.</em></h2>
+<div class="ginner"><p class="glbl">Centre of Excellence · February to December 2026</p><h2 class="gh">Milestones &amp; <em>Achievements</em></h2>
 <div class="gtiles">{gtiles}</div>
 <div class="gband">{''.join(f'<div><b>{num(a)}</b><small>{b}</small></div>' for a, b in gband)}</div></div>
 <div class="gdoor dl" aria-hidden="true"><div class="dpan"><i></i><i></i></div><div class="dtxt"><small>Centre of Excellence</small><b>Eight</b>{dst(dl_st)}{dfs(dl_f)}</div><span class="knob"></span></div>
@@ -463,7 +463,7 @@ add(sec('march', 'First 90 days · by 31 March 2027', 'What we will deliver|by M
 
 
 # ------------------------------------------------------------ SECTION DOTS (fixed, right side)
-dotl = [('top', 'Cover'), ('gate', 'Eight months of firsts'), ('pillars', 'Who we are'), ('delivered', 'Delivered'), ('timeline', 'Timeline'), ('events', 'Events'), ('clients', 'Clients'), ('built', '7+ digital products'),
+dotl = [('top', 'Cover'), ('gate', 'Milestones &amp; achievements'), ('pillars', 'Who we are'), ('delivered', 'Delivered'), ('timeline', 'Timeline'), ('events', 'Events'), ('clients', 'Clients'), ('built', '7+ digital products'),
         ('pages', 'Student pages'), ('goals', '2027 goals'), ('schbang', 'CoE × Schbang'), ('products', 'IIP and products'), ('board', 'Advisory Board'),
         ('council', 'Creator &amp; Brand Council'), ('mous', 'MoUs into activities'), ('visits', 'Industry visits'), ('magazine', 'Magazine'), ('people', 'People'),
         ('calendar', '2027 events'), ('sides', 'What each side gets'), ('march', 'By March 2027'), ('end', 'Thank you')]

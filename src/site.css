@@ -595,3 +595,5 @@ html{scroll-snap-type:y proximity}
 @media(max-width:700px){.trp{grid-template-columns:1fr!important}.trp .g,.trp .m{grid-column:1;grid-row:auto}}
 .trp .m,.trp .m img{background:#0d1015}
 .zero.lt{border-color:#FF7A6E;background:rgba(0,0,0,.3);margin-top:14px}.zero.lt b{color:#FF9A90}.zero.lt span{color:#fff}
+.hin .prt{margin:0 0 22px;animation-delay:.1s}
+.hin .prt+h1 .h1a{animation-delay:.3s}
