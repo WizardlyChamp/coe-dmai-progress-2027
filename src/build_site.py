@@ -64,7 +64,7 @@ hero_stats = [('150M+', 'Combined reach'), ('11', 'Major national &amp; internat
               ('₹5.18L', 'Earned through projects &amp; consultancy'), ('7+', 'Digital products built in-house'), ('5,000+', 'Hours of training delivered')]
 firsts = ['<b>World’s first</b> Creator Marathon: 692 reels in 120 hours', '<b>India’s first</b> Influencer Incubation Program', '<b>Only at CU:</b> India’s first university influencer certification',
           '<b>Trending</b> on Google and Meta AI, with zero paid media', '<b>Biggest</b> creator gathering in the country: 200+ creators',
-          '<b>First time in India:</b> joint certification with Schbang', '<b>₹5.18L</b> earned through projects and consultancy', '<b>7+</b> digital products built in-house',
+          '<b>First in India:</b> a joint certification with Schbang', '<b>₹5.18L</b> earned through projects and consultancy', '<b>7+</b> digital products built in-house',
           '<b>1.5M+</b> views a month on 7 student pages', '<b>Coming soon:</b> books by the CoE']
 rot = ['Real Events.', 'Real Clients.', 'Real Creators.', 'Real Students.', 'Real Impact.']
 add(f'''<header class="hero" id="top">
@@ -92,19 +92,19 @@ add(f'''<nav class="nav" id="nav" aria-label="Sections menu"><div class="navin">
 
 
 # ------------------------------------------------------------ GATE: doors open on scroll to reveal achievements
-gt = [('inf3_hall', 'Events', '200+ creators on one stage: the biggest creator gathering in the country', [('200+', 'creators'), ('148M+', 'combined reach')], '#events'),
-      ('cm_hero', 'World first', 'Creator Marathon: never done anywhere in the world. 5 brands, 5 days, 692 reels', [('692', 'reels in 120 hours'), ('2.14M', 'views, zero paid media')], '#cmtrend'),
-      ('cm_shopsy', 'India first', 'Influencer Incubation Program (IIP): India’s first influencer school inside a university', [('500+', 'IIP registrations'), ('Only', 'CU certifies influencers in India')], '#iip'),
+gt = [('inf3_hall', 'Events', 'Influencia 3.0: the biggest creator gathering in the country, 200+ creators on one stage', [('200+', 'creators'), ('148M+', 'combined reach')], '#events'),
+      ('cm_hero', 'Creator Marathon', 'The world’s first Creator Marathon: 5 brands, 5 days, 692 reels', [('692', 'reels in 120 hours'), ('2.14M', 'views, zero paid media')], '#cmtrend'),
+      ('cm_shopsy', 'Influencer Incubation Program', 'India’s first university-run influencer incubation program', [('500+', 'IIP registrations'), ('Only', 'CU certifies influencers in India')], '#iip'),
       ('CLIENTS', 'Projects &amp; consultancy', 'Real revenue from real brands, from startups to Swiggy', [('₹5.18L', 'earned through projects &amp; consultancy'), ('9', 'paying clients')], '#clients'),
-      ('p_ripplr', 'India first · Digital products', 'College students building products that real businesses use to solve real corporate problems', [('7+', 'products shipped'), ('250+', 'verified creators on Ripplr')], '#built'),
+      ('p_ripplr', 'Digital products', 'A first in India: college students building software that real businesses use', [('7+', 'products shipped'), ('250+', 'verified creators on Ripplr')], '#built'),
       ('masterclass', 'Training', 'Globally acclaimed experts, teaching on our campus', [('5,000+', 'hours of training'), ('900+', 'students trained')], '#masterclasses'),
       ('PAGES', 'Digital reach', 'Seven student pages that put CU in every feed', [('1.5M+', 'views every month'), ('10,000+', 'followers')], '#pages'),
-      ('felicitated', 'World first · Partnerships', '160+ creator MoUs: the most signed by any university in the world', [('160+', 'creator MoUs'), ('1st', 'Schbang joint certification')], '#schbang')]
+      ('felicitated', 'Partnerships', 'The most creator MoUs signed by any university in the world', [('160+', 'creator MoUs'), ('1st', 'joint certification with Schbang in India')], '#schbang')]
 gband = [('11', 'national &amp; international initiatives'), ('150M+', 'combined reach'), ('2.14M', 'Creator Marathon views'), ('629', '#ChandigarhUniversity mentions'), ('₹0', 'paid to 200+ creators at Influencia 3.0'), ('80+', 'MBA – AI for Business admissions')]
 dl_st = [('150M+', 'combined reach'), ('11', 'major initiatives'), ('160', 'creator MoUs')]
 dr_st = [('₹5.18L', 'projects &amp; consultancy'), ('7+', 'digital products'), ('2.14M', 'reel views')]
 dl_f = ['World’s first Creator Marathon', 'India’s first IIP']
-dr_f = ['Biggest creator gathering in India', 'First joint certification with Schbang']
+dr_f = ['Biggest creator gathering in India', 'India’s first joint certification with Schbang']
 def gvis(k):
     if k == 'CLIENTS':
         return '<div class="gv red"><div class="glg">' + ''.join(f'<img src="img/{p}" alt="">' for p in ['millipixel.png', 'skilllab.png', 'yellowstone.png', 'b_swiggy.png']) + '</div></div>'
@@ -160,8 +160,8 @@ add(sec('delivered', 'Eight months in numbers', 'Eight months.|Everything delive
 # ------------------------------------------------------------ TIMELINE
 tl = [('21 Feb', 'CoE launch', 'India’s first CoE in DM &amp; AI', None), ('21–22 Feb', 'APEX Ad Sprint', 'India’s first 24-hour AI hackathon', 'adsprint'),
       ('28 Mar', 'Content Masterclass', 'Global expert · 80+ students', 'masterclass'), ('15 Apr', 'AI in Action', 'Global expert · 100+ students', 'aiaction'),
-      ('17 Apr', 'Influencia 2.0', 'Zero-cost · 100+ creators · 25 MoUs', 'inf2'), ('20 May', 'IIP launch', 'India’s first · 500+ registrations', 'cm_shopsy'),
-      ('Jul', 'MBA – AI for Business', '80+ admissions', 'GRAD'), ('8–12 Sep', 'Creator Marathon', 'World’s first · 692 reels · 2.14M views', 'cm_hero'),
+      ('17 Apr', 'Influencia 2.0', 'Zero-cost · 100+ creators · 25 MoUs', 'inf2'), ('20 May', 'IIP launch', 'India’s first IIP · 500+ registrations', 'cm_shopsy'),
+      ('Jul', 'MBA – AI for Business', '80+ admissions', 'GRAD'), ('8–12 Sep', 'Creator Marathon', 'The world’s first · 692 reels · 2.14M views', 'cm_hero'),
       ('17 Nov', 'Influencia 3.0', 'Biggest creator gathering in the country', 'inf3_hall'), ('17 Nov', 'Creator X', 'Creator Lab + certification', 'creatorx'),
       ('2 Dec', 'World Influencer Day', '24 creators · 2.5M+ combined reach', 'wid')]
 def tthumb(p):
@@ -215,7 +215,7 @@ ev.append(feat('8–12 September 2026', 'Creator Marathon: five brands in five d
                [('692', 'reels submitted'), ('2.14M', 'confirmed views'), ('695', 'creators registered'), ('76', 'finished all five days')],
                '<p class="fs">Built and run by the CoE and Xperiia Digital AI LLP with Apex Institute of Management, on a platform the CoE built itself.</p>' +
                oo('Prove that students can create brand content at real speed and scale, for real brands.', '692 reels and 2.14M confirmed views in 120 hours, with no paid media at all.'),
-               bd=badge('World’s first Creator Marathon · never done before anywhere in the world')))
+               bd=badge('The world’s first Creator Marathon')))
 ev.append(f'<div class="card cmbox rv"><p class="lbl">Views by brand day · 1,315 product units sent · 24,489 likes</p>{cmrows}</div>')
 cmf = [('Page 1', 'on Google for 4 of 4 search wordings'), ('0', 'press releases or paid placements'), ('629', 'verified #ChandigarhUniversity mentions'), ('40', 'reels in the peak hour'), ('255', 'students published reels'), ('47', 'departments took part')]
 ev.append(f'''<div class="trend" id="cmtrend"><div class="trt rv">{badge('Trending on Google and Meta AI', True)}<h3>The Creator Marathon is now an answer, not just an event.</h3>
@@ -283,7 +283,7 @@ bp = [('p_hallmark', 'Hallmark', 'Job-readiness engine', 'Maps every student to 
       ('p_dhvani', 'Dhvani', 'Social listening command centre', 'Listens across 14 sources in 22 languages: sentiment, alerts and a daily brief. Built for an exclusive in-house user.', '')]
 bc = ''.join(f'''<article class="card bp rv" style="--d:{i%4}"><div class="bpi">{img(p, n)}</div><div class="pc"><small>{t}</small><h3>{n}</h3><p>{d}</p>{f'<a href="https://{u}" target="_blank" rel="noopener">{u} ↗</a>' if u else '<span class="inh">In-house · not for sale</span>'}</div></article>''' for i, (p, n, t, d, u) in enumerate(bp))
 add(sec('built', 'Digital products · built and shipped at the CoE', '7+ digital products.|Built in-house.', 'Students and mentors at the CoE designed, built and launched these tools themselves. They now power our events, programmes and client work.',
-        f'''{badge('First time in India: college students building products used by real businesses, solving real corporate problems')}<div class="bpgrid">{bc}<div class="card bp more rv" style="--d:3"><div class="pc"><b class="bpn">{num('7+')}</b><h3>and growing</h3><p>Plus the Creator Marathon platform, built for one event and reused for a second.</p><p class="fs">Next: Niche Finder and Profile Lab merge into one all-in-one creator suite.</p></div></div></div>'''))
+        f'''{badge('A first in India: college students building products that real businesses use to solve real corporate problems')}<div class="bpgrid">{bc}<div class="card bp more rv" style="--d:3"><div class="pc"><b class="bpn">{num('7+')}</b><h3>and growing</h3><p>Plus the Creator Marathon platform, built for one event and reused for a second.</p><p class="fs">Next: Niche Finder and Profile Lab merge into one all-in-one creator suite.</p></div></div></div>'''))
 # ------------------------------------------------------------ STUDENT PAGES
 pages = [('coe', '@coe_dmai', 'Official CoE handle', '758,968', 'views · 30 days', '388', 'coe', '↑ 842.6%'), ('zindagi', '@zindagiatcu', 'Zindagi@CU · campus life', '4.0M', 'views · 90 days', '8,652', 'zindagi', '↑ 23.9%'),
          ('ladlee', '@ladleecuke', 'Ladlee hai bhyi CU ke', '494,463', 'views · 30 days', '636', 'ladlee', ''), ('litti', '@culittichokha', 'CU Litti Chokha · Bihar', '8.3K', 'views · 30 days', '36', None, ''),
@@ -455,7 +455,7 @@ add(sec('sides', '2027 · what this adds up to', 'What each side|gets.', '',
         '<div class="g3">' + ''.join(f'<div class="card pc side rv" style="--d:{k}"><div class="sh">{ic(i)}<h3>{t}</h3></div>' + ''.join(f'<div class="si2"><b>{num(n)}</b><span>{l}</span></div>' for n, l in items) + '</div>' for k, (i, t, items) in enumerate(sides)) + '</div>'
         '<p class="note">2027 figures are targets, reviewed at each quarterly Advisory Board meeting.</p>', 'tint'))
 tg = [('₹10L', 'projected business in 90 days, building to ₹2.5L recurring a month'), ('45', 'MBA and BBA students shipping live projects'), ('200', 'creators on Ripplr, 60 of them IIP-trained'),
-      ('1,500', 'Class 11–12 students reached in 12 schools'), ('3', 'new signature events, each a first'), ('1,500', 'organic website visits a month across CoE, Xperiia and Hallmark')]
+      ('1,500', 'Class 11–12 students reached in 12 schools'), ('3', 'new signature events in 2027'), ('1,500', 'organic website visits a month across CoE, Xperiia and Hallmark')]
 steps = [('January', 'Set up', 'Students back 5 Jan · pods formed · first scorecard'), ('February', 'Launch', 'New CoE website · AdSprint 2.0 · first retainers'), ('March', 'Scale', 'Brand Brawl · 200 creators · 90-day review')]
 add(sec('march', 'First 90 days · by 31 March 2027', 'What we will deliver|by March.', '',
         '<div class="g3 col3">' + ''.join(f'<div class="card bs rv" style="--d:{i%3}"><b>{num(n)}</b><span>{l}</span></div>' for i, (n, l) in enumerate(tg)) + '</div>'
