@@ -63,7 +63,7 @@ hsl = ''.join(f'<figure class="hsl{" on" if i == 0 else ""}" data-cap="{c}">{img
 hero_stats = [('150M+', 'Combined reach'), ('11', 'Major national &amp; international initiatives'), ('160', 'MoUs signed with creators'),
               ('₹5.18L', 'Earned through projects &amp; consultancy'), ('7+', 'Digital products built in-house'), ('5,000+', 'Hours of training delivered')]
 firsts = ['<b>World’s first</b> Creator Marathon: 692 reels in 120 hours', '<b>India’s first</b> Influencer Incubation Program', '<b>Only at CU:</b> India’s first university influencer certification',
-          '<b>Trending</b> on Google and Meta AI, with zero paid media', '<b>Biggest</b> creator gathering in the country: 200+ creators', '<b>₹0 to influencers:</b> no creator was paid at Influencia 2.0, Influencia 3.0 or World Influencer Day',
+          '<b>Trending</b> on Google and Meta AI, with zero paid media', '<b>Biggest</b> creator gathering in the country: 200+ creators',
           '<b>First time in India:</b> joint certification with Schbang', '<b>₹5.18L</b> earned through projects and consultancy', '<b>7+</b> digital products built in-house',
           '<b>1.5M+</b> views a month on 7 student pages', '<b>Coming soon:</b> books by the CoE']
 rot = ['Real Events.', 'Real Clients.', 'Real Creators.', 'Real Students.', 'Real Impact.']
@@ -100,7 +100,7 @@ gt = [('inf3_hall', 'Events', '200+ creators on one stage: the biggest creator g
       ('masterclass', 'Training', 'Globally acclaimed experts, teaching on our campus', [('5,000+', 'hours of training'), ('900+', 'students trained')], '#masterclasses'),
       ('PAGES', 'Digital reach', 'Seven student pages that put CU in every feed', [('1.5M+', 'views every month'), ('10,000+', 'followers')], '#pages'),
       ('felicitated', 'Partnerships', '160 creator MoUs and India’s first joint certification with Schbang', [('160', 'creator MoUs'), ('1st', 'Schbang joint certification')], '#schbang')]
-gband = [('11', 'national &amp; international initiatives'), ('150M+', 'combined reach'), ('2.14M', 'Creator Marathon views'), ('629', '#ChandigarhUniversity mentions'), ('100+', 'creators at Influencia 2.0, ₹0 paid'), ('80+', 'MBA – AI for Business admissions')]
+gband = [('11', 'national &amp; international initiatives'), ('150M+', 'combined reach'), ('2.14M', 'Creator Marathon views'), ('629', '#ChandigarhUniversity mentions'), ('5,000+', 'hours of training delivered'), ('80+', 'MBA – AI for Business admissions')]
 dl_st = [('150M+', 'combined reach'), ('11', 'major initiatives'), ('160', 'creator MoUs')]
 dr_st = [('₹5.18L', 'projects &amp; consultancy'), ('7+', 'digital products'), ('2.14M', 'reel views')]
 dl_f = ['World’s first Creator Marathon', 'India’s first IIP']
@@ -196,7 +196,7 @@ ev.append('<div class="g2 sess">' + ''.join(f'<article class="card rv" style="--
 ev.append(feat('17 April 2026', 'Influencia 2.0: honouring influencers', 'Chief guest Mr. Anurag Dixit, Senior Editor and Anchor, News Nation. Featured: Munish Sahni, Sam Narula, Nischay Ralhan and Dr. Vegaas Singh.', 'inf2',
                [('25', 'MoUs signed with creators'), ('100+', 'creators participated')],
                ul(['Masterclass, award ceremony and panel discussion', 'MoU signing with self-built influencers', 'Influencer Arena with an AI Makeup Studio and AI Creator Zone']) +
-               '<p class="zero"><b>₹0</b><span>Zero-cost event. Not a single influencer was paid to come: 100+ creators came for the CoE.</span></p>' +
+               '<p class="zero"><b>₹0</b><span>Zero-cost event. Not a single influencer was paid to come.</span></p>' +
                oo('Bring self-built creators to campus and turn the relationship into signed partnerships.', '25 creators signed MoUs with the CoE, and the format grew into Influencia 3.0.'), rev=True, bd=badge('Zero-cost event · no influencer was paid to attend')))
 progs = [('cm_shopsy', '20 May 2026', 'Influencer Incubation Program', '500+', 'registrations from students and faculty', ['Grows potential influencers: scripting, shooting, growth and brand deals.', 'IIP students promote CU events, admissions and campus life on Instagram and YouTube, creating content for the university every week.', 'Free Profile Lab audit scores any Instagram profile out of 100.', 'IIP talent ran two paid Swiggy campaigns.'],
           badge('India’s first Influencer Incubation Program') + badge('India’s first influencer certification by a university, only at Chandigarh University'),
