@@ -60,7 +60,7 @@ add = H.append
 slides = [('inf3_hall', 'Influencia 3.0 · 17 Nov 2026'), ('creatorx', 'Creator X launch'), ('adsprint', 'APEX Ad Sprint · 24-hour hackathon'),
           ('cm_hero', 'Creator Marathon · 692 reels'), ('aiaction', 'AI in Action · 100+ students')]
 hsl = ''.join(f'<figure class="hsl{" on" if i == 0 else ""}" data-cap="{c}">{img(n, "", lazy=False)}</figure>' for i, (n, c) in enumerate(slides))
-hero_stats = [('150M+', 'Combined reach'), ('11', 'Major national &amp; international initiatives'), ('160', 'MoUs signed with creators'),
+hero_stats = [('150M+', 'Combined reach'), ('11', 'Major national &amp; international projects delivered'), ('160', 'MoUs signed with creators'),
               ('₹5.18L', 'Earned through projects &amp; consultancy'), ('7+', 'Digital products built in-house'), ('5,000+', 'Hours of training delivered')]
 firsts = ['<b>World’s first</b> Creator Marathon: 692 reels in 120 hours', '<b>India’s first</b> Influencer Incubation Program', '<b>Only at CU:</b> India’s first university influencer certification',
           '<b>Trending</b> on Google and Meta AI, with zero paid media', '<b>Biggest</b> creator gathering in the country: 200+ creators',
@@ -100,8 +100,8 @@ gt = [('inf3_hall', 'Events', 'Influencia 3.0: the biggest creator gathering in 
       ('masterclass', 'Training', 'Globally acclaimed experts, teaching on our campus', [('5,000+', 'hours of training'), ('900+', 'students trained')], '#masterclasses'),
       ('PAGES', 'Digital reach', 'Seven student pages that put CU in every feed', [('1.5M+', 'views every month'), ('10,000+', 'followers')], '#pages'),
       ('felicitated', 'Partnerships', 'The most creator MoUs signed by any university in the world', [('160+', 'creator MoUs'), ('1st', 'joint certification with Schbang in India')], '#schbang')]
-gband = [('11', 'national &amp; international initiatives'), ('150M+', 'combined reach'), ('2.14M', 'Creator Marathon views'), ('629', '#ChandigarhUniversity mentions'), ('₹0', 'paid to 200+ creators at Influencia 3.0'), ('80+', 'MBA – AI for Business admissions')]
-dl_st = [('150M+', 'combined reach'), ('11', 'major initiatives'), ('160', 'creator MoUs')]
+gband = [('11', 'national &amp; international projects delivered'), ('150M+', 'combined reach'), ('2.14M', 'Creator Marathon views'), ('629', '#ChandigarhUniversity mentions'), ('₹0', 'paid to 200+ creators at Influencia 3.0'), ('80+', 'MBA – AI for Business admissions')]
+dl_st = [('150M+', 'combined reach'), ('11', 'major projects delivered'), ('160', 'creator MoUs')]
 dr_st = [('₹5.18L', 'projects &amp; consultancy'), ('7+', 'digital products'), ('2.14M', 'reel views')]
 dl_f = ['World’s first Creator Marathon', 'India’s first IIP']
 dr_f = ['Biggest creator gathering in India', 'India’s first joint certification with Schbang']
@@ -124,7 +124,7 @@ add(f"""<section class="gate" id="gate" aria-label="Achievements at a glance"><d
 </div></section>""")
 
 # ------------------------------------------------------------ PARTS
-parts = [('What we delivered', 'Eleven initiatives in eight months: flagship events, learning sessions and two new programmes.', '#delivered'),
+parts = [('What we delivered', 'Eleven major projects delivered in eight months: flagship events, learning sessions and two new programmes.', '#delivered'),
          ('Proof of impact', 'Client work worth ₹5.18 lakh and a student-page network reaching 1.5M+ views a month.', '#clients'),
          ('What’s next in 2027', 'Schbang certifications, IIP × Ripplr, our AI products, the Board of Advisory and MoUs turned into live work.', '#goals')]
 pillars = [('bulb', 'Research &amp; thought leadership', 'Original insight on digital marketing and AI.', 'RESEARCH'),
@@ -144,13 +144,13 @@ add(sec('pillars', 'CoE framework', 'Four pillars.|One closed loop.', 'Research 
 
 # ------------------------------------------------------------ DELIVERED (dark)
 reach = [('Influencia 3.0', 'combined reach', 148, '148M+'), ('World Influencer Day', 'combined reach', 2.5, '2.5M+'), ('Creator Marathon', 'reel views', 2.14, '2.14M')]
-groups = [('Scale', [('11', 'major national &amp; international initiatives'), ('900+', 'students trained or engaged'), ('5,000+', 'hours of training delivered')]),
+groups = [('Scale', [('11', 'major national &amp; international projects delivered'), ('900+', 'students trained or engaged'), ('5,000+', 'hours of training delivered')]),
           ('Creators', [('160', 'MoUs signed with creators'), ('200+', 'creators on one stage at Influencia 3.0'), ('500+', 'IIP registrations')]),
           ('Content', [('692', 'reels made in 120 hours'), ('2.14M', 'reel views, zero paid media'), ('1.5M+', 'views a month on 7 student pages')]),
           ('Business', [('₹5.18L', 'earned through projects &amp; consultancy'), ('7+', 'digital products built in-house'), ('80+', 'MBA – AI for Business admissions')])]
 fl = ['World’s first Creator Marathon', 'India’s first Influencer Incubation Program', 'India’s first university influencer certification', 'Biggest creator gathering in the country']
 sb = ''.join(f'<div class="sbg rv" style="--d:{i}"><p class="sbk">{g}</p>' + ''.join(f'<div class="sbn"><b>{num(n)}</b><span>{l}</span></div>' for n, l in items) + '</div>' for i, (g, items) in enumerate(groups))
-add(sec('delivered', 'Eight months in numbers', 'Eight months.|Everything delivered.', 'From the February launch to December 2026: world firsts, India firsts and every planned initiative delivered.',
+add(sec('delivered', 'Eight months in numbers', 'Eight months.|Everything delivered.', 'From the February launch to December 2026: world firsts, India firsts and every planned project delivered.',
         f'''<div class="dgrid2"><div class="reach rv"><p class="lbl lt">Combined reach</p><div class="big">{num('150M+')}</div><p>audience reached by our flagship events</p>
 {''.join(f'<div class="rrow"><div class="rt"><span>{a} · {b}</span><b>{v}</b></div><div class="bar"><i style="--w:{max(n/148*100, 3):.1f}%"></i></div></div>' for a, b, n, v in reach)}
 <div class="rfl">{''.join(f'<span>★ {x}</span>' for x in fl)}</div></div>
@@ -168,7 +168,7 @@ def tthumb(p):
     if p is None: return '<div class="tth red"><img src="img/coe.png" alt="CoE logo" class="lgo"></div>'
     if p == 'GRAD': return f'<div class="tth red">{ic("grad")}</div>'
     return f'<div class="tth">{img(p)}</div>'
-add(sec('timeline', 'February to December 2026', 'Eleven initiatives.|All delivered.', '',
+add(sec('timeline', 'February to December 2026', 'Eleven major projects.|All delivered.', '',
         f'<div class="tl" id="tl"><div class="tlline"><i id="tlfill"></i></div>' + ''.join(
             f'<div class="ti rv {"r" if i % 2 else "l"}"><span class="dot"></span><div class="tc">{tthumb(p)}<div><span class="td">{d}</span><h3>{t}</h3><p>{s}</p></div></div></div>' for i, (d, t, s, p) in enumerate(tl)) + '</div>'))
 
