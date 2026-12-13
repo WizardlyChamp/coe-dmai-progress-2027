@@ -28,7 +28,7 @@ if (root.classList.contains('js')) {
       e.target.querySelectorAll('.cnt').forEach(runCount);
       io.unobserve(e.target);
     }
-  }, {threshold: .15, rootMargin: '0px 0px -6% 0px'});
+  }, {threshold: 0, rootMargin: '0px 0px -4% 0px'});
   document.querySelectorAll('.rv,.sbar i').forEach(el => io.observe(el));
   /* counters outside a reveal block */
   const cio = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { if (!e.target.closest('.rv')) runCount(e.target); cio.unobserve(e.target); } }, {threshold: .6});
@@ -42,7 +42,9 @@ const secs = links.map(a => document.querySelector(a.getAttribute('href')));
 const par = [...document.querySelectorAll('[data-par]')];
 const tl = document.getElementById('tl'), tlf = document.getElementById('tlfill');
 const six = document.getElementById('six'), sixf = document.getElementById('sixf'), s6 = six ? [...six.querySelectorAll('.s6')] : [];
-let active = null, ticking = false;
+const dots = [...document.querySelectorAll('.dots a')];
+const dsecs = dots.map(a => document.querySelector(a.getAttribute('href')));
+let active = null, dact = null, ticking = false;
 const frame = () => {
   ticking = false;
   const h = innerHeight, y = scrollY, max = document.body.scrollHeight - h;
@@ -51,9 +53,13 @@ const frame = () => {
   secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < h * .35) cur = links[i]; });
   if (cur !== active) {
     if (active) active.classList.remove('on');
-    if (cur) { cur.classList.add('on'); cur.scrollIntoView({block: 'nearest', inline: 'center'}); }
+    if (cur) { cur.classList.add('on'); const box = cur.parentElement; box.scrollTo({left: cur.offsetLeft - box.clientWidth / 2 + cur.offsetWidth / 2, behavior: 'auto'}); }
     active = cur;
   }
+  let dc = dots[0];
+  dsecs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < h * .5) dc = dots[i]; });
+  if (y >= max - 4) dc = dots[dots.length - 1];
+  if (dc !== dact) { if (dact) { dact.classList.remove('on'); dact.removeAttribute('aria-current'); } dc.classList.add('on'); dc.setAttribute('aria-current', 'true'); dact = dc; }
   if (reduce) return;
   for (const el of par) {
     const r = el.getBoundingClientRect();

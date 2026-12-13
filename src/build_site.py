@@ -360,7 +360,14 @@ add(sec('march', 'First 90 days · by 31 March 2027', 'What we will deliver by M
         '<div class="g3 col3">' + ''.join(f'<div class="card bs rv" style="--d:{i%3}"><b>{num(n)}</b><span>{l}</span></div>' for i, (n, l) in enumerate(tg)) + '</div>'
         '<div class="g3 msteps">' + ''.join(f'<div class="rv" style="--d:{i}"><b>{a} · {b}</b><span>{c}</span></div>' for i, (a, b, c) in enumerate(steps)) + '</div><p class="note">Targets are projections, reviewed every month.</p>'))
 
-add('''<footer class="foot"><div class="wrap"><img src="img/coe.png" alt="Centre of Excellence logo"><h2>Thank you</h2><p>Centre of Excellence in Digital Marketing &amp; AI · Chandigarh University</p><a href="https://coe.xperiia.com">coe.xperiia.com</a></div></footer>''')
+
+# ------------------------------------------------------------ SECTION DOTS (fixed, right side)
+dotl = [('top', 'Cover'), ('pillars', 'Who we are'), ('delivered', 'Delivered'), ('timeline', 'Timeline'), ('events', 'Events'), ('clients', 'Clients'),
+        ('pages', 'Student pages'), ('goals', '2027 goals'), ('schbang', 'CoE × Schbang'), ('products', 'IIP and products'), ('board', 'Advisory Board'),
+        ('council', 'Creator &amp; Brand Council'), ('mous', 'MoUs into activities'), ('visits', 'Industry visits'), ('magazine', 'Magazine'), ('people', 'People'),
+        ('calendar', '2027 events'), ('sides', 'What each side gets'), ('march', 'By March 2027'), ('end', 'Thank you')]
+add('<nav class="dots" aria-label="Sections">' + ''.join(f'<a href="#{a}" aria-label="{b}"><span>{b}</span></a>' for a, b in dotl) + '</nav>')
+add('''<footer class="foot" id="end"><div class="wrap"><img src="img/coe.png" alt="Centre of Excellence logo"><h2>Thank you</h2><p>Centre of Excellence in Digital Marketing &amp; AI · Chandigarh University</p><a href="https://coe.xperiia.com">coe.xperiia.com</a></div></footer>''')
 
 css = open(os.path.join(W, 'site.css')).read()
 js = open(os.path.join(W, 'site.js')).read()
