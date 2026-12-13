@@ -118,8 +118,8 @@ add(f"""<section class="gate" id="gate" aria-label="Achievements at a glance"><d
 <div class="ginner"><p class="glbl">Eight months · February to December 2026</p><h2 class="gh">Eight months of <em>firsts.</em></h2>
 <div class="gtiles">{gtiles}</div>
 <div class="gband">{''.join(f'<div><b>{num(a)}</b><small>{b}</small></div>' for a, b in gband)}</div></div>
-<div class="door dl" aria-hidden="true"><div class="dpan"><i></i><i></i></div><div class="dtxt"><small>Centre of Excellence</small><b>Eight</b>{dst(dl_st)}{dfs(dl_f)}</div><span class="knob"></span></div>
-<div class="door dr" aria-hidden="true"><div class="dpan"><i></i><i></i></div><div class="dtxt"><small>Digital Marketing &amp; AI</small><b>months</b>{dst(dr_st)}{dfs(dr_f)}</div><span class="knob"></span></div>
+<div class="gdoor dl" aria-hidden="true"><div class="dpan"><i></i><i></i></div><div class="dtxt"><small>Centre of Excellence</small><b>Eight</b>{dst(dl_st)}{dfs(dl_f)}</div><span class="knob"></span></div>
+<div class="gdoor dr" aria-hidden="true"><div class="dpan"><i></i><i></i></div><div class="dtxt"><small>Digital Marketing &amp; AI</small><b>months</b>{dst(dr_st)}{dfs(dr_f)}</div><span class="knob"></span></div>
 <div class="gseal" aria-hidden="true"><div class="gsb"><img src="img/coe.png" alt=""></div><span>Scroll to open ↓</span></div>
 </div></section>""")
 
