@@ -144,7 +144,7 @@ add(sec('pillars', 'CoE framework', 'Four pillars.|One closed loop.', 'Research 
 
 # ------------------------------------------------------------ DELIVERED (dark)
 reach = [('Influencia 3.0', 'combined reach', 148, '148M+'), ('World Influencer Day', 'combined reach', 2.5, '2.5M+'), ('Creator Marathon', 'reel views', 2.14, '2.14M')]
-groups = [('Scale', [('11', 'major national &amp; international initiatives'), ('900+', 'students trained or engaged'), ('5,000+', 'hours of training delivered')]),
+groups = [('Scale', [('11', 'major national &amp; international initiatives'), ('900+', 'students trained or engaged'), ('₹0', 'paid to 200+ creators at Influencia 3.0')]),
           ('Creators', [('160', 'MoUs signed with creators'), ('200+', 'creators on one stage at Influencia 3.0'), ('500+', 'IIP registrations')]),
           ('Content', [('692', 'reels made in 120 hours'), ('2.14M', 'reel views, zero paid media'), ('1.5M+', 'views a month on 7 student pages')]),
           ('Business', [('₹5.18L', 'earned through projects &amp; consultancy'), ('7+', 'digital products built in-house'), ('80+', 'MBA – AI for Business admissions')])]
