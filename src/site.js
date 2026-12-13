@@ -1,0 +1,95 @@
+const root = document.documentElement;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if ('IntersectionObserver' in window && !reduce) root.classList.add('js');
+
+/* counters: animate the digits inside a value like ₹5.18L, 1.5M+, 10,000+ */
+const runCount = el => {
+  const raw = el.dataset.v; const m = raw.match(/[\d,.]+/);
+  if (!m || reduce) return;
+  const str = m[0], target = parseFloat(str.replace(/,/g, ''));
+  if (!isFinite(target) || target === 0) return;
+  const dec = (str.split('.')[1] || '').length, comma = str.includes(',');
+  const pre = raw.slice(0, m.index), post = raw.slice(m.index + str.length);
+  const t0 = performance.now(), dur = 1400;
+  const step = now => {
+    const p = Math.min(1, (now - t0) / dur), e = 1 - (1 - p) ** 3;
+    let v = (target * e).toFixed(dec);
+    if (comma) v = Number(v).toLocaleString('en-US', {minimumFractionDigits: dec, maximumFractionDigits: dec});
+    el.textContent = pre + v + post;
+    if (p < 1) requestAnimationFrame(step); else el.textContent = raw;
+  };
+  requestAnimationFrame(step);
+};
+
+if (root.classList.contains('js')) {
+  const io = new IntersectionObserver(es => {
+    for (const e of es) if (e.isIntersecting) {
+      e.target.classList.add('in');
+      e.target.querySelectorAll('.cnt').forEach(runCount);
+      io.unobserve(e.target);
+    }
+  }, {threshold: .15, rootMargin: '0px 0px -6% 0px'});
+  document.querySelectorAll('.rv,.sbar i').forEach(el => io.observe(el));
+  /* counters outside a reveal block */
+  const cio = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { if (!e.target.closest('.rv')) runCount(e.target); cio.unobserve(e.target); } }, {threshold: .6});
+  document.querySelectorAll('.cnt').forEach(el => cio.observe(el));
+}
+
+/* nav: progress bar, active link, parallax, timeline + six-step fill */
+const prog = document.getElementById('prog');
+const links = [...document.querySelectorAll('.links a')];
+const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+const par = [...document.querySelectorAll('[data-par]')];
+const tl = document.getElementById('tl'), tlf = document.getElementById('tlfill');
+const six = document.getElementById('six'), sixf = document.getElementById('sixf'), s6 = six ? [...six.querySelectorAll('.s6')] : [];
+let active = null, ticking = false;
+const frame = () => {
+  ticking = false;
+  const h = innerHeight, y = scrollY, max = document.body.scrollHeight - h;
+  prog.style.width = (max > 0 ? y / max * 100 : 0) + '%';
+  let cur = null;
+  secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < h * .35) cur = links[i]; });
+  if (cur !== active) {
+    if (active) active.classList.remove('on');
+    if (cur) { cur.classList.add('on'); cur.scrollIntoView({block: 'nearest', inline: 'center'}); }
+    active = cur;
+  }
+  if (reduce) return;
+  for (const el of par) {
+    const r = el.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > h) continue;
+    const k = parseFloat(el.dataset.par), c = (r.top + r.height / 2 - h / 2);
+    const t = el.querySelector('img') || el;
+    t.style.transform = `translateY(${(-c * k).toFixed(1)}px)`;
+  }
+  if (tl) { const r = tl.getBoundingClientRect(); tlf.style.height = Math.max(0, Math.min(1, (h * .6 - r.top) / r.height)) * 100 + '%'; }
+  if (six) {
+    const r = six.getBoundingClientRect(), p = Math.max(0, Math.min(1, (h * .75 - r.top) / (h * .45)));
+    sixf.style.width = p * 100 + '%';
+    s6.forEach((s, i) => s.classList.toggle('on', p >= i / 5 - .001));
+  }
+};
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, {passive: true});
+addEventListener('resize', frame);
+frame();
+
+/* gallery buttons and arrow keys */
+const gal = document.getElementById('gal');
+const slide = d => { const f = gal.querySelector('figure'); gal.scrollBy({left: d * (f.offsetWidth + 16), behavior: reduce ? 'auto' : 'smooth'}); };
+document.getElementById('gp').addEventListener('click', () => slide(-1));
+document.getElementById('gn').addEventListener('click', () => slide(1));
+gal.tabIndex = 0;
+gal.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); slide(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); slide(-1); } });
+
+/* MoU health score builder */
+const mi = [...document.querySelectorAll('.mi')], gf = document.getElementById('gf'), sv = document.getElementById('sv'), sl = document.getElementById('sl');
+const score = () => {
+  const s = Math.min(100, mi.filter(b => b.getAttribute('aria-pressed') === 'true').reduce((a, b) => a + Number(b.dataset.p), 0));
+  sv.textContent = s; gf.style.strokeDasharray = s + ' 100';
+  sl.textContent = s === 0 ? 'Pick an activity' : s >= 60 ? 'Active' : s >= 25 ? 'Delivering' : 'Activity agreed';
+};
+mi.forEach(b => b.addEventListener('click', () => { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); score(); }));
+document.getElementById('sreset').addEventListener('click', () => { mi.forEach(b => b.setAttribute('aria-pressed', 'false')); score(); });
+/* start with a realistic example so the gauge is not empty */
+[0, 1, 3, 4].forEach(i => mi[i] && mi[i].setAttribute('aria-pressed', 'true'));
+score();
