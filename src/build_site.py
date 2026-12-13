@@ -93,7 +93,7 @@ add(f'''<nav class="nav" id="nav" aria-label="Sections menu"><div class="navin">
 
 # ------------------------------------------------------------ GATE: doors open on scroll to reveal achievements
 gt = [('inf3_hall', 'Events', 'Influencia 3.0: the biggest creator gathering in the country, 200+ creators on one stage', [('200+', 'creators'), ('148M+', 'combined reach')], '#events'),
-      ('cm_hero', 'Creator Marathon', 'The world’s first Creator Marathon: 692 reels in 5 days for BBLUNT, Shopsy, upGrad, Aqualogica and Charmacy Milano', [('692', 'reels in 120 hours'), ('2.14M', 'views, zero paid media')], '#cmtrend'),
+      ('cm_hero', 'Creator Marathon', 'The world’s first Creator Marathon: 5 brands, 5 days, 692 reels', [('692', 'reels in 120 hours'), ('2.14M', 'views, zero paid media')], '#cmtrend'),
       ('cm_shopsy', 'Influencer Incubation Program', 'India’s first university-run influencer incubation program', [('500+', 'IIP registrations'), ('1st', 'university influencer certification in India')], '#iip'),
       ('CLIENTS', 'Projects &amp; consultancy', 'Real revenue from real brands, from startups to Swiggy', [('₹5.18L', 'earned through projects &amp; consultancy'), ('9', 'paying clients')], '#clients'),
       ('p_ripplr', 'Digital products', '7+ SaaS tools built inside the CoE, ready to monetise', [('7+', 'SaaS tools built in-house'), ('₹4,999', 'Ripplr campaigns for brands start at')], '#built'),
