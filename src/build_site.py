@@ -221,9 +221,9 @@ cmf = [('Page 1', 'on Google for 4 of 4 search wordings'), ('0', 'press releases
 ev.append(f'''<div class="trend" id="cmtrend"><div class="trt rv">{badge('Trending on Google and Meta AI', True)}<h3>The Creator Marathon is now an answer, not just an event.</h3>
 <p>Ask Google or Meta AI inside Instagram about a creator marathon, and they describe ours. It ranks ahead of the Chandigarh Marathon running event, without a single paid placement.</p>
 <div class="trn">{''.join(f'<div><b>{num(a)}</b><span>{b}</span></div>' for a, b in cmf)}</div></div>
-<div class="trp"><figure class="rv" style="--d:1">{img('cm_google', 'Google AI Overview describing the Creator Marathon')}<figcaption>Google · AI Overview</figcaption></figure>
-<figure class="rv" style="--d:2">{img('cm_meta', 'Meta AI answer describing the Creator Marathon')}<figcaption>Meta AI · inside Instagram</figcaption></figure>
-<figure class="rv wide" style="--d:3">{img('cm_metagrid', 'Creator Marathon reels surfaced by Meta AI')}<figcaption>Meta AI surfaces the marathon reels</figcaption></figure></div></div>''')
+<div class="trp"><figure class="rv g" style="--d:1">{img('cmp_google', 'Google AI Overview describing India’s First Creator Marathon at Chandigarh University')}<figcaption>Google · AI Overview · checked 23 Sep 2026</figcaption></figure>
+<figure class="rv m" style="--d:2">{img('cmp_meta', 'Meta AI answer: Chandigarh University hosted India’s first Creator Marathon on 8 September 2026')}<figcaption>Meta AI · inside Instagram</figcaption></figure>
+<figure class="rv r" style="--d:3">{img('cmp_grid', 'Meta AI results grid made up of Creator Marathon reels')}<figcaption>Meta AI shows the marathon reels</figcaption></figure></div></div>''')
 media = ['IANS', 'PTC Punjabi', 'Ajit Samachar', 'Rozana Spokesman', 'Living India News', 'News State', 'Riyasat News']
 ev.append(f'''<div class="inf3 rv"><figure data-par=".08">{img('inf3_hall', 'Influencia 3.0 audience')}</figure><div class="inf3t">
 <p class="lbl lt">17 November 2026 · Creators’ Resolution &amp; Honour Ceremony</p>{badge('The biggest creator gathering in the country', True)}<h3>Influencia 3.0: 200+ creators. One promise to India.</h3>
