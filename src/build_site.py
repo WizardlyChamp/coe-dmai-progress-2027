@@ -86,7 +86,7 @@ add(f'''<header class="hero" id="top">
 
 # ------------------------------------------------------------ NAV
 navs = [('gate', 'Milestones'), ('pillars', 'Who we are'), ('delivered', 'Delivered'), ('timeline', 'Timeline'), ('events', 'Events'), ('clients', 'Clients'), ('built', 'Products built'), ('pages', 'Student pages'),
-        ('goals', '2027 goals'), ('schbang', 'Schbang'), ('products', 'Products'), ('board', 'Advisory Board'), ('council', 'Council'), ('mous', 'MoUs'), ('magazine', 'Magazine'), ('calendar', '2027 events'), ('march', 'By March')]
+        ('goals', '2027 goals'), ('schbang', 'Schbang'), ('creatorx', 'Creator X'), ('products', 'Products'), ('board', 'Advisory Board'), ('council', 'Council'), ('mous', 'MoUs'), ('magazine', 'Magazine'), ('eventplan', 'Jan–Jun events'), ('calendar', '2027 events'), ('march', 'By March')]
 add(f'''<nav class="nav" id="nav" aria-label="Sections menu"><div class="navin"><a href="#top" class="nl"><img src="img/coe_d.png" alt="CoE"></a>
 <div class="links scroll">{''.join(f'<a href="#{a}">{b}</a>' for a, b in navs)}</div><img src="img/cu_real.png" alt="Chandigarh University" class="cu"></div><div class="prog" id="prog"></div></nav>''')
 
@@ -111,7 +111,15 @@ def gvis(k):
     if k == 'PAGES':
         return '<div class="gv red"><div class="gav">' + ''.join(f'<img src="img/av_{a}.png" alt="">' for a in ['coe', 'zindagi', 'ladlee', 'litti', 'iip', 'upvibes', 'south']) + '</div></div>'
     return f'<div class="gv">{img(k)}</div>'
-gtiles = ''.join(f'<a class="gt" href="{h}" style="--d:{i}">{gvis(v)}<div class="gtx"><span class="gk">{k}</span><h3>{t}</h3><div class="gn">' + ''.join(f'<div><b>{num(a)}</b><small>{b}</small></div>' for a, b in st) + '</div></div></a>' for i, (v, k, t, st, h) in enumerate(gt))
+GD = ['17 Nov 2026. 200+ creators with 148M+ combined reach took the Creators’ Sankalp, 135 signed MoUs, and Creator X was launched on stage. No influencer was paid to attend.',
+      '8–12 Sep 2026. BBLUNT, Shopsy, upGrad, Aqualogica and Charmacy Milano: one brand a day, 24 hours per brief, and 2.14M views with zero paid media.',
+      'Launched 20 May 2026. Students learn scripting, shooting, growth and brand deals, and IIP creators promote CU events and admissions on their own pages.',
+      '10 engagements for 9 clients, including Millipixel, SkillLab, YellowStone, Swiggy and a Dubai-based company. Each project also becomes a live classroom case.',
+      'Hallmark, Ripplr, Profile Lab, Niche Finder, SEO Terminal, Xperiia Pulse and the Creator Marathon platform, all designed and built at the CoE.',
+      'Masterclasses by globally acclaimed experts, plus workshops and live projects: 5,000+ hours of training for 900+ students.',
+      'Seven campus pages run by the CoE team, including zindagiatcu, carry every event and campaign to 1.5M+ views a month.',
+      '160+ creator MoUs signed in 2026, and a co-branded certification with Schbang arriving in 2027, a first for India.']
+gtiles = ''.join(f'<a class="gt" href="{h}" style="--d:{i}">{gvis(v)}<div class="gtx"><span class="gk">{k}</span><h3>{t}</h3><div class="gn">' + ''.join(f'<div><b>{num(a)}</b><small>{b}</small></div>' for a, b in st) + f'</div><p class="gd">{GD[i]}<span>View full section →</span></p></div></a>' for i, (v, k, t, st, h) in enumerate(gt))
 dst = lambda xs: '<div class="dst">' + ''.join(f'<div><b>{num(a)}</b><small>{b}</small></div>' for a, b in xs) + '</div>'
 dfs = lambda xs: '<ul class="dfs">' + ''.join(f'<li>★ {x}</li>' for x in xs) + '</ul>'
 add(f"""<section class="gate" id="gate" aria-label="Achievements at a glance"><div class="gstick">
@@ -315,6 +323,25 @@ add(sec('schbang', 'Industry partnership · introducing in 2027', 'A joint certi
     ('users', 'Inside IIP', 'Schbang in the Influencer Incubation Program', 'Agency know-how brought into IIP, so incubated creators learn how a top agency works with creators.')]))}
 <p class="why rv"><b>Why it matters:</b> an agency-backed credential for our students, and a stronger path from IIP to paid brand work. Partnership scope is being finalised.</p></div></div>'''))
 
+
+# ------------------------------------------------------------ CREATOR X CERTIFICATION
+cxf = [('12', 'weeks'), ('45', 'contact hours'), ('29', 'hours of hands-on practice'), ('3', 'credits (proposed)')]
+cxu = [('Unit I', 'Weeks 1–3', 'Creator identity &amp; storytelling', 'Psychology of influence, India’s creator economy, niche and positioning, the profile as a storefront, hooks and scripting.'),
+       ('Unit II', 'Weeks 4–7', 'Production, AI &amp; growth', 'On-camera presence, mobile production, editing, the AI creator toolkit, platform analytics and building an owned audience.'),
+       ('Unit III', 'Weeks 8–10', 'The business of influence', 'ASCI and consumer-protection rules, income beyond brand deals, media kits and pricing, pitching, contracts, GST and repeat deals.'),
+       ('Capstone', 'Weeks 11–12', 'Capstone clinic and Demo Day', 'Each learner presents a complete brand campaign and campaign report to a brand and industry jury.')]
+cxr = [('Certification', 'External learners, working professionals and creators', 'Certificate of Completion'),
+       ('Value Added Course', 'CU students', 'CU credit certificate'),
+       ('Open Elective', 'CU students across programmes', 'Credits on the grade sheet')]
+add(sec('creatorx', 'Certification programme · first batch January 2027', 'Creator X.|India’s first university influencer certification.', 'A 12-week course from the CoE that takes a learner from a first post to a paid, compliant brand partnership. Built on what we learned running IIP.',
+        f'''<div class="czp"><div class="czl rv"><figure>{img('creatorx', 'Creator X launch at Influencia 3.0')}</figure>
+<p class="lbl">Creator X: Certification Course in Influencer Marketing &amp; Content Creation</p>
+<div class="czf">{''.join(f'<div><b>{num(a)}</b><span>{b}</span></div>' for a, b in cxf)}</div>
+<p class="czm">Live evening classes online, recordings on the LMS, Demo Day in hybrid mode. No prerequisites: a smartphone and an Instagram or YouTube account.</p></div>
+<div class="czus">{''.join(f'<div class="card czu rv" style="--d:{i}"><p class="lbl">{a} · {w}</p><h3>{h}</h3><p>{d}</p></div>' for i, (a, w, h, d) in enumerate(cxu))}</div></div>
+<div class="czr">{''.join(f'<div class="rv" style="--d:{i}"><b>{a}</b><span>{b}</span><small>{c}</small></div>' for i, (a, b, c) in enumerate(cxr))}</div>
+<p class="why rv"><b>Practice-led:</b> 29 of the 45 hours are practical, and every chapter produces an output that feeds the next. ASCI and the Indian Influencer Governing Council (IIGC) are proposed industry partners.</p>''', 'tint'))
+
 # ------------------------------------------------------------ IIP x RIPPLR + PRODUCTS
 door = lambda t, s, xs: f'<div class="card pc door rv"><p class="lbl">{s}</p><h3>{t}</h3><ol>{"".join(f"<li>{x}</li>" for x in xs)}</ol></div>'
 logos = ''.join(f'<img src="img/b_{b}.png" alt="{b}">' for b in ['swiggy', 'zomato', 'zepto', 'blinkit', 'mamaearth', 'nykaa', 'myntra'])
@@ -438,10 +465,27 @@ add(sec('people', 'People and structure · from January 2027', 'Students deliver
 <div class="card st rv">{ic('award')}<div><h3>Internship certificates, earned not given</h3><p>Issued by Xperiia after 8+ weeks, 120+ hours and two shipped deliverables, with mentor sign-off.</p></div></div>
 <div class="card st rv">{ic('school')}<div><h3>School outreach for admissions</h3><p>Free “AI and the Creator Economy” workshops in 12 schools, reaching about 1,500 Class 11–12 students.</p></div></div></div></div>'''))
 
+
+# ------------------------------------------------------------ EVENT PLAN JAN-JUN 2027
+epl = [('5 Jan', 'Pre-launch', 'Apexathon 2027 · “Unboxing”', 'Launch event · Offline', 'Unveils the Apexathon theme, problem statements, prizes and partners, and opens national registrations on Unstop.', '300', 'Registrations open with a campus-wide reel campaign'),
+       ('12 Jan', 'National Youth Day', 'IIP new cohort launch', 'Programme launch · Offline', 'Application drive, creator screening, induction and a semester mentoring roadmap for each creator.', '150', 'New creators onboarded, each with a niche, content plan and mentor'),
+       ('27 Jan', 'Batch launch', 'Creator X · first batch', 'Certification · Hybrid', 'The 12-week, credit-linked influencer certification opens to CU students and external learners.', '100', 'First batch enrolled; a new credit-linked course from the CoE'),
+       ('13 Feb', 'World Radio Day', 'CoE Podcast launch', 'Live episode · Hybrid', 'A well-known creator and an industry leader on the creator economy and AI, recorded live with a student audience.', '150', 'Podcast live on Spotify and YouTube, 10+ clips, then a monthly series'),
+       ('16–18 Feb', 'Flagship', 'Apexathon 2027', 'National hackathon · Offline', 'National Data Science and AI hackathon: an online round, then a 3-day on-campus finale for 50 teams, with AIM and UIC.', '300', 'National reach, 60% external participants, working prototypes'),
+       ('8 Mar', 'International Women’s Day', 'Women Creators Meet', 'Panel and meet · Offline', 'Women creators and digital entrepreneurs on personal branding, online safety and monetisation, then mentoring circles.', '200', 'Role models and a mentor network for women students'),
+       ('15 Mar', 'World Consumer Rights Day', 'Responsible Influencing Workshop', 'Expert session · Offline', 'Influencer advertising guidelines, disclosure norms, consumer protection and the ethical use of AI content.', '150', 'Students trained in compliant, ethical influencer marketing'),
+       ('26 Mar', 'Competition', 'Creator Marathon 2027', 'Competition · Offline', 'Teams create reels, ad creatives and campaigns on live brand briefs with AI tools, judged by an industry jury.', '120', 'Portfolio-ready campaigns; the AI Powered Creator Lab on show'),
+       ('9 Apr', 'Semester close', 'IIP Demo Day', 'Showcase · Offline', 'IIP creators present their growth, best content and brand collaborations to a jury of brands and agencies.', '200', 'Brand collaborations, internship leads and measured creator growth')]
+epf = [('9', 'events, January to April'), ('1,670', 'expected participants'), ('4', 'set on national and international days'), ('2', 'national-level Apexathon events')]
+add(sec('eventplan', 'Event plan · January to June 2027', 'Nine events.|One semester.', 'Every event has a date, an audience and a measurable outcome. Four of them land on national and international days for extra reach.',
+        '<div class="epf">' + ''.join(f'<div class="rv" style="--d:{i}"><b>{num(a)}</b><span>{b}</span></div>' for i, (a, b) in enumerate(epf)) + '</div>'
+        '<div class="epg">' + ''.join(f'<article class="card epc rv" style="--d:{i%3}"><div class="eph"><b>{d}</b><span>{o}</span></div><h3>{n}</h3><p class="ept">{ty}</p><p class="epd">{ds}</p><div class="epo"><div><b>{num(x)}</b><small>expected</small></div><p><small>Outcome</small>{oc}</p></div></article>' for i, (d, o, n, ty, ds, x, oc) in enumerate(epl)) + '</div>'
+        '<p class="note">Dates are proposed and subject to university approval.</p>', 'dark'))
+
 # ------------------------------------------------------------ CALENDAR
-qs = [('Q1', 'January – March', [('Jan–Mar', 'Influencia Juniors', 'A reel league for Class 11–12 students from 12 schools, finale on campus', 1), ('Feb', 'AdSprint 2.0', 'National · real brand briefs on AdVerse, our own ad simulator', 1), ('Mar', 'Brand Brawl', '10 Tricity businesses rebuilt in 48 hours, re-measured at day 30', 1)]),
+qs = [('Q1', 'January – March', [('Jan–Mar', 'Influencia Juniors', 'A reel league for Class 11–12 students from 12 schools, finale on campus', 1), ('Feb', 'AdSprint 2.0', 'National · real brand briefs on AdVerse, our own ad simulator', 1), ('Mar', 'Brand Brawl', '10 Tricity businesses rebuilt in 48 hours, re-measured at day 30', 1), ('26 Mar', 'Creator Marathon 2027', 'Live brand briefs, AI tools and an industry jury', 0)]),
       ('Q2', 'April – June', [('Apr', 'TEDx edition at APEX', 'Planned with the TEDxChandigarhUniversity licence team', 1), ('Quarterly', 'APEX Ideas Stage', 'Short talks by industry leaders, creators and students', 0)]),
-      ('Q3', 'July – September', [('Sep', 'Creator Marathon 2027', 'The five-brand, five-day reel marathon returns', 0), ('Quarterly', 'APEX Ideas Stage', 'Speakers from the Board, Council and students', 0)]),
+      ('Q3', 'July – September', [('Jul–Sep', 'Creator X batch 2', 'Second batch of the influencer certification', 1), ('Quarterly', 'APEX Ideas Stage', 'Speakers from the Board, Council and students', 0)]),
       ('Q4', 'October – December', [('Nov', 'Influencia 4.0', '“Alphas: Leading the Future”, built on the Influencia 3.0 network', 0), ('Nov', 'Casebook Vol. 1 launch', 'Industry casebook unveiled on the Influencia stage', 1)])]
 add(sec('calendar', 'Signature events · 2027', 'A year of firsts|on our stage.', 'New formats no other campus runs, alongside our returning flagships. Red marks what is new in 2027.',
         '<div class="g4 cal">' + ''.join(f'<div class="qc"><div class="qh rv"><b>{q}</b><span>{r}</span></div>' + ''.join(f'<div class="ev rv {"new" if n else ""}" style="--d:{j}"><small>{m}</small><b>{t}</b><span>{d}</span></div>' for j, (m, t, d, n) in enumerate(e)) + '</div>' for q, r, e in qs) + '</div>'
@@ -464,9 +508,9 @@ add(sec('march', 'First 90 days · by 31 March 2027', 'What we will deliver|by M
 
 # ------------------------------------------------------------ SECTION DOTS (fixed, right side)
 dotl = [('top', 'Cover'), ('gate', 'Milestones &amp; achievements'), ('pillars', 'Who we are'), ('delivered', 'Delivered'), ('timeline', 'Timeline'), ('events', 'Events'), ('clients', 'Clients'), ('built', '7+ digital products'),
-        ('pages', 'Student pages'), ('goals', '2027 goals'), ('schbang', 'CoE × Schbang'), ('products', 'IIP and products'), ('board', 'Advisory Board'),
+        ('pages', 'Student pages'), ('goals', '2027 goals'), ('schbang', 'CoE × Schbang'), ('creatorx', 'Creator X certification'), ('products', 'IIP and products'), ('board', 'Advisory Board'),
         ('council', 'Creator &amp; Brand Council'), ('mous', 'MoUs into activities'), ('visits', 'Industry visits'), ('magazine', 'Magazine'), ('people', 'People'),
-        ('calendar', '2027 events'), ('sides', 'What each side gets'), ('march', 'By March 2027'), ('end', 'Thank you')]
+        ('eventplan', 'Event plan Jan–Jun 2027'), ('calendar', '2027 events'), ('sides', 'What each side gets'), ('march', 'By March 2027'), ('end', 'Thank you')]
 add('<nav class="dots" aria-label="Sections">' + ''.join(f'<a href="#{a}" aria-label="{b}"><span>{b}</span></a>' for a, b in dotl) + '</nav>')
 add('''<footer class="foot" id="end"><div class="wrap"><img src="img/coe.png" alt="Centre of Excellence logo"><h2>Thank you</h2><p>Centre of Excellence in Digital Marketing &amp; AI · Chandigarh University</p><a href="https://coe.xperiia.com">coe.xperiia.com</a></div></footer>''')
 
