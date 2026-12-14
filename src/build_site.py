@@ -376,26 +376,27 @@ org = f'''<div class="org rv"><div class="ob top">Centre of Excellence<b>CoE-DMA
 <div class="studio">{ic('users')}<div><small>Student layer</small><b>Earn While You Learn Studio</b></div><p>Every desk is staffed by students: writers, hosts, researchers, designers and project teams, guided by faculty.</p></div></div>'''
 mem = [('adv_shweta', 'Shweta Sharma', 'Senior Vice President, HR, Millipixels', 'Millipixels', 'India'), ('adv_harjeet', 'Dr. Harjeet S. Gulati', 'Chair, Cerebrent Group · CEO, Millipixels', 'Cerebrent Group', 'India'),
        ('adv_harpreet', 'Harpreet Kaur', 'Adobe', 'Adobe', 'India'), ('adv_freddy', 'Freddy Joseph Walespathy', 'SAS', 'SAS', 'India'),
-       ('SB', 'Sindhu Bhaskar', 'EST Global', 'EST Global', 'India'), ('M', 'Meta nominee', 'Seat reserved for Meta', 'Meta', 'India')]
+       ('adv2_sindhu', 'Sindhu Bhaskar', 'EST Global', 'EST Global', 'India'), ('M', 'Meta nominee', 'Seat reserved for Meta', 'Meta', 'India')]
 adv2 = [('Farouk Khailann', 'CEO', 'Premium Africa Holdings', 'Africa'), ('Vimlesh Kumar Pandey', 'Solution Architect', 'Loyalty Partner', 'Germany'),
         ('Geetu Aggarwal', 'Vice President', 'JPMorgan Chase &amp; Co.', 'New York, USA'), ('DJ Patil', 'Partner', 'GreatPoint Ventures', 'San Francisco, USA'),
         ('Angelica Bahl', 'Professor', 'Metropolitan State University of Denver', 'Denver, USA'), ('James Rajasekar', 'Professor', 'Morningside University, Iowa', 'Iowa, USA'),
         ('Jules Polonetsky', 'CEO', 'Future of Privacy Forum', 'USA'), ('Sujoy Guha', 'CEO', 'CriticaLog India Pvt. Ltd.', 'India'),
         ('Kuldeep Deshpande', 'CEO', 'Ellicium Solutions Pvt. Ltd.', 'India'), ('Mathew Joseph', 'CEO', 'CIMB Bank AI Labs', 'India'),
         ('Shammi Manik', 'CEO', 'New Saraswati House (India) Pvt. Ltd.', 'India'), ('Rachit Chawla', 'CEO', 'Finway FSC &amp; Multyfi', 'India'),
-        ('Ranu Bhatnagar', 'CEO', 'APC Technologies', 'India'), ('Rahul Pinjarkar', 'CEO', 'CHRO', 'India'),
+        ('Ranu Bhatnagar', 'CEO', 'APC Technologies', 'India'), ('Rahul Pinjarkar', 'CHRO', 'formerly Tata Chemicals', 'India'),
         ('Ashish Tewari', 'CEO', 'Tweedle Technologies Pvt. Ltd.', 'India'), ('Gautam Saraogi', 'CEO', 'Go Colors · Go Fashion India Ltd.', 'India')]
 def inits(n):
     w = [x for x in n.replace('Dr. ', '').split() if x[0].isalpha()]
     return (w[0][0] + w[-1][0]).upper()
-mem += [('ADV', n, f'{t}, {o}', o, l) for n, t, o, l in adv2]
-mc = ''.join(f'<article class="card mem rv" style="--d:{i%4}">' + (img(p, n) if p.startswith('adv_') else f'<span class="ini big">{inits(n) if p == "ADV" else p}</span>') + f'<div><small>{l}</small><h3>{n}</h3><p>{r}</p></div></article>' for i, (p, n, r, o, l) in enumerate(mem))
+PH = {'Farouk Khailann':'farouk','Vimlesh Kumar Pandey':'vimlesh','Geetu Aggarwal':'geetu','DJ Patil':'djpatil','Angelica Bahl':'angelica','James Rajasekar':'james','Jules Polonetsky':'jules','Sujoy Guha':'sujoy','Kuldeep Deshpande':'kuldeep','Mathew Joseph':'mathew','Shammi Manik':'shammi','Rachit Chawla':'rachit','Rahul Pinjarkar':'rahul','Gautam Saraogi':'gautam'}
+mem += [(('adv2_' + PH[n]) if n in PH else 'ADV', n, f'{t}, {o}', o, l) for n, t, o, l in adv2]
+mc = ''.join(f'<article class="card mem rv" style="--d:{i%4}">' + (img(p, n) if p.startswith('adv') else f'<span class="ini big">{inits(n) if p == "ADV" else p}</span>') + f'<div><small>{l}</small><h3>{n}</h3><p>{r}</p></div></article>' for i, (p, n, r, o, l) in enumerate(mem))
 assoc = [('as_tie', 'TiE', 'The Indus Entrepreneurs'), ('as_sme', 'SME Chamber', 'SME Development Chamber of India'), ('as_nsic', 'NSIC', 'National Small Industries Corporation'),
          ('as_icai', 'ICAI', 'Institute of Chartered Accountants of India'), ('as_phd', 'PHDCCI', 'PHD Chamber of Commerce and Industry'), ('as_icc', 'ICC', 'Indian Chamber of Commerce'),
          ('as_bombay', 'Bombay Chamber', 'Bombay Chamber of Commerce and Industry'), ('as_iacc', 'IACC', 'Indo-American Chamber of Commerce'),
-         ('', 'CII', 'Confederation of Indian Industry'), ('', 'FICCI', 'Federation of Indian Chambers of Commerce and Industry'), ('', 'ASSOCHAM', 'Associated Chambers of Commerce and Industry of India'),
-         ('', 'NASSCOM', 'National Association of Software and Service Companies'), ('', 'ICSI', 'Institute of Company Secretaries of India'), ('', 'EDII', 'Entrepreneurship Development Institute of India'),
-         ('', 'NEN', 'National Entrepreneurship Network'), ('', 'AIAI', 'All India Association of Industries'), ('', 'CMSME', 'Confederation of Micro, Small and Medium Enterprises'), ('', 'FSME', 'Federation of Small and Medium Enterprises')]
+         ('as_cii', 'CII', 'Confederation of Indian Industry'), ('as_ficci', 'FICCI', 'Federation of Indian Chambers of Commerce and Industry'), ('as_assocham', 'ASSOCHAM', 'Associated Chambers of Commerce and Industry of India'),
+         ('as_nasscom', 'NASSCOM', 'National Association of Software and Service Companies'), ('as_icsi', 'ICSI', 'Institute of Company Secretaries of India'), ('as_edii', 'EDII', 'Entrepreneurship Development Institute of India'),
+         ('as_nen', 'NEN', 'National Entrepreneurship Network'), ('as_aiai', 'AIAI', 'All India Association of Industries'), ('', 'CMSME', 'Confederation of Micro, Small and Medium Enterprises'), ('', 'FSME', 'Federation of Small and Medium Enterprises')]
 asg = ''.join(f'<div class="asc rv" style="--d:{i%6}">' + (f'<img src="img/{p}.png" alt="{a} logo" loading="lazy">' if p else f'<span class="asw" style="font-size:{11 if len(a)<6 else 8.5}px">{a}</span>') + f'<div><b>{a}</b><small>{d}</small></div></div>' for i, (p, a, d) in enumerate(assoc))
 seats = [('Industry &amp; HR leaders', 3, '#7E1915', 'Millipixels, Cerebrent Group, one more'), ('Agencies', 3, '#B3221E', 'Heads of digital, media and creative agencies'),
          ('AI &amp; tech companies', 3, '#E5322D', 'Adobe, SAS, Meta'), ('Professional body', 1, '#D98C80', 'One nominee from an industry body'), ('Creator economy', 2, '#F2C1B8', 'Creator-entrepreneurs')]
