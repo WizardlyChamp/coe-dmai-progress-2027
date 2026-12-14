@@ -124,7 +124,7 @@ slide(f"""<div class="bd">{head('CoE framework', 'Four Pillars. One Closed Loop.
 EVENT_VIEWS = '150M+'
 EVENT_BREAK = [('Influencia 3.0 · combined reach', '148M+'), ('World Influencer Day · combined reach', '2.5M+'), ('Creator Marathon · reel views', '2.14M')]
 nums = [
- ('cal', '11', 'major projects delivered'),
+ ('cal', '11', 'major national &amp; international projects delivered'),
  ('users', '900+', 'students trained or engaged'),
  ('hand', '160', 'MoUs signed with creators'),
  ('rupee', '₹5.18L', 'client work from 9 clients'),

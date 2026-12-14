@@ -133,7 +133,7 @@ gt = [('inf3_hall', 'Events', 'Influencia 3.0: the biggest creator gathering in 
       ('felicitated', 'Partnerships', 'The most creator MoUs signed by any university in the world', [('160+', 'creator MoUs'), ('1st', 'joint certification with Schbang')], '#schbang'),
       ('BOARD', 'Advisory board', 'National and international leaders who set our direction', [('22', 'board members'), ('7', 'international members')], '#board')]
 gband = [('11', 'national &amp; international projects delivered'), ('150M+', 'combined reach'), ('2.14M', 'Creator Marathon views'), ('629', '#ChandigarhUniversity mentions'), ('₹0', 'paid to 200+ creators at Influencia 3.0'), ('80+', 'MBA – AI for Business admissions')]
-dl_st = [('150M+', 'combined reach'), ('11', 'major projects delivered'), ('160', 'creator MoUs')]
+dl_st = [('150M+', 'combined reach'), ('11', 'national &amp; international projects'), ('160', 'creator MoUs')]
 dr_st = [('₹5.18L', 'projects &amp; consultancy'), ('7+', 'digital products'), ('2.14M', 'reel views')]
 dl_f = ['World’s first Creator Marathon', 'India’s first IIP']
 dr_f = ['Biggest creator gathering in India', 'India’s first joint certification with Schbang']
@@ -165,22 +165,22 @@ TT = [('Feb – May', [
         ('21–22 Feb', 'APEX Ad Sprint', '24-hour AI hackathon', 'adsprint', '#adsprint'),
         ('28 Mar', 'Content Masterclass', '80+ students trained', 'masterclass', '#masterclasses'),
         ('15 Apr', 'AI in Action', '100+ students trained', 'aiaction', '#masterclasses'),
-        ('17 Apr', 'Influencia 2.0', 'Zero-cost · 25+ creators · 25 MoUs', 'inf2', '#inf2'),
+        ('17 Apr', 'Influencia 2.0', '25+ creators · 25 MoUs', 'inf2', '#inf2'),
         ('20 May', 'IIP Launch', '500+ registrations', 'cm_shopsy', '#iip')]),
       ('Jul – Dec', [
         ('Jul', 'MBA – AI for Business', '80+ admissions', 'GRAD', '#iip'),
-        ('8–12 Sep', 'Creator Marathon', 'World’s first · 692 reels · 2.14M views', 'cm1', '#cmtrend'),
+        ('8–12 Sep', 'Creator Marathon', '692 reels · 2.14M views', 'cm1', '#cmtrend'),
         ('17 Nov', 'Influencia 3.0', '200+ creators · 135 MoUs', 'inf3_hall', '#events'),
-        ('17 Nov', 'Creator X', 'Creator Lab + certification · 12 weeks', 'creatorx', '#creatorx'),
-        ('2 Dec', 'World Influencer Day', '24 creators · 2.5M+ combined reach', 'wid', '#wid'),
-        ('Nov – Dec', 'Student pages', '1.5M+ views a month · 7 pages · 905 posts', 'PAGES', '#pages')]),
-      ('Built, earned and reached', [
-        ('Built in-house', '7+ digital products', '7+ SaaS tools · 250+ creators on Ripplr', 'p_ripplr', '#built'),
-        ('Projects &amp; consultancy', '₹5.18L earned', '11 projects, India &amp; abroad · 9 clients', 'CLIENTS', '#clients'),
-        ('Training', '5,000+ hours', '900+ students trained or engaged', 'aiaction', '#masterclasses'),
-        ('Creator network', '160+ creator MoUs', 'Signed across our flagship events', 'felicitated', '#events'),
-        ('Combined reach', '150M+ audience', 'Reached by our flagship events', 'inf3_crowd', '#delivered'),
-        ('Board of Advisory', '22 members', '7 international · India, USA, Europe, Africa', 'BOARD', '#board')])]
+        ('17 Nov', 'Creator X', 'Creator Lab + certification', 'creatorx', '#creatorx'),
+        ('2 Dec', 'World Influencer Day', '2.5M+ combined reach', 'wid', '#wid'),
+        ('Nov – Dec', 'Student pages', '1.5M+ views a month', 'PAGES', '#pages')]),
+      ]
+TS = [('cpu', '7+', 'AI-incorporated digital products', 'Monetisable SaaS products, built in-house', '#built'),
+      ('globe', '11', 'major national &amp; international projects delivered', '₹5.18L earned · 9 clients', '#clients'),
+      ('grad', '5,000+', 'hours of training', '900+ students trained or engaged', '#masterclasses'),
+      ('hand', '160+', 'creator MoUs', 'Signed across our flagship events', '#events'),
+      ('phone', '150M+', 'combined audience reach', 'Across our flagship events', '#delivered'),
+      ('award', '22', 'Advisory Board members', '7 international · India, USA, Europe, Africa', '#board')]
 def ttv(k):
     if k == 'COE': return '<div class="ttv red"><img class="lg" src="img/coe_d.png" alt="" style="filter:brightness(0) invert(1)"></div>'
     if k == 'GRAD': return '<div class="ttv red"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>'
@@ -194,6 +194,10 @@ for lab, items in TT:
     for d, t, sub, v, h in items:
         ttrows += f'<a class="tt" href="{h}" style="--d:{_i * .35:.2f}">{ttv(v)}<span class="ttb">{d}</span><div class="ttx"><h3>{t}</h3><p>{sub}</p></div></a>'; _i += 1
     ttrows += '</div></div>'
+ttrows += '<div class="ttr tsr"><div class="ttlab"><span>Built, earned and reached</span><i></i></div><div class="ttg">'
+for k, n, l, sub, h in TS:
+    ttrows += f'<a class="ts" href="{h}" style="--d:{_i * .35:.2f}"><span class="tsi"><svg viewBox="0 0 24 24">{ICON[k]}</svg></span><b class="tsn">{n}</b><span class="tsl">{l}</span><span class="tss">{sub}</span></a>'; _i += 1
+ttrows += '</div></div>'
 
 add(f"""<section class="gate" id="gate" aria-label="Achievements at a glance"><div class="gstick">
 <div class="gbg" aria-hidden="true">{img("inf3_hall", "", "", False)}</div>
@@ -242,10 +246,10 @@ add(sec('delivered', 'Eight months in numbers', 'Community building.|Thought lea
 # ------------------------------------------------------------ TIMELINE
 tl = [('21 Feb', 'CoE launch', 'India’s first CoE in DM &amp; AI', None), ('21–22 Feb', 'APEX Ad Sprint', 'India’s first 24-hour AI hackathon', 'adsprint'),
       ('28 Mar', 'Content Masterclass', 'Global expert · 80+ students', 'masterclass'), ('15 Apr', 'AI in Action', 'Global expert · 100+ students', 'aiaction'),
-      ('17 Apr', 'Influencia 2.0', 'Zero-cost · 25+ creators · 25 MoUs', 'inf2'), ('20 May', 'IIP launch', 'India’s first IIP · 500+ registrations', 'cm_shopsy'),
+      ('17 Apr', 'Influencia 2.0', '25+ creators · 25 MoUs', 'inf2'), ('20 May', 'IIP launch', 'India’s first IIP · 500+ registrations', 'cm_shopsy'),
       ('Jul', 'MBA – AI for Business', '80+ admissions', 'GRAD'), ('8–12 Sep', 'Creator Marathon', 'The world’s first · 692 reels · 2.14M views', 'cm_hero'),
       ('17 Nov', 'Influencia 3.0', 'Biggest creator gathering in the country', 'inf3_hall'), ('17 Nov', 'Creator X', 'Creator Lab + certification', 'creatorx'),
-      ('2 Dec', 'World Influencer Day', '24 creators · 2.5M+ combined reach', 'wid')]
+      ('2 Dec', 'World Influencer Day', '2.5M+ combined reach', 'wid')]
 def tthumb(p):
     if p is None: return '<div class="tth red"><img src="img/coe.png" alt="CoE logo" class="lgo"></div>'
     if p == 'GRAD': return f'<div class="tth red">{ic("grad")}</div>'
