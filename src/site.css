@@ -732,3 +732,15 @@ html{scroll-snap-type:y proximity}
 .sbn span{font-size:13px;margin-top:7px;min-height:2.7em}
 .sbg:nth-child(odd) .sbn:first-of-type b,.sbg:nth-child(even) .sbn:nth-of-type(2) b{color:#fff}
 .sbg .sbn:first-of-type b{color:#FF9A90!important}
+/* v17 board: 22 members + associations */
+.mems{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
+@media(min-width:1100px){.mems{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mem{padding:12px;gap:14px;align-items:center}
+.mem img,.mem .ini.big{width:72px;height:84px;font-size:24px}
+.mem h3{font-size:17px;line-height:1.2}.mem p{font-size:13px;line-height:1.35}.mem small{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
+.asg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px;margin-top:20px}
+@media(min-width:1100px){.asg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.asc{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.asc img,.asw{width:56px;height:56px;flex:none;border-radius:10px;background:#fff;object-fit:contain;padding:4px;box-sizing:border-box}
+.asw{display:flex;align-items:center;justify-content:center;background:#7E1915;color:#fff;font:800 11px var(--hd);letter-spacing:.02em;padding:4px;text-align:center;line-height:1.05;word-break:normal}
+.asc b{display:block;font-size:15px}.asc small{display:block;color:var(--mute);font-size:12.5px;line-height:1.3}

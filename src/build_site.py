@@ -371,13 +371,32 @@ add(sec('products', 'Influencer Incubation Program 2.0 and our own AI products',
 desks = [('MoU &amp; Partnerships', 'Maps, activates and renews all 135+ MoUs'), ('Industry Connect Portal', 'Partners post briefs; student teams deliver'), ('Events &amp; Stages', 'TEDx at APEX, Ideas Stage, Influencia'),
          ('Influencia Digital Magazine', 'Four issues and a monthly podcast'), ('Innovation &amp; AI Pilots', 'Partner problems turned into AI prototypes'), ('Government &amp; Professional Bodies', 'CII, NAL Academy and industry bodies')]
 org = f'''<div class="org rv"><div class="ob top">Centre of Excellence<b>CoE-DMAI · Digital Marketing &amp; AI</b></div><i class="vl"></i>
-<div class="orow"><div class="ob adv">Advisory body · 12 seats<b>Industry Advisory Board</b></div><i class="hl"></i><div class="ob ad">Assistant Director · Sameep Kaur Gill<b>Industry Liaisoning &amp; Innovation</b></div><i class="hl"></i><div class="ob adv">Advisory body · 16 seats<b>Creator &amp; Brand Council of India</b></div></div><i class="vl"></i>
+<div class="orow"><div class="ob adv">Advisory body · 22 members<b>Industry Advisory Board</b></div><i class="hl"></i><div class="ob ad">Assistant Director · Sameep Kaur Gill<b>Industry Liaisoning &amp; Innovation</b></div><i class="hl"></i><div class="ob adv">Advisory body · 16 seats<b>Creator &amp; Brand Council of India</b></div></div><i class="vl"></i>
 <div class="desks">{''.join(f'<div class="card desk rv" style="--d:{i}"><small>Desk {i+1}</small><b>{t}</b><span>{d}</span></div>' for i, (t, d) in enumerate(desks))}</div>
 <div class="studio">{ic('users')}<div><small>Student layer</small><b>Earn While You Learn Studio</b></div><p>Every desk is staffed by students: writers, hosts, researchers, designers and project teams, guided by faculty.</p></div></div>'''
-mem = [('adv_shweta', 'Shweta Sharma', 'Senior Vice President, HR, Millipixels', 'Millipixels'), ('adv_harjeet', 'Dr. Harjeet S. Gulati', 'Chair, Cerebrent Group · CEO, Millipixels', 'Cerebrent Group'),
-       ('adv_harpreet', 'Harpreet Kaur', 'Adobe · title to be confirmed', 'Adobe'), ('adv_freddy', 'Freddy Joseph Walespathy', 'SAS · title to be confirmed', 'SAS'),
-       ('SB', 'Sindhu Bhaskar', 'EST Global · title to be confirmed', 'EST Global'), ('M', 'Meta nominee', 'Seat reserved for Meta, nominee to be announced', 'Meta')]
-mc = ''.join(f'<article class="card mem rv" style="--d:{i%3}">' + (img(p, n) if p.startswith('adv') else f'<span class="ini big">{p}</span>') + f'<div><small>Seat {i+1} · {o}</small><h3>{n}</h3><p>{r}</p></div></article>' for i, (p, n, r, o) in enumerate(mem))
+mem = [('adv_shweta', 'Shweta Sharma', 'Senior Vice President, HR, Millipixels', 'Millipixels', 'India'), ('adv_harjeet', 'Dr. Harjeet S. Gulati', 'Chair, Cerebrent Group · CEO, Millipixels', 'Cerebrent Group', 'India'),
+       ('adv_harpreet', 'Harpreet Kaur', 'Adobe', 'Adobe', 'India'), ('adv_freddy', 'Freddy Joseph Walespathy', 'SAS', 'SAS', 'India'),
+       ('SB', 'Sindhu Bhaskar', 'EST Global', 'EST Global', 'India'), ('M', 'Meta nominee', 'Seat reserved for Meta', 'Meta', 'India')]
+adv2 = [('Farouk Khailann', 'CEO', 'Premium Africa Holdings', 'Africa'), ('Vimlesh Kumar Pandey', 'Solution Architect', 'Loyalty Partner', 'Germany'),
+        ('Geetu Aggarwal', 'Vice President', 'JPMorgan Chase &amp; Co.', 'New York, USA'), ('DJ Patil', 'Partner', 'GreatPoint Ventures', 'San Francisco, USA'),
+        ('Angelica Bahl', 'Professor', 'Metropolitan State University of Denver', 'Denver, USA'), ('James Rajasekar', 'Professor', 'Morningside University, Iowa', 'Iowa, USA'),
+        ('Jules Polonetsky', 'CEO', 'Future of Privacy Forum', 'USA'), ('Sujoy Guha', 'CEO', 'CriticaLog India Pvt. Ltd.', 'India'),
+        ('Kuldeep Deshpande', 'CEO', 'Ellicium Solutions Pvt. Ltd.', 'India'), ('Mathew Joseph', 'CEO', 'CIMB Bank AI Labs', 'India'),
+        ('Shammi Manik', 'CEO', 'New Saraswati House (India) Pvt. Ltd.', 'India'), ('Rachit Chawla', 'CEO', 'Finway FSC &amp; Multyfi', 'India'),
+        ('Ranu Bhatnagar', 'CEO', 'APC Technologies', 'India'), ('Rahul Pinjarkar', 'CEO', 'CHRO', 'India'),
+        ('Ashish Tewari', 'CEO', 'Tweedle Technologies Pvt. Ltd.', 'India'), ('Gautam Saraogi', 'CEO', 'Go Colors · Go Fashion India Ltd.', 'India')]
+def inits(n):
+    w = [x for x in n.replace('Dr. ', '').split() if x[0].isalpha()]
+    return (w[0][0] + w[-1][0]).upper()
+mem += [('ADV', n, f'{t}, {o}', o, l) for n, t, o, l in adv2]
+mc = ''.join(f'<article class="card mem rv" style="--d:{i%4}">' + (img(p, n) if p.startswith('adv_') else f'<span class="ini big">{inits(n) if p == "ADV" else p}</span>') + f'<div><small>{l}</small><h3>{n}</h3><p>{r}</p></div></article>' for i, (p, n, r, o, l) in enumerate(mem))
+assoc = [('as_tie', 'TiE', 'The Indus Entrepreneurs'), ('as_sme', 'SME Chamber', 'SME Development Chamber of India'), ('as_nsic', 'NSIC', 'National Small Industries Corporation'),
+         ('as_icai', 'ICAI', 'Institute of Chartered Accountants of India'), ('as_phd', 'PHDCCI', 'PHD Chamber of Commerce and Industry'), ('as_icc', 'ICC', 'Indian Chamber of Commerce'),
+         ('as_bombay', 'Bombay Chamber', 'Bombay Chamber of Commerce and Industry'), ('as_iacc', 'IACC', 'Indo-American Chamber of Commerce'),
+         ('', 'CII', 'Confederation of Indian Industry'), ('', 'FICCI', 'Federation of Indian Chambers of Commerce and Industry'), ('', 'ASSOCHAM', 'Associated Chambers of Commerce and Industry of India'),
+         ('', 'NASSCOM', 'National Association of Software and Service Companies'), ('', 'ICSI', 'Institute of Company Secretaries of India'), ('', 'EDII', 'Entrepreneurship Development Institute of India'),
+         ('', 'NEN', 'National Entrepreneurship Network'), ('', 'AIAI', 'All India Association of Industries'), ('', 'CMSME', 'Confederation of Micro, Small and Medium Enterprises'), ('', 'FSME', 'Federation of Small and Medium Enterprises')]
+asg = ''.join(f'<div class="asc rv" style="--d:{i%6}">' + (f'<img src="img/{p}.png" alt="{a} logo" loading="lazy">' if p else f'<span class="asw" style="font-size:{11 if len(a)<6 else 8.5}px">{a}</span>') + f'<div><b>{a}</b><small>{d}</small></div></div>' for i, (p, a, d) in enumerate(assoc))
 seats = [('Industry &amp; HR leaders', 3, '#7E1915', 'Millipixels, Cerebrent Group, one more'), ('Agencies', 3, '#B3221E', 'Heads of digital, media and creative agencies'),
          ('AI &amp; tech companies', 3, '#E5322D', 'Adobe, SAS, Meta'), ('Professional body', 1, '#D98C80', 'One nominee from an industry body'), ('Creator economy', 2, '#F2C1B8', 'Creator-entrepreneurs')]
 sbar = ''.join(f'<i style="flex:{n};background:{c}" title="{t}"><b>{n}</b></i>' for t, n, c, d in seats)
@@ -387,13 +406,14 @@ jobs = [('mic', 'Meets', 'Four times a year, two on campus and two online'), ('t
 inv = [('Ankur Warikoo', 'Creator economy', 0), ('Raj Shamani', 'Creator economy', 0), ('Google', 'AI &amp; tech', 0), ('Microsoft', 'AI &amp; tech', 0), ('IBM', 'AI &amp; tech', 1),
        ('AWS', 'AI &amp; tech', 0), ('Deloitte', 'Consulting', 1), ('NAL Academy', 'Professional body', 1), ('CII', 'Professional body', 1), ('Brand CMOs', 'Consumer brands', 0)]
 add(sec('board', 'Industry liaisoning &amp; innovation · 2027', 'One office.|Six desks. Two advisory bodies.', 'One office runs six working desks. Two advisory bodies sit beside it: they advise, the desks deliver.',
-        org + f'''<h3 class="h3b rv mid">Board of Advisory: industry leaders who set our direction</h3><p class="sub rv">They shape what students learn, which problems they solve and which partners they work with.</p>
-<div class="g3 col3 mems">{mc}</div>
-<div class="g4 bst">{''.join(f'<div class="card bs rv" style="--d:{i}"><b>{num(a)}</b><span>{b}</span></div>' for i, (a, b) in enumerate([('12', 'seats in total'), ('6', 'members named so far'), ('2 yrs', 'term for every seat'), ('Quarterly', 'meetings from March 2027')]))}</div>
-<h3 class="h3b rv mid">Twelve seats. Four jobs.</h3><p class="sub rv">Seats are set by the industry we need in the room: people who hire, build and buy.</p>
-<div class="card seats rv"><div class="sbar">{sbar}</div><div class="sleg">{sleg}</div></div>
+        org + f'''<h3 class="h3b rv mid">Board of Advisory: national and international leaders who set our direction</h3><p class="sub rv">22 leaders from India, the USA, Europe and Africa. They shape what students learn, which problems they solve and which partners they work with.</p>
+<div class="mems">{mc}</div>
+<div class="g4 bst">{''.join(f'<div class="card bs rv" style="--d:{i}"><b>{num(a)}</b><span>{b}</span></div>' for i, (a, b) in enumerate([('22', 'board members'), ('7', 'international members'), ('4', 'regions: India, USA, Europe, Africa'), ('Quarterly', 'meetings from March 2027')]))}</div>
+<h3 class="h3b rv mid">Industry associations</h3><p class="sub rv">National chambers and professional bodies the CoE is associating with in 2027, to bring their members into our board, live briefs and events.</p>
+<div class="asg">{asg}</div>
+<h3 class="h3b rv mid">Four jobs for every member.</h3>
 <div class="g4">{''.join(f'<div class="card pc rv" style="--d:{i}">{ic(c)}<h3>{t}</h3><p>{d}</p></div>' for i, (c, t, d) in enumerate(jobs))}</div>
-<p class="lbl rv" style="margin-top:28px">Invitation line-up for the open seats · Q1 2027</p>
+<p class="lbl rv" style="margin-top:28px">Next invitations · Q1 2027</p>
 <div class="inv">{''.join(f'<div class="rv {"mou" if m else ""}" style="--d:{i%5}"><b>{n}</b><small>{s}{" · MoU partner" if m else ""}</small></div>' for i, (n, s, m) in enumerate(inv))}</div>
 <p class="note">Titles are confirmed with each member before publication. Invitations start with our 135+ MoU partners.</p>'''))
 
