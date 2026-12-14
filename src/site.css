@@ -751,3 +751,5 @@ html{scroll-snap-type:y proximity}
 .cbrow span:last-child{text-align:right;color:#FF9A90}
 .cbrow+.dgrid2{margin-top:18px}
 @media(max-width:1100px){.cbrow{grid-template-columns:1fr 1fr}.cbrow span{font-size:clamp(32px,9vw,64px)}}
+#delivered h2 em{display:block!important;font-size:.88em}
+#delivered h2{max-width:none!important}
