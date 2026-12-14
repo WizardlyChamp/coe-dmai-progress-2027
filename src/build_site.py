@@ -168,7 +168,7 @@ add(sec('delivered', 'Eight months in numbers', 'Eight months.|Everything delive
 # ------------------------------------------------------------ TIMELINE
 tl = [('21 Feb', 'CoE launch', 'India’s first CoE in DM &amp; AI', None), ('21–22 Feb', 'APEX Ad Sprint', 'India’s first 24-hour AI hackathon', 'adsprint'),
       ('28 Mar', 'Content Masterclass', 'Global expert · 80+ students', 'masterclass'), ('15 Apr', 'AI in Action', 'Global expert · 100+ students', 'aiaction'),
-      ('17 Apr', 'Influencia 2.0', 'Zero-cost · 100+ creators · 25 MoUs', 'inf2'), ('20 May', 'IIP launch', 'India’s first IIP · 500+ registrations', 'cm_shopsy'),
+      ('17 Apr', 'Influencia 2.0', 'Zero-cost · 25+ creators · 25 MoUs', 'inf2'), ('20 May', 'IIP launch', 'India’s first IIP · 500+ registrations', 'cm_shopsy'),
       ('Jul', 'MBA – AI for Business', '80+ admissions', 'GRAD'), ('8–12 Sep', 'Creator Marathon', 'The world’s first · 692 reels · 2.14M views', 'cm_hero'),
       ('17 Nov', 'Influencia 3.0', 'Biggest creator gathering in the country', 'inf3_hall'), ('17 Nov', 'Creator X', 'Creator Lab + certification', 'creatorx'),
       ('2 Dec', 'World Influencer Day', '24 creators · 2.5M+ combined reach', 'wid')]
@@ -202,7 +202,7 @@ ev.append(f'''<div class="mch rv" id="masterclasses">{badge('Two masterclasses b
 <div class="mcn"><div><b>{num('2')}</b><span>masterclasses</span></div><div><b>{num('180+')}</b><span>students trained</span></div><div><b>{num('2')}</b><span>industry leaders on campus</span></div></div></div>''')
 ev.append('<div class="g2 sess">' + ''.join(f'<article class="card rv" style="--d:{i}"><div class="si">{img(p, t)}</div><div class="pc"><p class="lbl">{d}</p><h3>{t}</h3><p class="bign">{num(n)} <small>students trained</small></p><p class="exp"><small>Globally acclaimed expert</small><b>{w}</b><span>{w2}</span></p><p>{x}</p>{oo(o1, o2)}</div></article>' for i, (p, d, t, n, w, w2, x, o1, o2) in enumerate(sess)) + '</div>')
 ev.append(feat('17 April 2026', 'Influencia 2.0: honouring influencers', 'Chief guest Mr. Anurag Dixit, Senior Editor and Anchor, News Nation. Featured: Munish Sahni, Sam Narula, Nischay Ralhan and Dr. Vegaas Singh.', 'inf2',
-               [('25', 'MoUs signed with creators'), ('100+', 'creators participated')],
+               [('25', 'MoUs signed with creators'), ('25+', 'creators participated')],
                ul(['Masterclass, award ceremony and panel discussion', 'MoU signing with self-built influencers', 'Influencer Arena with an AI Makeup Studio and AI Creator Zone']) +
                '<p class="zero"><b>₹0</b><span>Zero-cost event. Not a single influencer was paid to come.</span></p>' +
                oo('Bring self-built creators to campus and turn the relationship into signed partnerships.', '25 creators signed MoUs with the CoE, and the format grew into Influencia 3.0.'), rev=True, bd=badge('Zero-cost event · no influencer was paid to attend')))
