@@ -171,7 +171,7 @@ def tcard(d, t, sub, ph):
     <span class="pill" style="position:absolute;left:6px;top:6px;background:#fff">{d}</span></div>
     <div style="padding:8px 10px 10px"><div class="F" style="font-weight:600;font-size:13px;line-height:1.15">{t}</div><div style="font-size:9.5px;color:var(--mute);margin-top:2px;line-height:1.3">{sub}</div></div></div>"""
 row1 = ''.join(tcard(*x) for x in tl[:6]); row2 = ''.join(tcard(*x) for x in tl[6:])
-slide(f"""<div class="bd">{head('Timeline · February – December 2026', 'Eleven Projects. All Delivered.')}
+slide(f"""<div class="bd">{head('Timeline · February – December 2026', 'What the CoE Has Delivered')}
 <div style="display:flex;align-items:center;gap:8px;margin-top:12px"><span class="tag">Feb – May</span><div style="flex:1;height:2px;background:#E2B4AD"></div></div>
 <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin-top:8px">{row1}</div>
 <div style="display:flex;align-items:center;gap:8px;margin-top:12px"><span class="tag">Jul – Dec</span><div style="flex:1;height:2px;background:#E2B4AD"></div></div>

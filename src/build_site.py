@@ -91,7 +91,7 @@ DK = '/mnt/project-files/coe-plan/progress-report/src/'
 _dh = open(DK + 'deck.html').read()
 _body = _dh.split('<body>', 1)[1].rsplit('</body>', 1)[0]
 SLIDES = ['<section class="s' + x for x in _body.split('<section class="s')[1:]]
-KEY = [('Three Parts', 'story', 'Overview', 0), ('Four Pillars', 'pillars', 'Who we are', 1), ('Community Building', 'delivered', 'Delivered', 1), ('Eleven Projects', 'timeline', 'Timeline', 1),
+KEY = [('Three Parts', 'story', 'Overview', 0), ('Four Pillars', 'pillars', 'Who we are', 1), ('Community Building', 'delivered', 'Delivered', 1), ('What the CoE Has Delivered', 'timeline', 'Timeline', 1),
        ('APEX Ad Sprint', 'adsprint', 'Ad Sprint', 0), ('Globally Acclaimed', 'masterclasses', 'Masterclasses', 0), ('Influencia 2.0', 'inf2', 'Influencia 2.0', 0),
        ('Two Programmes', 'iip', 'Programmes', 1), ('World’s First Creator Marathon', 'cmtrend', 'Creator Marathon', 1), ('Five Real Brands', 'cmdays', 'Marathon days', 0),
        ('Influencia 3.0', 'events', 'Influencia 3.0', 1), ('What the Creators Said', 'voices', 'Creator voices', 0), ('Creator X:', 'creatorx', 'Creator X', 1),
