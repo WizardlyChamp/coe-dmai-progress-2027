@@ -723,3 +723,12 @@ html{scroll-snap-type:y proximity}
 @media(min-width:901px){.hstats dd{font-size:min(2.9vw,7vh,42px)}}
 @media(max-width:900px){.hstats div{padding:14px 12px 14px 16px!important;border-left:1px solid rgba(255,255,255,.16)!important}.hstats div:nth-child(odd){padding-left:0!important;border-left:0!important}}
 @media(min-width:901px){.hstats div:first-child{padding-left:0}}
+/* v16 delivered scoreboard: 5 aligned rows */
+.sboard{grid-template-rows:auto repeat(5,auto)}
+.sbg{display:grid;grid-row:span 6;grid-template-rows:subgrid;padding:22px 22px 6px}
+.sbg .sbk{justify-self:start;align-self:start;margin-bottom:2px}
+.sbn{padding:14px 0;display:flex;flex-direction:column;justify-content:flex-start}
+.sbn b{font-size:clamp(28px,2.7vw,44px);white-space:nowrap}
+.sbn span{font-size:13px;margin-top:7px;min-height:2.7em}
+.sbg:nth-child(odd) .sbn:first-of-type b,.sbg:nth-child(even) .sbn:nth-of-type(2) b{color:#fff}
+.sbg .sbn:first-of-type b{color:#FF9A90!important}

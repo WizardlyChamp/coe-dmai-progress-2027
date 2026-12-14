@@ -95,7 +95,7 @@ add(f'''<nav class="nav" id="nav" aria-label="Sections menu"><div class="navin">
 gt = [('inf3_hall', 'Events', 'Influencia 3.0: the biggest creator gathering in the country', [('200+', 'creators'), ('148M+', 'combined reach')], '#events'),
       ('cm_hero', 'Creator Marathon', 'The world’s first Creator Marathon: 5 brands in 5 days', [('692', 'reels in 120 hours'), ('2.14M', 'views, zero paid media')], '#cmtrend'),
       ('cm_shopsy', 'IIP', 'India’s first university-run influencer incubation program', [('500+', 'IIP registrations'), ('1st', 'CU influencer certification')], '#iip'),
-      ('CLIENTS', 'Projects &amp; consultancy', 'National and international projects, from startups to Swiggy', [('₹5.18L', 'from projects &amp; consultancy'), ('10', 'projects, India &amp; abroad')], '#clients'),
+      ('CLIENTS', 'Projects &amp; consultancy', 'National and international projects, from startups to Swiggy', [('₹5.18L', 'from projects &amp; consultancy'), ('11', 'projects, India &amp; abroad')], '#clients'),
       ('p_ripplr', 'Digital products', '7+ SaaS tools built inside the CoE, ready to monetise', [('7+', 'SaaS tools built at the CoE'), ('250+', 'verified creators on Ripplr')], '#built'),
       ('masterclass', 'Training', 'Globally acclaimed experts, teaching on our campus', [('5,000+', 'hours of training'), ('900+', 'students trained')], '#masterclasses'),
       ('PAGES', 'Digital reach', 'Seven student pages that put CU in every feed', [('1.5M+', 'views every month'), ('10,000+', 'followers')], '#pages'),
@@ -152,11 +152,11 @@ add(sec('pillars', 'CoE framework', 'Four pillars.|One closed loop.', 'Research 
 <div class="g3 parts">{''.join(f'<a class="part rv" style="--d:{i}" href="{h}"><span class="pn">Part {i+1}</span><h3>{t}</h3><p>{d}</p></a>' for i, (t, d, h) in enumerate(parts))}</div>'''))
 
 # ------------------------------------------------------------ DELIVERED (dark)
-reach = [('Influencia 3.0', 'combined reach', 148, '148M+'), ('World Influencer Day', 'combined reach', 2.5, '2.5M+'), ('Creator Marathon', 'reel views', 2.14, '2.14M')]
-groups = [('Scale', [('11', 'major national &amp; international projects delivered'), ('900+', 'students trained or engaged'), ('5,000+', 'hours of training delivered')]),
-          ('Creators', [('160', 'MoUs signed with creators'), ('200+', 'creators on one stage at Influencia 3.0'), ('500+', 'IIP registrations')]),
-          ('Content', [('692', 'reels made in 120 hours'), ('2.14M', 'reel views, zero paid media'), ('1.5M+', 'views a month on 7 student pages')]),
-          ('Business', [('₹5.18L', 'earned through projects &amp; consultancy'), ('7+', 'digital products built in-house'), ('80+', 'MBA – AI for Business admissions')])]
+reach = [('Influencia 3.0', 'combined reach', 148, '148M+'), ('World Influencer Day', 'combined reach', 2.5, '2.5M+'), ('Creator Marathon', 'reel views', 2.14, '2.14M'), ('Student pages', 'views a month', 1.5, '1.5M+')]
+groups = [('Scale', [('11', 'major national &amp; international projects delivered'), ('900+', 'students trained or engaged'), ('5,000+', 'hours of training delivered'), ('500+', 'IIP registrations'), ('10,000+', 'followers across 7 student pages')]),
+          ('Creators', [('160', 'MoUs signed with creators'), ('200+', 'creators on one stage at Influencia 3.0'), ('₹0', 'paid to creators at Influencia 3.0'), ('25+', 'creators at Influencia 2.0'), ('24', 'creators at World Influencer Day')]),
+          ('Content', [('692', 'reels made in 120 hours'), ('2.14M', 'reel views, zero paid media'), ('1.5M+', 'views a month on 7 student pages'), ('905', 'posts on student pages'), ('629', '#ChandigarhUniversity mentions')]),
+          ('Business', [('₹5.18L', 'earned through projects &amp; consultancy'), ('9', 'paying clients, India &amp; abroad'), ('7+', 'digital products built in-house'), ('250+', 'verified creators on Ripplr'), ('80+', 'MBA – AI for Business admissions')])]
 fl = ['World’s first Creator Marathon', 'India’s first Influencer Incubation Program', 'India’s first university influencer certification', 'Biggest creator gathering in the country']
 sb = ''.join(f'<div class="sbg rv" style="--d:{i}"><p class="sbk">{g}</p>' + ''.join(f'<div class="sbn"><b>{num(n)}</b><span>{l}</span></div>' for n, l in items) + '</div>' for i, (g, items) in enumerate(groups))
 add(sec('delivered', 'Eight months in numbers', 'Eight months.|Everything delivered.', 'From the February launch to December 2026: world firsts, India firsts and every planned project delivered.',
