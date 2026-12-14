@@ -692,3 +692,27 @@ html{scroll-snap-type:y proximity}
 .pals{display:flex;flex-wrap:wrap;gap:10px 40px}.pals b{display:block;font:700 40px/1 var(--hd);color:var(--red)}.pals span{color:var(--mute);font-size:14px}
 .palhd{font-size:11px!important;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);border-top:0!important}.palhd span{font-weight:700}
 .palr small b{font-family:var(--hd);color:var(--ink);text-align:left}
+/* v14 premium glass doors */
+.gbg{position:absolute;inset:0;z-index:0;opacity:calc(1 - var(--gd,0)*1.15);pointer-events:none}
+.gbg img{width:100%;height:100%;object-fit:cover;filter:saturate(1.1)}
+.gbg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(120,20,16,.35),rgba(10,3,3,.82) 75%)}
+.ginner{position:relative;z-index:1}
+.gdoor{background:linear-gradient(115deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.05) 38%,rgba(255,255,255,.02) 60%,rgba(255,255,255,.10) 100%);
+  -webkit-backdrop-filter:blur(26px) saturate(150%);backdrop-filter:blur(26px) saturate(150%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 0 0 0 9px rgba(18,18,20,.55),inset 0 0 0 10px rgba(255,255,255,.18),0 30px 80px rgba(0,0,0,.55);overflow:hidden}
+.dl{border-right:1px solid rgba(255,255,255,.35)}.dr{border-left:1px solid rgba(255,255,255,.35)}
+.dpan{inset:7% 8%;display:block}.dpan i{display:block;height:100%;border:1px solid rgba(255,255,255,.16);border-radius:4px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,0) 30%,rgba(255,255,255,0) 70%,rgba(255,255,255,.05))}
+.dshine{position:absolute;top:-20%;bottom:-20%;width:38%;left:-10%;transform:skewX(-18deg);background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.13),rgba(255,255,255,0));pointer-events:none;animation:gshine 7s ease-in-out infinite}
+.dr .dshine{animation-delay:3.5s}
+@keyframes gshine{0%,100%{left:-40%}50%{left:110%}}
+.knob{width:10px;height:clamp(120px,22vh,200px);margin-top:calc(clamp(120px,22vh,200px)/-2);border-radius:6px;background:linear-gradient(90deg,#8d8d93,#f4f4f6 45%,#a9a9ae 60%,#6f6f75);box-shadow:0 6px 18px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.25)}
+.dl .knob{right:34px}.dr .knob{left:34px}
+.dtxt small{color:rgba(255,255,255,.75)}
+.dtxt b{text-shadow:0 10px 40px rgba(0,0,0,.35)}
+.dst small{color:rgba(255,255,255,.72)}
+.dfs li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.dfs li span,.dfs li:first-letter{color:inherit}
+.gsb{background:rgba(18,18,20,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:2px solid rgba(255,255,255,.55);box-shadow:0 0 0 8px rgba(255,255,255,.08),0 0 0 9px rgba(229,50,45,.8),0 24px 60px rgba(0,0,0,.6)}
+.gseal span{letter-spacing:.22em;color:rgba(255,255,255,.85)}
+@media(prefers-reduced-motion:reduce){.dshine{animation:none;opacity:0}}
+.knob{top:74%}

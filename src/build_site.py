@@ -123,11 +123,12 @@ gtiles = ''.join(f'<a class="gt" href="{h}" style="--d:{i}">{gvis(v)}<div class=
 dst = lambda xs: '<div class="dst">' + ''.join(f'<div><b>{num(a)}</b><small>{b}</small></div>' for a, b in xs) + '</div>'
 dfs = lambda xs: '<ul class="dfs">' + ''.join(f'<li>★ {x}</li>' for x in xs) + '</ul>'
 add(f"""<section class="gate" id="gate" aria-label="Achievements at a glance"><div class="gstick">
+<div class="gbg" aria-hidden="true">{img("inf3_hall", "", "", False)}</div>
 <div class="ginner"><p class="glbl">Centre of Excellence · February to December 2026</p><h2 class="gh">Milestones &amp; <em>Achievements</em></h2>
 <div class="gtiles">{gtiles}</div>
 <div class="gband">{''.join(f'<div><b>{num(a)}</b><small>{b}</small></div>' for a, b in gband)}</div></div>
-<div class="gdoor dl" aria-hidden="true"><div class="dpan"><i></i><i></i></div><div class="dtxt"><small>Centre of Excellence</small><b>Eight</b>{dst(dl_st)}{dfs(dl_f)}</div><span class="knob"></span></div>
-<div class="gdoor dr" aria-hidden="true"><div class="dpan"><i></i><i></i></div><div class="dtxt"><small>Digital Marketing &amp; AI</small><b>months</b>{dst(dr_st)}{dfs(dr_f)}</div><span class="knob"></span></div>
+<div class="gdoor dl" aria-hidden="true"><div class="dpan"><i></i></div><span class="dshine"></span><div class="dtxt"><small>Centre of Excellence</small><b>Eight</b>{dst(dl_st)}{dfs(dl_f)}</div><span class="knob"></span></div>
+<div class="gdoor dr" aria-hidden="true"><div class="dpan"><i></i></div><span class="dshine"></span><div class="dtxt"><small>Digital Marketing &amp; AI</small><b>months</b>{dst(dr_st)}{dfs(dr_f)}</div><span class="knob"></span></div>
 <div class="gseal" aria-hidden="true"><div class="gsb"><img src="img/coe.png" alt=""></div><span>Scroll to open ↓</span></div>
 </div></section>""")
 
