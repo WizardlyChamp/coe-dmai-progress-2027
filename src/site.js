@@ -97,6 +97,7 @@ addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimat
 addEventListener('resize', frame);
 frame();
 
+if (document.getElementById('gal')) {
 /* gallery buttons and arrow keys */
 const gal = document.getElementById('gal');
 const slide = d => { const f = gal.querySelector('figure'); gal.scrollBy({left: d * (f.offsetWidth + 16), behavior: reduce ? 'auto' : 'smooth'}); };
@@ -105,6 +106,8 @@ document.getElementById('gn').addEventListener('click', () => slide(1));
 gal.tabIndex = 0;
 gal.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); slide(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); slide(-1); } });
 
+}
+if (document.getElementById('sreset')) {
 /* MoU health score builder */
 const mi = [...document.querySelectorAll('.mi')], gf = document.getElementById('gf'), sv = document.getElementById('sv'), sl = document.getElementById('sl');
 const score = () => {
@@ -118,6 +121,7 @@ document.getElementById('sreset').addEventListener('click', () => { mi.forEach(b
 [0, 1, 3, 4].forEach(i => mi[i] && mi[i].setAttribute('aria-pressed', 'true'));
 score();
 
+}
 /* hero slideshow + rotating word */
 {
   const sl = [...document.querySelectorAll('.hsl')], hn = document.getElementById('hn'), hcap = document.getElementById('hcap'), hbar = document.getElementById('hbar');
@@ -159,4 +163,10 @@ score();
     if (['ArrowDown', 'PageDown'].includes(e.key) || (e.key === ' ' && !e.shiftKey)) { e.preventDefault(); go(1); }
     else if (['ArrowUp', 'PageUp'].includes(e.key) || (e.key === ' ' && e.shiftKey)) { e.preventDefault(); go(-1); }
   });
+}
+
+/* fit PDF slides to the screen */
+{
+  const fit = () => { const w = document.documentElement.clientWidth - 2 * Math.max(10, innerWidth * .025) - (innerWidth > 900 ? 64 : 0); const z = Math.min(w / 960, (innerHeight - 67 - 44) / 540); document.documentElement.style.setProperty('--z', Math.max(.3, z).toFixed(4)); };
+  fit(); addEventListener('resize', fit);
 }

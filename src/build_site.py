@@ -84,9 +84,39 @@ add(f'''<header class="hero" id="top">
 <a class="cue" href="#gate" aria-label="Scroll to the first section"><i></i></a>
 </header>''')
 
+
+# ------------------------------------------------------------ PDF DECK SLIDES (after cover + gate, the site mirrors the PDF)
+import re as _re
+DK = '/mnt/project-files/coe-plan/progress-report/src/'
+_dh = open(DK + 'deck.html').read()
+_body = _dh.split('<body>', 1)[1].rsplit('</body>', 1)[0]
+SLIDES = ['<section class="s' + x for x in _body.split('<section class="s')[1:]]
+KEY = [('Three Parts', 'story', 'Overview', 0), ('Four Pillars', 'pillars', 'Who we are', 1), ('Community Building', 'delivered', 'Delivered', 1), ('Eleven Projects', 'timeline', 'Timeline', 1),
+       ('APEX Ad Sprint', 'adsprint', 'Ad Sprint', 0), ('Globally Acclaimed', 'masterclasses', 'Masterclasses', 0), ('Influencia 2.0', 'inf2', 'Influencia 2.0', 0),
+       ('Two Programmes', 'iip', 'Programmes', 1), ('World’s First Creator Marathon', 'cmtrend', 'Creator Marathon', 1), ('Five Real Brands', 'cmdays', 'Marathon days', 0),
+       ('Influencia 3.0', 'events', 'Influencia 3.0', 1), ('What the Creators Said', 'voices', 'Creator voices', 0), ('Creator X:', 'creatorx', 'Creator X', 1),
+       ('World Influencer Day', 'wid', 'World Influencer Day', 0), ('Real Clients', 'clients', 'Clients', 1), ('Nine Clients', 'roster', 'Client roster', 0),
+       ('Seven Student Pages', 'pages', 'Student pages', 1), ('CoE × Schbang', 'schbang', 'Schbang', 1), ('IIP × Ripplr', 'ripplr', 'IIP × Ripplr', 0),
+       ('Our Own AI Products', 'built', 'Products', 1), ('How Our Industry', 'office', 'Industry office', 0), ('National and International Leaders', 'board', 'Advisory Board', 1),
+       ('22 Members', 'associations', 'Associations', 0), ('A Council', 'council', 'Council', 1), ('From a Signed Paper', 'mous', 'MoUs', 1), ('What Every MoU', 'activities', 'MoU activities', 0),
+       ('Every Partner Matched', 'moumap', 'MoU map', 0), ('Students Go Where', 'visits', 'Visits', 0), ('Partner Problems', 'casebook', 'Casebook', 0),
+       ('Every Partner, Creator', 'magazine', 'Magazine', 1), ('Students Deliver', 'people', 'People', 0), ('A Year of Firsts', 'calendar', '2027 events', 1),
+       ('What Each Side', 'sides', 'What each side gets', 0), ('What We Will Deliver', 'march', 'By March', 1)]
+DECK = []  # (id, label, in_nav, html)
+for n, sl in enumerate(SLIDES[1:-1], start=2):
+    m = _re.search(r'<h1[^>]*>(.*?)</h1>', sl, _re.S)
+    t = _re.sub('<[^>]+>', '', m.group(1)).strip() if m else ''
+    hit = next(((i, l, nv) for k, i, l, nv in KEY if t.startswith(k)), None)
+    if hit: sid, lab, nv = hit
+    elif t == 'Creator X': sid, lab, nv = 'cxlaunch', 'Creator X launch', 0
+    elif not t: sid, lab, nv = 'goals', '2027', 1
+    else: sid, lab, nv = f'p{n:02d}', t, 0
+    sl = sl.replace('src="assets/', 'src="deck/assets/').replace('src="ph/', 'src="deck/ph/').replace('src="av/', 'src="deck/av/')
+    DECK.append((sid, lab, nv, t or lab, sl))
+assert len({d[0] for d in DECK}) == len(DECK), [d[0] for d in DECK]
+
 # ------------------------------------------------------------ NAV
-navs = [('gate', 'Milestones'), ('pillars', 'Who we are'), ('delivered', 'Delivered'), ('timeline', 'Timeline'), ('events', 'Events'), ('clients', 'Clients'), ('built', 'Products built'), ('pages', 'Student pages'),
-        ('goals', '2027 goals'), ('schbang', 'Schbang'), ('creatorx', 'Creator X'), ('products', 'Products'), ('board', 'Advisory Board'), ('council', 'Council'), ('mous', 'MoUs'), ('magazine', 'Magazine'), ('calendar', 'All 2027 events'), ('march', 'By March')]
+navs = [('gate', 'Milestones')] + [(i, l) for i, l, nv, t, h in DECK if nv]
 add(f'''<nav class="nav" id="nav" aria-label="Sections menu"><div class="navin"><a href="#top" class="nl"><img src="img/coe_d.png" alt="CoE"></a>
 <div class="links scroll">{''.join(f'<a href="#{a}">{b}</a>' for a, b in navs)}</div><img src="img/cu_real.png" alt="Chandigarh University" class="cu"></div><div class="prog" id="prog"></div></nav>''')
 
@@ -153,6 +183,7 @@ def pvis(k):
         lg = ''.join(f'<span><img src="img/{p}" alt=""></span>' for p in ['millipixel.png', 'skilllab.png', 'yellowstone.png', 'b_swiggy.png'])
         return f'<div class="pv red cl"><div class="lg4">{lg}</div><b>₹5,18,000</b><small>9 clients · 10 engagements</small></div>'
     return f'<div class="pv">{img(k)}</div>'
+GATE_END = len(H)
 add(sec('pillars', 'CoE framework', 'Four pillars.|One closed loop.', 'Research shapes client work, client work becomes teaching, and teaching comes alive on stage. Then the loop starts again.',
         f'''<div class="g4 pill">{''.join(f'<article class="card rv" style="--d:{i}">{pvis(v)}<div class="pc">{ic(c)}<h3>{t}</h3><p>{d}</p></div></article>' for i, (c, t, d, v) in enumerate(pillars))}</div>
 <div class="g3 parts">{''.join(f'<a class="part rv" style="--d:{i}" href="{h}"><span class="pn">Part {i+1}</span><h3>{t}</h3><p>{d}</p></a>' for i, (t, d, h) in enumerate(parts))}</div>'''))
@@ -545,10 +576,10 @@ add(sec('march', 'First 90 days · by 31 March 2027', 'What we will deliver|by M
 
 
 # ------------------------------------------------------------ SECTION DOTS (fixed, right side)
-dotl = [('top', 'Cover'), ('gate', 'Milestones &amp; achievements'), ('pillars', 'Who we are'), ('delivered', 'Delivered'), ('timeline', 'Timeline'), ('events', 'Events'), ('clients', 'Clients'), ('built', '7+ digital products'),
-        ('pages', 'Student pages'), ('goals', '2027 goals'), ('schbang', 'CoE × Schbang'), ('creatorx', 'Creator X certification'), ('products', 'IIP and products'), ('board', 'Advisory Board'),
-        ('council', 'Creator &amp; Brand Council'), ('mous', 'MoUs into activities'), ('visits', 'Industry visits'), ('magazine', 'Magazine'), ('people', 'People'),
-        ('calendar', 'All 2027 events'), ('sides', 'What each side gets'), ('march', 'By March 2027'), ('end', 'Thank you')]
+H[:] = H[:GATE_END]
+for sid, lab, nv, t, sl in DECK:
+    add(f'<section class="band pdf" id="{sid}" aria-label="{t}"><div class="pdfs"><template shadowrootmode="open"><link rel="stylesheet" href="deck/deck.css"><style>:host{{display:block;width:960px;height:540px;font-family:Inter,sans-serif;color:#17171A;font-size:11px;line-height:1.45;text-align:left}}</style>{sl}</template></div></section>')
+dotl = [('top', 'Cover'), ('gate', 'Milestones &amp; achievements')] + [(i, t) for i, l, nv, t, h in DECK] + [('end', 'Thank you')]
 add('<nav class="dots" aria-label="Sections">' + ''.join(f'<a href="#{a}" aria-label="{b}"><span>{b}</span></a>' for a, b in dotl) + '</nav>')
 add('''<footer class="foot" id="end"><div class="wrap"><img src="img/coe.png" alt="Centre of Excellence logo"><h2>Thank you</h2><p>Centre of Excellence in Digital Marketing &amp; AI · Chandigarh University</p><a href="https://coe.xperiia.com">coe.xperiia.com</a></div></footer>''')
 

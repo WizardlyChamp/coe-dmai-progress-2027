@@ -764,3 +764,10 @@ html{scroll-snap-type:y proximity}
 .gav{flex-wrap:nowrap}.gav img{width:34px;height:34px;margin-right:-12px}
 .glg img{height:30px;padding:4px 6px}
 }
+/* v20 PDF slides as sections */
+.band.pdf{padding:22px max(2.5vw,10px);background:#E9E3DB;display:flex;align-items:center;justify-content:center;overflow:visible}
+.band.pdf+.band.pdf{padding-top:0}
+@media(min-width:901px){.band.pdf{min-height:calc(100svh - 67px)}.band.pdf+.band.pdf{padding-top:22px}}
+.pdfs{width:960px;height:540px;zoom:var(--z,1);flex:none;border-radius:6px;overflow:hidden;box-shadow:0 12px 40px rgba(60,20,10,.18);background:#F7F5F2}
+
+@media(max-width:900px){.band.pdf{min-height:0!important;padding:10px 10px 0}}
