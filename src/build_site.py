@@ -96,7 +96,7 @@ KEY = [('Three Parts', 'story', 'Overview', 0), ('Four Pillars', 'pillars', 'Who
        ('Two Programmes', 'iip', 'Programmes', 1), ('World’s First Creator Marathon', 'cmtrend', 'Creator Marathon', 1), ('Five Real Brands', 'cmdays', 'Marathon days', 0),
        ('Influencia 3.0', 'events', 'Influencia 3.0', 1), ('What the Creators Said', 'voices', 'Creator voices', 0), ('Creator X:', 'creatorx', 'Creator X', 1),
        ('World Influencer Day', 'wid', 'World Influencer Day', 0), ('Real Clients', 'clients', 'Clients', 1), ('Nine Clients', 'roster', 'Client roster', 0),
-       ('Seven Student Pages', 'pages', 'Student pages', 1), ('CoE × Schbang', 'schbang', 'Schbang', 1), ('IIP × Ripplr', 'ripplr', 'IIP × Ripplr', 0),
+       ('Seven Student Pages', 'pages', 'Student pages', 1), ('All Seven Pages', 'pagesum', 'Pages summary', 0), ('CoE × Schbang', 'schbang', 'Schbang', 1), ('IIP × Ripplr', 'ripplr', 'IIP × Ripplr', 0),
        ('Our Own AI Products', 'built', 'Products', 1), ('How Our Industry', 'office', 'Industry office', 0), ('National and International Leaders', 'board', 'Advisory Board', 1),
        ('22 Members', 'associations', 'Associations', 0), ('A Council', 'council', 'Council', 1), ('From a Signed Paper', 'mous', 'MoUs', 1), ('What Every MoU', 'activities', 'MoU activities', 0),
        ('Every Partner Matched', 'moumap', 'MoU map', 0), ('Students Go Where', 'visits', 'Visits', 0), ('Partner Problems', 'casebook', 'Casebook', 0),

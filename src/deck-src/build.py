@@ -82,8 +82,8 @@ slide(f'''
 # ---------------------------------------------------------------- 02 STORY
 parts = [
  ('01', 'What we delivered', 'Eleven projects in eight months: flagship events, learning sessions and two new programmes.', 'Pages 03 – 15'),
- ('02', 'Proof of impact', 'Client engagements worth ₹5.18 lakh and a student-page network reaching 1.5M+ views a month.', 'Pages 16 – 18'),
- ('03', 'What’s next in 2027', 'Schbang certifications, IIP × Ripplr, our AI products, the Board of Advisory, MoUs turned into live work and a year of events.', 'Pages 19 – 36'),
+ ('02', 'Proof of impact', 'Client engagements worth ₹5.18 lakh and a student-page network reaching 1.5M+ views a month.', 'Pages 16 – 19'),
+ ('03', 'What’s next in 2027', 'Schbang certifications, IIP × Ripplr, our AI products, the Board of Advisory, MoUs turned into live work and a year of events.', 'Pages 20 – 37'),
 ]
 cards = ''.join(f'''<div class="card tc" style="flex:1;padding:22px 20px 18px;height:270px;display:flex;flex-direction:column">
   <div class="num" style="font-size:52px">{a}</div>
@@ -385,9 +385,30 @@ tot = f"""<div class="dark" style="border-radius:8px;padding:12px 14px;display:f
  <div class="tag" style="color:#F6B8AE">The network</div>
  <div><div class="F" style="font-weight:600;font-size:28px;line-height:1">1.5M+</div><div style="font-size:9px;opacity:.85">views in 30 days</div></div>
  <div><div class="F" style="font-weight:600;font-size:28px;line-height:1">10,000+</div><div style="font-size:9px;opacity:.85">followers</div></div>
- <div><div class="F" style="font-weight:600;font-size:28px;line-height:1">7</div><div style="font-size:9px;opacity:.85">pages, one team</div></div></div>"""
+ <div><div class="F" style="font-weight:600;font-size:28px;line-height:1">905</div><div style="font-size:9px;opacity:.85">posts · 7 pages, one team</div></div></div>"""
 slide(f"""<div class="bd">{head('Digital reach · Instagram, 13 Nov – 12 Dec 2026', 'Seven Student Pages. 1.5M+ Views a Month.', 'Students follow these as their own campus pages. The CoE runs them all, so every event and campaign reaches students directly.')}
 <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px">{tot}{''.join(cards)}</div>
+</div>""", foot='Part 02 · Proof of impact · Source: Instagram dashboards')
+
+# ---------------------------------------------------------------- 18b STUDENT PAGES SUMMARY
+spg = [('coe', '@coe_dmai', 'Official CoE handle', 758968, '758,968', '388', '148'),
+       ('ladlee', '@ladleecuke', 'Ladlee hai bhyi CU ke', 494463, '494,463', '636', '148'),
+       ('zindagi', '@zindagiatcu', 'Zindagi@CU · campus life', 251600, '251,600', '8,652', '279'),
+       ('litti', '@culittichokha', 'CU Litti Chokha · Bihar', 8300, '8.3K', '36', '74'),
+       ('iip', '@influencerincubationprogram', 'IIP | COE DMAI', 2797, '2,797', '281', '87'),
+       ('upvibes', '@cu_up_vibes', 'Uttar Pradesh students', 183, '183', '22', '74'),
+       ('south', '@cu_south_diaries', 'South Indians @ CU', 138, '138', '51', '95')]
+sst = ''.join(f'<div class="card tc" style="flex:1;padding:8px 14px"><div class="num" style="font-size:22px">{n}</div><div class="lab">{l}</div></div>' for n, l in [('1.5M+', 'views in the last 30 days'), ('10,000+', 'followers across all pages'), ('905', 'posts published'), ('7', 'pages, one CoE team')])
+srows = ''.join(f"""<div style="display:grid;grid-template-columns:230px 1fr 80px 70px 60px;gap:12px;align-items:center;padding:3px 12px;background:#fff;border-radius:6px">
+ <div style="display:flex;align-items:center;gap:8px;min-width:0"><img src="av/{a}.png" style="width:22px;height:22px;border-radius:50%;object-fit:cover;flex:none"><div style="min-width:0"><div style="font-weight:600;font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{h}</div><div style="font-size:8.5px;color:var(--mute)">{n}</div></div></div>
+ <div style="height:8px;background:var(--tint);border-radius:4px;overflow:hidden"><div style="height:100%;width:{max(v/758968*100,1.5):.1f}%;background:var(--red2);border-radius:4px"></div></div>
+ <div class="F" style="font-weight:600;font-size:13px;text-align:right">{vt}</div>
+ <div style="font-size:11px;text-align:right"><b>{f}</b></div>
+ <div style="font-size:11px;text-align:right"><b>{p}</b></div></div>""" for a, h, n, v, vt, f, p in spg)
+shd = '<div style="display:grid;grid-template-columns:230px 1fr 80px 70px 60px;gap:12px;padding:0 12px;font-size:8.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)"><div>Page</div><div>Views · 30 days</div><div></div><div style="text-align:right">Followers</div><div style="text-align:right">Posts</div></div>'
+slide(f"""<div class="bd">{head('Digital reach · summary · 13 Nov – 12 Dec 2026', 'All Seven Pages: Views, Followers and Posts')}
+<div class="row" style="margin-top:12px;gap:10px">{sst}</div>
+<div style="display:flex;flex-direction:column;gap:4px;margin-top:10px">{shd}{srows}</div>
 </div>""", foot='Part 02 · Proof of impact · Source: Instagram dashboards')
 
 # ---------------------------------------------------------------- 19 2027 OPENER (dark)
