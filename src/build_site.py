@@ -298,7 +298,7 @@ pages = [('coe', '@coe_dmai', 'Official CoE handle', '758,968', 'views · 30 day
          ('iip', '@influencerincubationprogram', 'IIP | COE DMAI', '2,797', 'views · 30 days', '281', 'iip', '', '87'), ('upvibes', '@cu_up_vibes', 'Uttar Pradesh students', '183', 'views · 30 days', '22', 'upvibes', '', '74'),
          ('south', '@cu_south_diaries', 'South Indians @ CU', '138', 'views · 30 days', '51', 'south', '', '95')]
 littidash = ('<svg class="spark" viewBox="0 0 300 60" preserveAspectRatio="none"><polygon class="area" points="0,60 0,50 60,46 120,40 180,33 240,24 300,12 300,60"/>'
-             '<polyline class="ln" pathLength="1" points="0,50 60,46 120,40 180,33 240,24 300,12" vector-effect="non-scaling-stroke"/></svg><p class="trn">Trend line · Instagram shows views rising ↑</p>')
+             '<polyline class="ln" pathLength="1" points="0,50 60,46 120,40 180,33 240,24 300,12" vector-effect="non-scaling-stroke"/></svg>')
 pc = ''.join(f'''<article class="card pg rv" style="--d:{i%3}"><div class="pgh"><img src="img/av_{a}.png" alt=""><div><b>{h}</b><small>{n}</small></div></div>
 <div class="pgv"><b>{num(v)}</b>{f'<span class="up">{g}</span>' if g else ''}</div><small>{vl}</small>{spark(k) if k else littidash}<p class="fl"><b>{f}</b> followers{f' · <b>{p}</b> posts' if p else ''}</p></article>''' for i, (a, h, n, v, vl, f, k, g, p) in enumerate(pages))
 allv = [('@coe_dmai', 758968, '759K', '148'), ('@ladleecuke', 494463, '494K', '148'), ('@zindagiatcu', 251600, '252K', '279'),
