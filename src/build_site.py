@@ -167,7 +167,7 @@ G18 = [('COE', '21 Feb', 'CoE Launch', '1st', 'CoE in DM &amp; AI in India', 'La
        ('GRAD', 'Jul', 'MBA – AI for Business', '80+', 'admissions', 'A new programme in its first year', '#iip'),
        ('cm1', '8–12 Sep', 'Creator Marathon', '2.14M', 'views · 692 reels', 'World’s first Creator Marathon', '#cmtrend'),
        ('inf3_hall', '17 Nov', 'Influencia 3.0', '200+', 'creators · 135 MoUs', 'The biggest creator gathering in the country', '#events'),
-       ('creatorx', '17 Nov', 'Creator X', '12', 'weeks · Creator Lab + certification', 'India’s first university influencer certification', '#creatorx'),
+       ('creatorx', '17 Nov', 'Creator X', '45', 'hours · 12-week certification programme', 'India’s first university influencer certification · 3 credits (proposed) · first batch Jan 2027', '#creatorx'),
        ('wid', '2 Dec', 'World Influencer Day', '2.5M+', 'combined reach · 24 creators', 'Zero-cost event', '#wid'),
        ('PAGES', 'Nov – Dec', 'Student pages', '1.5M+', 'views a month · 905 posts', 'Seven campus pages run by the CoE', '#pages'),
        ('p_ripplr', 'Built', 'Digital products', '7+', 'AI-incorporated digital products created', 'Monetisable SaaS products', '#built'),
