@@ -4,7 +4,7 @@ import json, os
 W = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(W)
 CURVES = json.load(open(os.path.join(ROOT, 'curves.json')))
-BASE = {'coe': (706, 556), 'iip': (706, 556), 'upvibes': (706, 556), 'zindagi': (678, 541), 'ladlee': (678, 541), 'south': (678, 541)}
+BASE = {'coe': (706, 556), 'iip': (706, 556), 'upvibes': (706, 556), 'zindagi': (678, 541), 'ladlee': (678, 541), 'south': (678, 541), 'zindagi30': (1730, 1480)}
 
 def spark(key):
     pts = CURVES[key]; base, top = BASE[key]
@@ -293,19 +293,23 @@ bc = ''.join(f'''<article class="card bp rv" style="--d:{i%4}"><div class="bpi">
 add(sec('built', 'Digital products · built and shipped at the CoE', '7+ digital products.|Built in-house.', 'Students and mentors at the CoE designed, built and launched these tools themselves. They now power our events, programmes and client work.',
         f'''{badge('A first in India: college students building products that real businesses use to solve real corporate problems')}<div class="bpgrid">{bc}<div class="card bp more rv" style="--d:3"><div class="pc"><b class="bpn">{num('7+')}</b><h3>and growing</h3><p>Plus the Creator Marathon platform, built for one event and reused for a second.</p><p class="fs">Next: Niche Finder and Profile Lab merge into one all-in-one creator suite.</p></div></div></div>'''))
 # ------------------------------------------------------------ STUDENT PAGES
-pages = [('coe', '@coe_dmai', 'Official CoE handle', '758,968', 'views · 30 days', '388', 'coe', '↑ 842.6%', '148'), ('zindagi', '@zindagiatcu', 'Zindagi@CU · campus life', '4.0M', 'views · 90 days', '8,652', 'zindagi', '↑ 23.9%', ''),
+pages = [('coe', '@coe_dmai', 'Official CoE handle', '758,968', 'views · 30 days', '388', 'coe', '↑ 842.6%', '148'), ('zindagi', '@zindagiatcu', 'Zindagi@CU · campus life', '251,600', 'views · 30 days', '8,652', 'zindagi30', '', '279'),
          ('ladlee', '@ladleecuke', 'Ladlee hai bhyi CU ke', '494,463', 'views · 30 days', '636', 'ladlee', '', '148'), ('litti', '@culittichokha', 'CU Litti Chokha · Bihar', '8.3K', 'views · 30 days', '36', None, '', '74'),
          ('iip', '@influencerincubationprogram', 'IIP | COE DMAI', '2,797', 'views · 30 days', '281', 'iip', '', '87'), ('upvibes', '@cu_up_vibes', 'Uttar Pradesh students', '183', 'views · 30 days', '22', 'upvibes', '', '74'),
          ('south', '@cu_south_diaries', 'South Indians @ CU', '138', 'views · 30 days', '51', 'south', '', '95')]
-littidash = '<div class="pdash"><p>Professional dashboard · 13 Nov to 12 Dec</p><div><span>Views, last 30 days</span><b>8.3K <i>↑</i></b></div><div><span>Trend</span><b><i>Rising</i></b></div></div>'
+littidash = ('<svg class="spark" viewBox="0 0 300 60" preserveAspectRatio="none"><polygon class="area" points="0,60 0,50 60,46 120,40 180,33 240,24 300,12 300,60"/>'
+             '<polyline class="ln" pathLength="1" points="0,50 60,46 120,40 180,33 240,24 300,12" vector-effect="non-scaling-stroke"/></svg><p class="trn">Trend line · Instagram shows views rising ↑</p>')
 pc = ''.join(f'''<article class="card pg rv" style="--d:{i%3}"><div class="pgh"><img src="img/av_{a}.png" alt=""><div><b>{h}</b><small>{n}</small></div></div>
 <div class="pgv"><b>{num(v)}</b>{f'<span class="up">{g}</span>' if g else ''}</div><small>{vl}</small>{spark(k) if k else littidash}<p class="fl"><b>{f}</b> followers{f' · <b>{p}</b> posts' if p else ''}</p></article>''' for i, (a, h, n, v, vl, f, k, g, p) in enumerate(pages))
-allv = [('@zindagiatcu', 4009664, '4.0M', 'in 90 days'), ('@coe_dmai', 758968, '759K', 'in 30 days'), ('@ladleecuke', 494463, '494K', 'in 30 days'),
-        ('@culittichokha', 8300, '8.3K', 'in 30 days'), ('@influencerincubationprogram', 2797, '2.8K', 'in 30 days'), ('@cu_up_vibes', 183, '183', 'in 30 days'), ('@cu_south_diaries', 138, '138', 'in 30 days')]
-allbars = '<div class="card pall rv"><div class="palh"><p class="lbl">All seven pages · views in one place</p><b>{}</b><span>views every month across the seven pages</span></div>'.format(num('1.5M+')) + ''.join(f'<div class="palr"><span>{h}</span><div class="bar"><i style="--w:{max(v/4009664*100,1.2):.1f}%"></i></div><b>{t}</b><small>{l}</small></div>' for h, v, t, l in allv) + '</div>'
+allv = [('@coe_dmai', 758968, '759K', '148'), ('@ladleecuke', 494463, '494K', '148'), ('@zindagiatcu', 251600, '252K', '279'),
+        ('@culittichokha', 8300, '8.3K', '74'), ('@influencerincubationprogram', 2797, '2.8K', '87'), ('@cu_up_vibes', 183, '183', '74'), ('@cu_south_diaries', 138, '138', '95')]
+allbars = ('<div class="card pall rv"><div class="palh"><p class="lbl">All seven pages · views and posts in one place</p>'
+           f'<div class="pals"><div><b>{num("1.5M+")}</b><span>views in the last 30 days</span></div><div><b>{num("905")}</b><span>posts in total</span></div></div></div>'
+           '<div class="palr palhd"><span>Page</span><span>Views · 30 days</span><b></b><small>Posts</small></div>'
+           + ''.join(f'<div class="palr"><span>{h}</span><div class="bar"><i style="--w:{max(v/758968*100,1.2):.1f}%"></i></div><b>{t}</b><small><b>{ps}</b> posts</small></div>' for h, v, t, ps in allv) + '</div>')
 add(sec('pages', 'Digital reach · Instagram, 13 Nov to 12 Dec 2026', 'Seven student pages.|1.5M+ views a month.', 'Students follow these as their own campus pages. The CoE runs them all, so every event and campaign reaches students directly.',
-        f'''<div class="pgtop rv"><div><b>{num('1.5M+')}</b><span>views a month, all pages</span></div><div><b>{num('10,000+')}</b><span>followers</span></div><div><b>{num('620+')}</b><span>posts published</span></div><div><b>{num('7')}</b><span>pages, one team</span></div></div>
-{allbars}<div class="g3 pgs">{pc}</div><p class="note">Graph lines are traced from each page’s Instagram dashboard. Zindagi@CU’s dashboard reports 90 days. Post count excludes Zindagi@CU.</p>'''))
+        f'''<div class="pgtop rv"><div><b>{num('1.5M+')}</b><span>views a month, all pages</span></div><div><b>{num('10,000+')}</b><span>followers</span></div><div><b>{num('905')}</b><span>posts published</span></div><div><b>{num('7')}</b><span>pages, one team</span></div></div>
+{allbars}<div class="g3 pgs">{pc}</div><p class="note">Graph lines are traced from each page’s Instagram dashboard. @culittichokha’s dashboard gives a 30-day total with a rising arrow, so its card shows the trend direction.</p>'''))
 
 # ------------------------------------------------------------ 2027 OPENER
 goals = [('hand', 'Industry MoUs', '100%', 'active', 'All 135+ signed MoUs become active: every partner gives a live project, a workshop, a guest talk or internships each year.'),
