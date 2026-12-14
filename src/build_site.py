@@ -60,8 +60,8 @@ add = H.append
 slides = [('inf3_hall', 'Influencia 3.0 · 17 Nov 2026'), ('creatorx', 'Creator X launch'), ('adsprint', 'APEX Ad Sprint · 24-hour hackathon'),
           ('cm_hero', 'Creator Marathon · 692 reels'), ('aiaction', 'AI in Action · 100+ students')]
 hsl = ''.join(f'<figure class="hsl{" on" if i == 0 else ""}" data-cap="{c}">{img(n, "", lazy=False)}</figure>' for i, (n, c) in enumerate(slides))
-hero_stats = [('150M+', 'Combined reach'), ('11', 'Major national &amp; international projects delivered'), ('160', 'MoUs signed with creators'),
-              ('₹5.18L', 'Earned through projects &amp; consultancy'), ('7+', 'Digital products built in-house'), ('5,000+', 'Hours of training delivered')]
+hero_stats = [('150M+', 'Combined reach'), ('₹5.18L', 'Earned through projects &amp; consultancy'), ('5,000+', 'Hours of training delivered'),
+              ('160', 'MoUs signed with creators'), ('11', 'Major national &amp; international projects delivered'), ('7+', 'Digital products built in-house')]
 firsts = ['<b>World’s first</b> Creator Marathon: 692 reels in 120 hours', '<b>India’s first</b> Influencer Incubation Program', '<b>Only at CU:</b> India’s first university influencer certification',
           '<b>Trending</b> on Google and Meta AI, with zero paid media', '<b>Biggest</b> creator gathering in the country: 200+ creators',
           '<b>First in India:</b> a joint certification with Schbang', '<b>₹5.18L</b> earned through projects and consultancy', '<b>7+</b> digital products built in-house',
