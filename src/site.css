@@ -886,3 +886,30 @@ html.pres .presbtn{opacity:1}
 @media(max-width:900px){.g18 .hxe{white-space:normal}}
 .g18 .hx .gv .gav img,.g18 .hx .gv .glg img{filter:none}
 .g18 .hxe{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+/* v27: 10 impact tiles, natural photos */
+.gtiles.g18{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(10px,1.2vh,16px)}
+.g18 .hx .gv img{filter:saturate(.9) brightness(.9)}
+.g18 .hx .gv:not(.red)::before{display:none}
+.g18 .hx .gv::after{background:linear-gradient(0deg,rgba(10,6,6,.97) 0%,rgba(10,6,6,.85) 40%,rgba(10,6,6,.25) 72%,rgba(10,6,6,.05) 100%)}
+.g18 .hx .gv.red,.g18 .hx.st .gv.red{background:linear-gradient(160deg,#2b1d1d,#120c0c)}
+.g18 .hx .gv.red::after{background:none}
+.g18 .hx .gv .gav,.g18 .hx .gv .glg{top:58px;left:clamp(14px,1.2vw,20px);right:auto}
+.g18 .hx .glg img{height:clamp(24px,2vw,32px);padding:3px 6px}.g18 .hx .gav img{width:clamp(28px,2.4vw,38px);height:clamp(28px,2.4vw,38px);margin-right:-10px}
+.g18 .hx .gtx{padding:clamp(14px,1.8vh,22px) clamp(14px,1.2vw,20px)}
+.g18 .hxt h3{font-size:clamp(12.5px,1vw,15px)}
+.g18 .hx .gk{font-size:10px;padding:4px 8px}
+.g18 .hxn{font-size:clamp(36px,4vw,66px);color:#fff}
+.g18 .hx.st .hxn{color:#FF8A7E}
+.g18 .hxn{background:none}
+.g18 .hxl{font-size:clamp(13px,1.08vw,17px);margin-top:6px}
+.g18 .hxe{font-size:clamp(11px,.86vw,13px);color:rgba(255,255,255,.68);margin-top:6px}
+.g18>.gt:nth-child(n){transform-origin:center}
+.g18>.gt:nth-child(-n+5){transform-origin:center top}.g18>.gt:nth-child(n+6){transform-origin:center bottom}
+.g18>.gt:nth-child(5n+1){transform-origin:left center}.g18>.gt:nth-child(5n){transform-origin:right center}
+.g18 .gt:hover{scale:1.05}
+.g18 .hx{border:1px solid rgba(255,255,255,.08)}
+@media(max-width:900px){.gtiles.g18{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:220px}}
+@media(max-width:600px){.gtiles.g18{grid-template-columns:1fr;grid-auto-rows:200px}}
+.g18 .hx .gv::after{background:linear-gradient(180deg,rgba(10,6,6,.7) 0%,rgba(10,6,6,0) 22%),linear-gradient(0deg,rgba(10,6,6,.97) 0%,rgba(10,6,6,.85) 40%,rgba(10,6,6,.25) 72%,rgba(10,6,6,.05) 100%)}
+.g18 .hx .gv .gav{right:clamp(14px,1.2vw,20px);overflow:hidden;padding-right:10px}
+.g18 .hx .gv.red::after{background:none}
