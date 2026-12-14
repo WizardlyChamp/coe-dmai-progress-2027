@@ -116,9 +116,9 @@ for n, sl in enumerate(SLIDES[1:-1], start=2):
 assert len({d[0] for d in DECK}) == len(DECK), [d[0] for d in DECK]
 
 # ------------------------------------------------------------ NAV
-navs = [('gate', 'Milestones')] + [(i, l) for i, l, nv, t, h in DECK if nv]
+navs = [('gate', 'At a glance')] + [(i, l) for i, l, nv, t, h in DECK if nv]
 add(f'''<nav class="nav" id="nav" aria-label="Sections menu"><div class="navin"><a href="#top" class="nl"><img src="img/coe_d.png" alt="CoE"></a>
-<div class="links scroll">{''.join(f'<a href="#{a}">{b}</a>' for a, b in navs)}</div><img src="img/cu_real.png" alt="Chandigarh University" class="cu"></div><div class="prog" id="prog"></div></nav>''')
+<div class="links scroll">{''.join(f'<a href="#{a}">{b}</a>' for a, b in navs)}</div><button class="presbtn" id="presbtn" type="button" title="Full screen (F)">Present</button><img src="img/cu_real.png" alt="Chandigarh University" class="cu"></div><div class="prog" id="prog"></div></nav>''')
 
 
 # ------------------------------------------------------------ GATE: doors open on scroll to reveal achievements
@@ -158,11 +158,47 @@ GD = ['17 Nov 2026. 200+ creators with 148M+ combined reach took the Creators’
 gtiles = ''.join(f'<a class="gt" href="{h}" style="--d:{i}">{gvis(v)}<div class="gtx"><span class="gk">{k}</span><h3>{t}</h3><div class="gn">' + ''.join(f'<div><b>{num(a)}</b><small>{b}</small></div>' for a, b in st) + f'</div><p class="gd">{GD[i]}<span>View full section →</span></p></div></a>' for i, (v, k, t, st, h) in enumerate(gt))
 dst = lambda xs: '<div class="dst">' + ''.join(f'<div><b>{num(a)}</b><small>{b}</small></div>' for a, b in xs) + '</div>'
 dfs = lambda xs: '<ul class="dfs">' + ''.join(f'<li>★ {x}</li>' for x in xs) + '</ul>'
+
+# ------------------------------------------------------------ GATE TILES v2: timeline-style blocks
+TT = [('Feb – May', [
+        ('21 Feb', 'CoE Launch', 'India’s first CoE in DM &amp; AI', 'COE', '#story'),
+        ('21–22 Feb', 'APEX Ad Sprint', '24-hour AI hackathon', 'adsprint', '#adsprint'),
+        ('28 Mar', 'Content Masterclass', '80+ students trained', 'masterclass', '#masterclasses'),
+        ('15 Apr', 'AI in Action', '100+ students trained', 'aiaction', '#masterclasses'),
+        ('17 Apr', 'Influencia 2.0', 'Zero-cost · 25+ creators · 25 MoUs', 'inf2', '#inf2'),
+        ('20 May', 'IIP Launch', '500+ registrations', 'cm_shopsy', '#iip')]),
+      ('Jul – Dec', [
+        ('Jul', 'MBA – AI for Business', '80+ admissions', 'GRAD', '#iip'),
+        ('8–12 Sep', 'Creator Marathon', 'World’s first · 692 reels · 2.14M views', 'cm1', '#cmtrend'),
+        ('17 Nov', 'Influencia 3.0', '200+ creators · 135 MoUs', 'inf3_hall', '#events'),
+        ('17 Nov', 'Creator X', 'Creator Lab + certification · 12 weeks', 'creatorx', '#creatorx'),
+        ('2 Dec', 'World Influencer Day', '24 creators · 2.5M+ combined reach', 'wid', '#wid'),
+        ('Nov – Dec', 'Student pages', '1.5M+ views a month · 7 pages · 905 posts', 'PAGES', '#pages')]),
+      ('Built, earned and reached', [
+        ('Built in-house', '7+ digital products', '7+ SaaS tools · 250+ creators on Ripplr', 'p_ripplr', '#built'),
+        ('Projects &amp; consultancy', '₹5.18L earned', '11 projects, India &amp; abroad · 9 clients', 'CLIENTS', '#clients'),
+        ('Training', '5,000+ hours', '900+ students trained or engaged', 'aiaction', '#masterclasses'),
+        ('Creator network', '160+ creator MoUs', 'Signed across our flagship events', 'felicitated', '#events'),
+        ('Combined reach', '150M+ audience', 'Reached by our flagship events', 'inf3_crowd', '#delivered'),
+        ('Board of Advisory', '22 members', '7 international · India, USA, Europe, Africa', 'BOARD', '#board')])]
+def ttv(k):
+    if k == 'COE': return '<div class="ttv red"><img class="lg" src="img/coe_d.png" alt="" style="filter:brightness(0) invert(1)"></div>'
+    if k == 'GRAD': return '<div class="ttv red"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>'
+    if k == 'CLIENTS': return '<div class="ttv red"><div class="ttl">' + ''.join(f'<img src="img/{p}" alt="">' for p in ['millipixel.png', 'skilllab.png', 'yellowstone.png', 'b_swiggy.png']) + '</div></div>'
+    if k == 'PAGES': return '<div class="ttv red"><div class="tta">' + ''.join(f'<img src="img/av_{a}.png" alt="">' for a in ['coe', 'zindagi', 'ladlee', 'litti', 'iip', 'upvibes', 'south']) + '</div></div>'
+    if k == 'BOARD': return '<div class="ttv red"><div class="tta">' + ''.join(f'<img src="img/{a}.jpg" alt="">' for a in ['adv_shweta', 'adv_harjeet', 'adv_harpreet', 'adv2_sindhu', 'adv2_djpatil', 'adv2_jules', 'adv2_angelica']) + '</div></div>'
+    return f'<div class="ttv">{img(k)}</div>'
+_i = 0; ttrows = ''
+for lab, items in TT:
+    ttrows += f'<div class="ttr"><div class="ttlab"><span>{lab}</span><i></i></div><div class="ttg">'
+    for d, t, sub, v, h in items:
+        ttrows += f'<a class="tt" href="{h}" style="--d:{_i * .35:.2f}">{ttv(v)}<span class="ttb">{d}</span><div class="ttx"><h3>{t}</h3><p>{sub}</p></div></a>'; _i += 1
+    ttrows += '</div></div>'
+
 add(f"""<section class="gate" id="gate" aria-label="Achievements at a glance"><div class="gstick">
 <div class="gbg" aria-hidden="true">{img("inf3_hall", "", "", False)}</div>
-<div class="ginner"><p class="glbl">Centre of Excellence · February to December 2026</p><h2 class="gh">Milestones &amp; <em>Achievements</em></h2>
-<div class="gtiles">{gtiles}</div>
-<div class="gband">{''.join(f'<div><b>{num(a)}</b><small>{b}</small></div>' for a, b in gband)}</div></div>
+<div class="ginner"><p class="glbl">Centre of Excellence · February to December 2026</p><h2 class="gh">What the CoE <em>Has Delivered</em></h2>
+<div class="tts">{ttrows}</div></div>
 <div class="gdoor dl" aria-hidden="true"><div class="dpan"><i></i></div><span class="dshine"></span><div class="dtxt"><small>Centre of Excellence</small><b>Eight</b>{dst(dl_st)}{dfs(dl_f)}</div><span class="knob"></span></div>
 <div class="gdoor dr" aria-hidden="true"><div class="dpan"><i></i></div><span class="dshine"></span><div class="dtxt"><small>Digital Marketing &amp; AI</small><b>months</b>{dst(dr_st)}{dfs(dr_f)}</div><span class="knob"></span></div>
 <div class="gseal" aria-hidden="true"><div class="gsb"><img src="img/coe.png" alt=""></div><span>Scroll to open ↓</span></div>
@@ -579,8 +615,7 @@ add(sec('march', 'First 90 days · by 31 March 2027', 'What we will deliver|by M
 H[:] = H[:GATE_END]
 for sid, lab, nv, t, sl in DECK:
     add(f'<section class="band pdf" id="{sid}" aria-label="{t}"><div class="pdfs"><template shadowrootmode="open"><link rel="stylesheet" href="deck/deck2.css"><style>:host{{display:block;width:960px;height:540px;font-family:Inter,sans-serif;color:#17171A;font-size:11px;line-height:1.45;text-align:left}}</style>{sl}</template></div></section>')
-add('<button class="presbtn" id="presbtn" type="button" title="Full screen (F)">Present</button>')
-dotl = [('top', 'Cover'), ('gate', 'Milestones &amp; achievements')] + [(i, t) for i, l, nv, t, h in DECK] + [('end', 'Thank you')]
+dotl = [('top', 'Cover'), ('gate', 'What the CoE has delivered')] + [(i, t) for i, l, nv, t, h in DECK] + [('end', 'Thank you')]
 add('<nav class="dots" aria-label="Sections">' + ''.join(f'<a href="#{a}" aria-label="{b}"><span>{b}</span></a>' for a, b in dotl) + '</nav>')
 add('''<footer class="foot" id="end"><div class="wrap"><img src="img/coe.png" alt="Centre of Excellence logo"><h2>Thank you</h2><p>Centre of Excellence in Digital Marketing &amp; AI · Chandigarh University</p><a href="https://coe.xperiia.com">coe.xperiia.com</a></div></footer>''')
 
