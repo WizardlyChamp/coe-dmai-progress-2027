@@ -81,9 +81,9 @@ slide(f'''
 
 # ---------------------------------------------------------------- 02 STORY
 parts = [
- ('01', 'What we delivered', 'Eleven projects in eight months: flagship events, learning sessions and two new programmes.', 'Pages 03 – 16'),
- ('02', 'Proof of impact', 'Client engagements worth ₹5.18 lakh and a student-page network reaching 1.5M+ views a month.', 'Pages 17 – 19'),
- ('03', 'What’s next in 2027', 'Schbang certifications, IIP × Ripplr, our AI products, the Board of Advisory, MoUs turned into live work and a year of events.', 'Pages 20 – 37'),
+ ('01', 'What we delivered', 'Eleven projects in eight months: flagship events, learning sessions and two new programmes.', 'Pages 03 – 15'),
+ ('02', 'Proof of impact', 'Client engagements worth ₹5.18 lakh and a student-page network reaching 1.5M+ views a month.', 'Pages 16 – 18'),
+ ('03', 'What’s next in 2027', 'Schbang certifications, IIP × Ripplr, our AI products, the Board of Advisory, MoUs turned into live work and a year of events.', 'Pages 19 – 36'),
 ]
 cards = ''.join(f'''<div class="card tc" style="flex:1;padding:22px 20px 18px;height:270px;display:flex;flex-direction:column">
   <div class="num" style="font-size:52px">{a}</div>
@@ -148,35 +148,6 @@ slide(f"""<div class="bd">{head('Eight months in numbers · 2026', 'Community Bu
 </div>
 <div class="row" style="margin-top:12px;gap:8px">{strip}</div>
 </div>""", cls='dark', foot='Part 01 · What we delivered')
-
-# ---------------------------------------------------------------- 05 TIMELINE
-tl = [
- ('21 Feb', 'CoE Launch', 'India’s first CoE in DM &amp; AI', 'adsprint'),
- ('21–22 Feb', 'APEX Ad Sprint', '24-hour AI hackathon', 'aiaction'),
- ('28 Mar', 'Content Masterclass', '80+ students trained', 'masterclass'),
- ('15 Apr', 'AI in Action', '100+ students trained', 'aiaction'),
- ('17 Apr', 'Influencia 2.0', 'Zero-cost · 25+ creators · 25 MoUs', 'inf2'),
- ('20 May', 'IIP Launch', '500+ registrations', 'cm_shopsy'),
- ('Jul', 'MBA – AI for Business', '80+ admissions', None),
- ('8–12 Sep', 'Creator Marathon', 'World’s first · 692 reels · 2.14M views', 'cm1'),
- ('17 Nov', 'Influencia 3.0', '200+ creators · 135 MoUs', 'inf3_hall'),
- ('17 Nov', 'Creator X', 'Creator Lab + certification', 'creatorx'),
- ('2 Dec', 'World Influencer Day', '24 creators · 2.5M+ combined reach', 'wid'),
-]
-tl[0] = ('21 Feb', 'CoE Launch', 'India’s first CoE in DM &amp; AI', None)
-tl[1] = ('21–22 Feb', 'APEX Ad Sprint', '24-hour AI hackathon', 'adsprint')
-def tcard(d, t, sub, ph):
-    img = f'<img src="ph/{ph}.jpg" style="width:100%;height:100%;object-fit:cover">' if ph else f'<div style="width:100%;height:100%;background:var(--maroon);display:flex;align-items:center;justify-content:center"><img src="assets/coe.png" style="height:44px"></div>' if t == 'CoE Launch' else f'<div style="width:100%;height:100%;background:var(--maroon);display:flex;align-items:center;justify-content:center">{svg("grad", 30, "#fff")}</div>'
-    return f"""<div class="card" style="overflow:hidden"><div style="height:92px;position:relative">{img}
-    <span class="pill" style="position:absolute;left:6px;top:6px;background:#fff">{d}</span></div>
-    <div style="padding:8px 10px 10px"><div class="F" style="font-weight:600;font-size:13px;line-height:1.15">{t}</div><div style="font-size:9.5px;color:var(--mute);margin-top:2px;line-height:1.3">{sub}</div></div></div>"""
-row1 = ''.join(tcard(*x) for x in tl[:6]); row2 = ''.join(tcard(*x) for x in tl[6:])
-slide(f"""<div class="bd">{head('Timeline · February – December 2026', 'What the CoE Has Delivered')}
-<div style="display:flex;align-items:center;gap:8px;margin-top:12px"><span class="tag">Feb – May</span><div style="flex:1;height:2px;background:#E2B4AD"></div></div>
-<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin-top:8px">{row1}</div>
-<div style="display:flex;align-items:center;gap:8px;margin-top:12px"><span class="tag">Jul – Dec</span><div style="flex:1;height:2px;background:#E2B4AD"></div></div>
-<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:8px">{row2}</div>
-</div>""", foot='Part 01 · What we delivered')
 
 # ---------------------------------------------------------------- 06 AD SPRINT
 slide(f'''<div class="bd">{head('Event highlight · 21–22 February 2026', 'APEX Ad Sprint: 24-Hour AI Marketing Hackathon')}
