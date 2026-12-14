@@ -578,7 +578,7 @@ add(sec('march', 'First 90 days · by 31 March 2027', 'What we will deliver|by M
 # ------------------------------------------------------------ SECTION DOTS (fixed, right side)
 H[:] = H[:GATE_END]
 for sid, lab, nv, t, sl in DECK:
-    add(f'<section class="band pdf" id="{sid}" aria-label="{t}"><div class="pdfs"><template shadowrootmode="open"><link rel="stylesheet" href="deck/deck.css"><style>:host{{display:block;width:960px;height:540px;font-family:Inter,sans-serif;color:#17171A;font-size:11px;line-height:1.45;text-align:left}}</style>{sl}</template></div></section>')
+    add(f'<section class="band pdf" id="{sid}" aria-label="{t}"><div class="pdfs"><template shadowrootmode="open"><link rel="stylesheet" href="deck/deck2.css"><style>:host{{display:block;width:960px;height:540px;font-family:Inter,sans-serif;color:#17171A;font-size:11px;line-height:1.45;text-align:left}}</style>{sl}</template></div></section>')
 dotl = [('top', 'Cover'), ('gate', 'Milestones &amp; achievements')] + [(i, t) for i, l, nv, t, h in DECK] + [('end', 'Thank you')]
 add('<nav class="dots" aria-label="Sections">' + ''.join(f'<a href="#{a}" aria-label="{b}"><span>{b}</span></a>' for a, b in dotl) + '</nav>')
 add('''<footer class="foot" id="end"><div class="wrap"><img src="img/coe.png" alt="Centre of Excellence logo"><h2>Thank you</h2><p>Centre of Excellence in Digital Marketing &amp; AI · Chandigarh University</p><a href="https://coe.xperiia.com">coe.xperiia.com</a></div></footer>''')

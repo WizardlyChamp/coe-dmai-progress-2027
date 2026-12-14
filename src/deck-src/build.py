@@ -81,9 +81,9 @@ slide(f'''
 
 # ---------------------------------------------------------------- 02 STORY
 parts = [
- ('01', 'What we delivered', 'Eleven initiatives in eight months: flagship events, learning sessions and two new programmes.', 'Pages 03 – 15'),
- ('02', 'Proof of impact', 'Client engagements worth ₹5.18 lakh and a student-page network reaching 1.5M+ views a month.', 'Pages 16 – 18'),
- ('03', 'What’s next in 2027', 'Schbang certifications, IIP × Ripplr, our AI products, the Board of Advisory, MoUs turned into live work and a year of events.', 'Pages 19 – 36'),
+ ('01', 'What we delivered', 'Eleven projects in eight months: flagship events, learning sessions and two new programmes.', 'Pages 03 – 16'),
+ ('02', 'Proof of impact', 'Client engagements worth ₹5.18 lakh and a student-page network reaching 1.5M+ views a month.', 'Pages 17 – 19'),
+ ('03', 'What’s next in 2027', 'Schbang certifications, IIP × Ripplr, our AI products, the Board of Advisory, MoUs turned into live work and a year of events.', 'Pages 20 – 37'),
 ]
 cards = ''.join(f'''<div class="card tc" style="flex:1;padding:22px 20px 18px;height:270px;display:flex;flex-direction:column">
   <div class="num" style="font-size:52px">{a}</div>
