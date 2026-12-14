@@ -944,3 +944,5 @@ html.pres .presbtn{opacity:1}
 .g18 .hxt .gav img{width:clamp(26px,2.2vw,36px);height:clamp(26px,2.2vw,36px);border-radius:50%;border:2px solid #fff;margin-right:-9px;flex:none;background:#fff}
 .g18 .hx .gv::after{background:linear-gradient(180deg,rgba(10,6,6,.88) 0%,rgba(10,6,6,.55) 22%,rgba(10,6,6,0) 40%),linear-gradient(0deg,rgba(10,6,6,.97) 0%,rgba(10,6,6,.9) 50%,rgba(10,6,6,.35) 78%,rgba(10,6,6,.08) 100%)}
 .g18 .hx .gv img[src*="p_ripplr"]{opacity:.28}.g18 .hx .gv:has(img[src*="p_ripplr"]){background:#0f0a0a}
+@media(max-width:900px){.pdfs{zoom:1!important;width:100%!important;height:auto!important;border-radius:10px}.band.pdf{padding:8px 8px 0!important;height:auto!important}}
+@media(max-width:900px){.dots{display:none!important}}
