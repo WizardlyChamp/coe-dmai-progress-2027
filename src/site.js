@@ -167,7 +167,7 @@ score();
 
 /* fit PDF slides to the screen */
 {
-  const fit = () => { const pres = document.documentElement.classList.contains('pres'); const w = document.documentElement.clientWidth - (pres ? 16 : 2 * Math.max(10, innerWidth * .025) + (innerWidth > 900 ? 64 : 0)); const z = Math.min(w / 960, (innerHeight - (pres ? 16 : 67 + 44)) / 476); document.documentElement.style.setProperty('--z', Math.max(.3, z).toFixed(4)); };
+  const fit = () => { const pres = document.documentElement.classList.contains('pres'); const w = document.documentElement.clientWidth - (pres ? 16 : 2 * Math.max(10, innerWidth * .025) + (innerWidth > 900 ? 64 : 0)); const z = Math.min(w / 960, (innerHeight - (pres ? 16 : 67 + 24)) / 476); document.documentElement.style.setProperty('--z', Math.max(.3, z).toFixed(4)); };
   fit(); addEventListener('resize', fit);
   /* presenting: full screen, no menu, each page fills the screen */
   const pb = document.getElementById('presbtn');

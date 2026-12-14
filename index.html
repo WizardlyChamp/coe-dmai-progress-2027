@@ -861,6 +861,13 @@ html.pres .presbtn{opacity:1}
 .g18 .gd{font-size:11.5px;margin-top:6px}.g18 .gd span{font-size:10px;margin-top:5px}
 @media(max-width:900px){.gtiles.g18{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:190px}.g18 .gtx h3{white-space:normal}}
 @media(max-width:600px){.gtiles.g18{grid-auto-rows:170px}}
+/* v25: one full page per screen */
+@media(min-width:901px){
+ html:not(.pres) .band.pdf,html:not(.pres) .band.pdf+.band.pdf{height:calc(100svh - 67px);min-height:0;padding:12px max(2.5vw,10px)}
+ html{scroll-snap-type:y proximity}
+ .band.pdf{scroll-snap-align:start;scroll-snap-stop:always}
+ html.pres .band.pdf{height:100vh}
+}
 </style></head><body><header class="hero" id="top">
 <div class="hbg" aria-hidden="true"><figure class="hsl on" data-cap="Influencia 3.0 · 17 Nov 2026"><img src="img/inf3_hall.jpg" alt="" class=""></figure><figure class="hsl" data-cap="Creator X launch"><img src="img/creatorx.jpg" alt="" class=""></figure><figure class="hsl" data-cap="APEX Ad Sprint · 24-hour hackathon"><img src="img/adsprint.jpg" alt="" class=""></figure><figure class="hsl" data-cap="Creator Marathon · 692 reels"><img src="img/cm_hero.jpg" alt="" class=""></figure><figure class="hsl" data-cap="AI in Action · 100+ students"><img src="img/aiaction.jpg" alt="" class=""></figure><i class="shade"></i><i class="beam b1"></i><i class="beam b2"></i></div>
 <div class="htop"><div class="hlogos"><img src="img/coe.png" alt="Centre of Excellence in Digital Marketing and AI"><span></span><img src="img/cu_logo_dark.png" alt="Chandigarh University"></div>
@@ -1591,7 +1598,7 @@ score();
 
 /* fit PDF slides to the screen */
 {
-  const fit = () => { const pres = document.documentElement.classList.contains('pres'); const w = document.documentElement.clientWidth - (pres ? 16 : 2 * Math.max(10, innerWidth * .025) + (innerWidth > 900 ? 64 : 0)); const z = Math.min(w / 960, (innerHeight - (pres ? 16 : 67 + 44)) / 476); document.documentElement.style.setProperty('--z', Math.max(.3, z).toFixed(4)); };
+  const fit = () => { const pres = document.documentElement.classList.contains('pres'); const w = document.documentElement.clientWidth - (pres ? 16 : 2 * Math.max(10, innerWidth * .025) + (innerWidth > 900 ? 64 : 0)); const z = Math.min(w / 960, (innerHeight - (pres ? 16 : 67 + 24)) / 476); document.documentElement.style.setProperty('--z', Math.max(.3, z).toFixed(4)); };
   fit(); addEventListener('resize', fit);
   /* presenting: full screen, no menu, each page fills the screen */
   const pb = document.getElementById('presbtn');
