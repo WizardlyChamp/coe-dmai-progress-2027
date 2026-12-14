@@ -270,10 +270,12 @@ slide(f'''<div class="bd" style="top:84px">
 <div class="row" style="gap:26px;align-items:flex-start">
 <div style="flex:1;padding-top:4px">
  <div class="k">Launched 17 November 2026</div><h1>Creator X</h1>
- <div class="F" style="font-weight:600;font-size:17px;margin-top:10px;line-height:1.3">“Create responsibly.<br>Influence meaningfully.”</div>
- <div style="font-size:11px;margin-top:10px;opacity:.9">The CoE’s umbrella initiative for creators. Two things were launched under it:</div>
- <div class="card" style="padding:12px 14px;margin-top:12px;display:flex;gap:12px;align-items:center;color:var(--ink)">{ic('cpu', 32)}<div><div class="F" style="font-weight:600;font-size:13.5px">AI-Powered Creator Lab</div><div class="lab">Tools and studio support for student creators</div></div></div>
- <div class="card" style="padding:12px 14px;margin-top:8px;display:flex;gap:12px;align-items:center;color:var(--ink)">{ic('award', 32)}<div><div class="F" style="font-weight:600;font-size:13.5px">Certification Program</div><div class="lab">Influencer Marketing &amp; Content Creation</div></div></div>
+ <div class="F" style="font-weight:600;font-size:15px;margin-top:8px;line-height:1.3">“Create responsibly.<br>Influence meaningfully.”</div>
+ <div style="font-size:11px;margin-top:10px;opacity:.9">The CoE’s umbrella initiative for creators, with two launches:</div>
+ <div class="card" style="padding:9px 14px;margin-top:10px;display:flex;gap:12px;align-items:center;color:var(--ink)">{ic('cpu', 32)}<div><div class="F" style="font-weight:600;font-size:13.5px">AI-Powered Creator Lab</div><div class="lab">Tools and studio support for student creators</div></div></div>
+ <div class="card" style="padding:12px 14px;margin-top:8px;color:var(--ink)"><div style="display:flex;gap:12px;align-items:center">{ic('award', 32)}<div><div class="F" style="font-weight:600;font-size:13.5px">Certification Programme</div><div class="lab" style="margin-top:1px">India’s first university influencer certification</div></div></div>
+ <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:9px">{''.join(f'<div style="background:var(--tint);border-radius:6px;padding:6px 8px"><div class="num" style="font-size:17px">{n}</div><div class="lab" style="font-size:8.5px;margin-top:2px">{l}</div></div>' for n, l in [('12', 'weeks'), ('45', 'contact hours'), ('29', 'hours hands-on'), ('3', 'credits, proposed')])}</div>
+ <div style="font-size:9.5px;color:var(--mute);margin-top:7px"><b style="color:var(--red)">First batch January 2027</b> · Certificate of Completion or Value Added Course</div></div>
  <div style="font-size:10px;margin-top:12px;opacity:.85">Unveiled on stage at Influencia 3.0 by Shri C. R. Paatil, Union Minister of Jal Shakti, and S. Satnam Singh Sandhu, Chancellor of Chandigarh University.</div>
 </div>
 <div class="photo" style="width:420px;height:400px;margin-top:4px;border:3px solid rgba(255,255,255,.25)"><img src="ph/creatorx.jpg"></div>
