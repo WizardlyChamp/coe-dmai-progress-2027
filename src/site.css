@@ -771,3 +771,17 @@ html{scroll-snap-type:y proximity}
 .pdfs{width:960px;height:540px;zoom:var(--z,1);flex:none;border-radius:6px;overflow:hidden;box-shadow:0 12px 40px rgba(60,20,10,.18);background:#F7F5F2}
 
 @media(max-width:900px){.band.pdf{min-height:0!important;padding:10px 10px 0}}
+/* v21 dots fit any screen height; present mode */
+.dots{gap:0}
+.dots a,.dots a.on{height:min(20px,calc((100vh - 120px) / 41))}
+.dots a:before{width:8px;height:min(8px,calc((100vh - 120px) / 41 - 3px))}
+.dots a.on:before{height:min(16px,calc((100vh - 120px) / 41 - 1px))}
+.presbtn{position:fixed;left:16px;bottom:16px;z-index:40;font:600 13px Inter,system-ui,sans-serif;color:#fff;background:var(--red2);border:0;border-radius:20px;padding:8px 14px;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer;opacity:.85}
+.presbtn:hover{opacity:1}
+@media(max-width:900px){.presbtn{display:none}}
+html.pres{scroll-padding-top:0}
+html.pres .nav{display:none!important}
+html.pres .band.pdf{min-height:100vh;padding:8px}
+html.pres .band.pdf+.band.pdf{padding-top:8px}
+html.pres .presbtn{opacity:.25}html.pres .presbtn:hover{opacity:1}
+html.pres .dots{opacity:.3;transition:opacity .3s}html.pres .dots:hover{opacity:1}

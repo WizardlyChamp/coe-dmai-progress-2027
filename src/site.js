@@ -143,9 +143,9 @@ score();
 /* presenting: arrow keys / page keys move section by section */
 {
   const stops = [...document.querySelectorAll('header.hero,section.gate,section.band,footer.foot')];
-  const navH = 67;
   const go = dir => {
     const h = innerHeight, y = scrollY;
+    const navH = document.documentElement.classList.contains('pres') ? 0 : 67;
     const tops = stops.map(s => s.getBoundingClientRect().top + y - (s.matches('header') ? 0 : navH));
     let cur = 0; tops.forEach((t, i) => { if (t <= y + 4) cur = i; });
     const s = stops[cur], bottom = s.getBoundingClientRect().bottom;
@@ -167,6 +167,16 @@ score();
 
 /* fit PDF slides to the screen */
 {
-  const fit = () => { const w = document.documentElement.clientWidth - 2 * Math.max(10, innerWidth * .025) - (innerWidth > 900 ? 64 : 0); const z = Math.min(w / 960, (innerHeight - 67 - 44) / 540); document.documentElement.style.setProperty('--z', Math.max(.3, z).toFixed(4)); };
+  const fit = () => { const pres = document.documentElement.classList.contains('pres'); const w = document.documentElement.clientWidth - (pres ? 16 : 2 * Math.max(10, innerWidth * .025) + (innerWidth > 900 ? 64 : 0)); const z = Math.min(w / 960, (innerHeight - (pres ? 16 : 67 + 44)) / 540); document.documentElement.style.setProperty('--z', Math.max(.3, z).toFixed(4)); };
   fit(); addEventListener('resize', fit);
+  /* presenting: full screen, no menu, each page fills the screen */
+  const pb = document.getElementById('presbtn');
+  const toggle = () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); };
+  if (pb) pb.addEventListener('click', toggle);
+  addEventListener('keydown', e => { if ((e.key === 'f' || e.key === 'F') && !e.metaKey && !e.ctrlKey && !e.altKey) { const t = e.target; if (t.closest && t.closest('input,textarea,[contenteditable]')) return; toggle(); } });
+  document.addEventListener('fullscreenchange', () => {
+    const cur = [...document.querySelectorAll('header.hero,section.gate,section.band')].reduce((a, s) => s.getBoundingClientRect().top < innerHeight * .4 ? s : a, null);
+    document.documentElement.classList.toggle('pres', !!document.fullscreenElement); if (pb) pb.textContent = document.fullscreenElement ? 'Exit full screen' : 'Present';
+    fit(); requestAnimationFrame(() => cur && cur.scrollIntoView({behavior: 'instant'}));
+  });
 }
