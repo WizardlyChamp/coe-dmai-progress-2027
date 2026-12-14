@@ -160,7 +160,7 @@ groups = [('Scale', [('11', 'major national &amp; international projects deliver
 fl = ['World’s first Creator Marathon', 'India’s first Influencer Incubation Program', 'India’s first university influencer certification', 'Biggest creator gathering in the country']
 sb = ''.join(f'<div class="sbg rv" style="--d:{i}"><p class="sbk">{g}</p>' + ''.join(f'<div class="sbn"><b>{num(n)}</b><span>{l}</span></div>' for n, l in items) + '</div>' for i, (g, items) in enumerate(groups))
 add(sec('delivered', 'Eight months in numbers', 'Eight months.|Everything delivered.', 'From the February launch to December 2026: world firsts, India firsts and every planned project delivered.',
-        f'''<div class="dgrid2"><div class="reach rv"><p class="lbl lt">Combined reach</p><div class="big">{num('150M+')}</div><p>audience reached by our flagship events</p>
+        f'''<div class="cbrow rv" aria-label="Community building"><span>Community</span><span>Building</span></div><div class="dgrid2"><div class="reach rv"><p class="lbl lt">Combined reach</p><div class="big">{num('150M+')}</div><p>audience reached by our flagship events</p>
 {''.join(f'<div class="rrow"><div class="rt"><span>{a} · {b}</span><b>{v}</b></div><div class="bar"><i style="--w:{max(n/148*100, 3):.1f}%"></i></div></div>' for a, b, n, v in reach)}
 <div class="rfl">{''.join(f'<span>★ {x}</span>' for x in fl)}</div></div>
 <div class="sboard">{sb}</div></div>
