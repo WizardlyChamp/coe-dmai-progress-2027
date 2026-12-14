@@ -94,7 +94,7 @@ add(f'''<nav class="nav" id="nav" aria-label="Sections menu"><div class="navin">
 # ------------------------------------------------------------ GATE: doors open on scroll to reveal achievements
 gt = [('inf3_hall', 'Events', 'Influencia 3.0: the biggest creator gathering in the country', [('200+', 'creators'), ('148M+', 'combined reach')], '#events'),
       ('cm_hero', 'Creator Marathon', 'The world’s first Creator Marathon: 5 brands in 5 days', [('692', 'reels in 120 hours'), ('2.14M', 'views, zero paid media')], '#cmtrend'),
-      ('cm_shopsy', 'IIP', 'India’s first university-run influencer incubation program', [('500+', 'IIP registrations'), ('1st', 'influencer certification at CU')], '#iip'),
+      ('cm_shopsy', 'IIP', 'India’s first university-run influencer incubation program', [('500+', 'IIP registrations'), ('1st', 'CU influencer certification')], '#iip'),
       ('CLIENTS', 'Projects &amp; consultancy', 'National and international projects, from startups to Swiggy', [('₹5.18L', 'from projects &amp; consultancy'), ('10', 'projects, India &amp; abroad')], '#clients'),
       ('p_ripplr', 'Digital products', '7+ SaaS tools built inside the CoE, ready to monetise', [('7+', 'SaaS tools built at the CoE'), ('250+', 'verified creators on Ripplr')], '#built'),
       ('masterclass', 'Training', 'Globally acclaimed experts, teaching on our campus', [('5,000+', 'hours of training'), ('900+', 'students trained')], '#masterclasses'),
