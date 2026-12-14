@@ -145,7 +145,7 @@ score();
   const stops = [...document.querySelectorAll('header.hero,section.gate,section.band,footer.foot')];
   const go = dir => {
     const h = innerHeight, y = scrollY;
-    const navH = document.documentElement.classList.contains('pres') ? 0 : 67;
+    const navH = document.documentElement.classList.contains('pres') ? 0 : 67 * (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--uz')) || 1);
     const tops = stops.map(s => s.getBoundingClientRect().top + y - (s.matches('header') ? 0 : navH));
     let cur = 0; tops.forEach((t, i) => { if (t <= y + 4) cur = i; });
     const s = stops[cur], bottom = s.getBoundingClientRect().bottom;
@@ -167,7 +167,7 @@ score();
 
 /* fit PDF slides to the screen */
 {
-  const fit = () => { const pres = document.documentElement.classList.contains('pres'); const w = document.documentElement.clientWidth - (pres ? 16 : 2 * Math.max(10, innerWidth * .025) + (innerWidth > 900 ? 64 : 0)); const z = Math.min(w / 960, (innerHeight - (pres ? 16 : 67 + 24)) / 476); document.documentElement.style.setProperty('--z', Math.max(.3, z).toFixed(4)); };
+  const fit = () => { const uz = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--uz')) || 1; const pres = document.documentElement.classList.contains('pres'); const w = document.documentElement.clientWidth - (pres ? 16 : 2 * Math.max(10, innerWidth * .025) + (innerWidth > 900 ? 64 * uz : 0)); const z = Math.min(w / 960, (innerHeight - (pres ? 16 : 67 * uz + 24)) / 476); document.documentElement.style.setProperty('--z', Math.max(.3, z).toFixed(4)); };
   fit(); addEventListener('resize', fit);
   /* presenting: full screen, no menu, each page fills the screen */
   const pb = document.getElementById('presbtn');

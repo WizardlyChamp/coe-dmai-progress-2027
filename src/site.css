@@ -954,3 +954,11 @@ html.pres .presbtn{opacity:1}
 .gh{text-shadow:0 4px 30px rgba(0,0,0,.35)}
 .gh em{color:#FFD36E}
 .gate,.gstick{background:radial-gradient(ellipse 80% 60% at 15% 0%,rgba(229,50,45,.45),rgba(229,50,45,0) 60%),radial-gradient(ellipse 60% 50% at 100% 100%,rgba(212,169,58,.18),rgba(212,169,58,0) 60%),linear-gradient(160deg,#8A1B16 0%,#5A0F0C 50%,#300807 100%)}
+/* v31: big screens (TVs, 4K) scale the UI */
+:root{--uz:1}
+@media(min-width:2200px){:root{--uz:1.4}}
+@media(min-width:3000px){:root{--uz:2}}
+.navin,.ginner,.dtxt,.gseal,.dots{zoom:var(--uz)}
+html{scroll-padding-top:calc(67px * var(--uz))}
+html.pres{scroll-padding-top:0}
+@media(min-width:901px){html:not(.pres) .band.pdf,html:not(.pres) .band.pdf+.band.pdf{height:calc(100svh - 67px * var(--uz))}}

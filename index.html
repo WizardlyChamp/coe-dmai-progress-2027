@@ -959,6 +959,14 @@ html.pres .presbtn{opacity:1}
 .gh{text-shadow:0 4px 30px rgba(0,0,0,.35)}
 .gh em{color:#FFD36E}
 .gate,.gstick{background:radial-gradient(ellipse 80% 60% at 15% 0%,rgba(229,50,45,.45),rgba(229,50,45,0) 60%),radial-gradient(ellipse 60% 50% at 100% 100%,rgba(212,169,58,.18),rgba(212,169,58,0) 60%),linear-gradient(160deg,#8A1B16 0%,#5A0F0C 50%,#300807 100%)}
+/* v31: big screens (TVs, 4K) scale the UI */
+:root{--uz:1}
+@media(min-width:2200px){:root{--uz:1.4}}
+@media(min-width:3000px){:root{--uz:2}}
+.navin,.ginner,.dtxt,.gseal,.dots{zoom:var(--uz)}
+html{scroll-padding-top:calc(67px * var(--uz))}
+html.pres{scroll-padding-top:0}
+@media(min-width:901px){html:not(.pres) .band.pdf,html:not(.pres) .band.pdf+.band.pdf{height:calc(100svh - 67px * var(--uz))}}
 </style></head><body><header class="hero" id="top">
 <div class="hbg" aria-hidden="true"><figure class="hsl on" data-cap="Influencia 3.0 · 17 Nov 2026"><img src="img/inf3_hall.jpg" alt="" class=""></figure><figure class="hsl" data-cap="Creator X launch"><img src="img/creatorx.jpg" alt="" class=""></figure><figure class="hsl" data-cap="APEX Ad Sprint · 24-hour hackathon"><img src="img/adsprint.jpg" alt="" class=""></figure><figure class="hsl" data-cap="Creator Marathon · 692 reels"><img src="img/cm_hero.jpg" alt="" class=""></figure><figure class="hsl" data-cap="AI in Action · 100+ students"><img src="img/aiaction.jpg" alt="" class=""></figure><i class="shade"></i><i class="beam b1"></i><i class="beam b2"></i></div>
 <div class="htop"><div class="hlogos"><img src="img/coe.png" alt="Centre of Excellence in Digital Marketing and AI"><span></span><img src="img/cu_logo_dark.png" alt="Chandigarh University"></div>
@@ -1707,7 +1715,7 @@ score();
   const stops = [...document.querySelectorAll('header.hero,section.gate,section.band,footer.foot')];
   const go = dir => {
     const h = innerHeight, y = scrollY;
-    const navH = document.documentElement.classList.contains('pres') ? 0 : 67;
+    const navH = document.documentElement.classList.contains('pres') ? 0 : 67 * (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--uz')) || 1);
     const tops = stops.map(s => s.getBoundingClientRect().top + y - (s.matches('header') ? 0 : navH));
     let cur = 0; tops.forEach((t, i) => { if (t <= y + 4) cur = i; });
     const s = stops[cur], bottom = s.getBoundingClientRect().bottom;
@@ -1729,7 +1737,7 @@ score();
 
 /* fit PDF slides to the screen */
 {
-  const fit = () => { const pres = document.documentElement.classList.contains('pres'); const w = document.documentElement.clientWidth - (pres ? 16 : 2 * Math.max(10, innerWidth * .025) + (innerWidth > 900 ? 64 : 0)); const z = Math.min(w / 960, (innerHeight - (pres ? 16 : 67 + 24)) / 476); document.documentElement.style.setProperty('--z', Math.max(.3, z).toFixed(4)); };
+  const fit = () => { const uz = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--uz')) || 1; const pres = document.documentElement.classList.contains('pres'); const w = document.documentElement.clientWidth - (pres ? 16 : 2 * Math.max(10, innerWidth * .025) + (innerWidth > 900 ? 64 * uz : 0)); const z = Math.min(w / 960, (innerHeight - (pres ? 16 : 67 * uz + 24)) / 476); document.documentElement.style.setProperty('--z', Math.max(.3, z).toFixed(4)); };
   fit(); addEventListener('resize', fit);
   /* presenting: full screen, no menu, each page fills the screen */
   const pb = document.getElementById('presbtn');
