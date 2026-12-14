@@ -81,9 +81,9 @@ slide(f'''
 
 # ---------------------------------------------------------------- 02 STORY
 parts = [
- ('01', 'What we delivered', 'Eleven projects in eight months: flagship events, learning sessions and two new programmes.', 'Pages 03 – 15'),
- ('02', 'Proof of impact', 'Client engagements worth ₹5.18 lakh and a student-page network reaching 1.5M+ views a month.', 'Pages 16 – 19'),
- ('03', 'What’s next in 2027', 'Schbang certifications, IIP × Ripplr, our AI products, the Board of Advisory, MoUs turned into live work and a year of events.', 'Pages 20 – 37'),
+ ('01', 'What we delivered', 'Eleven projects in eight months: flagship events, learning sessions and two new programmes.', 'Pages 03 – 14'),
+ ('02', 'Proof of impact', 'Client engagements worth ₹5.18 lakh and a student-page network reaching 1.5M+ views a month.', 'Pages 15 – 18'),
+ ('03', 'What’s next in 2027', 'Schbang certifications, IIP × Ripplr, our AI products, the Board of Advisory, MoUs turned into live work and a year of events.', 'Pages 19 – 36'),
 ]
 cards = ''.join(f'''<div class="card tc" style="flex:1;padding:22px 20px 18px;height:270px;display:flex;flex-direction:column">
   <div class="num" style="font-size:52px">{a}</div>
@@ -136,18 +136,6 @@ tiles = ''.join(f"""<div class="dk" style="padding:11px 13px">
  <div style="font-size:10px;color:rgba(255,255,255,.85);margin-top:7px;line-height:1.35">{l}</div></div>""" for i, n, l in nums)
 brk = ''.join(f'<div style="display:flex;justify-content:space-between;font-size:10.5px;padding:5px 0;border-top:1px solid rgba(255,255,255,.18)"><span>{a}</span><b>{b}</b></div>' for a, b in EVENT_BREAK)
 strip = ''.join(f'<div class="photo" style="flex:1;height:92px;border:2px solid rgba(255,255,255,.2)"><img src="ph/{p}.jpg"></div>' for p in ['adsprint', 'cm1', 'paatil', 'creatorx', 'inf2'])
-slide(f"""<div class="bd">{head('Eight months in numbers · 2026', 'Community Building. Thought Leadership. New Knowledge Creation.', 'From the February launch to December 2026, every planned project was delivered.').replace('<h1>', '<h1 style="font-size:25px">')}
-<div class="row" style="margin-top:14px;gap:12px">
- <div style="width:250px;background:#fff;color:var(--ink);border-radius:8px;padding:14px 16px;border-top:4px solid var(--red2)">
-  <div class="tag">Combined event reach</div>
-  <div class="F" style="font-weight:700;font-size:44px;line-height:1;color:var(--red);margin-top:6px">{EVENT_VIEWS}</div>
-  <div style="font-size:10px;color:var(--mute);margin-top:4px;margin-bottom:6px">audience reached by our flagship events</div>
-  <div style="color:var(--ink)">{brk.replace('rgba(255,255,255,.18)', 'var(--line)')}</div>
- </div>
- <div style="flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px">{tiles}</div>
-</div>
-<div class="row" style="margin-top:12px;gap:8px">{strip}</div>
-</div>""", cls='dark', foot='Part 01 · What we delivered')
 
 # ---------------------------------------------------------------- 06 AD SPRINT
 slide(f'''<div class="bd">{head('Event highlight · 21–22 February 2026', 'APEX Ad Sprint: 24-Hour AI Marketing Hackathon')}

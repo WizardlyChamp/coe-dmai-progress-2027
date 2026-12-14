@@ -91,8 +91,8 @@ DK = '/mnt/project-files/coe-plan/progress-report/src/'
 _dh = open(DK + 'deck.html').read()
 _body = _dh.split('<body>', 1)[1].rsplit('</body>', 1)[0]
 SLIDES = ['<section class="s' + x for x in _body.split('<section class="s')[1:]]
-KEY = [('Three Parts', 'story', 'Overview', 0), ('Four Pillars', 'pillars', 'Who we are', 1), ('Community Building', 'delivered', 'Delivered', 1), ('What the CoE Has Delivered', 'timeline', 'Timeline', 1),
-       ('APEX Ad Sprint', 'adsprint', 'Ad Sprint', 0), ('Globally Acclaimed', 'masterclasses', 'Masterclasses', 0), ('Influencia 2.0', 'inf2', 'Influencia 2.0', 0),
+KEY = [('Three Parts', 'story', 'Overview', 0), ('Four Pillars', 'pillars', 'Who we are', 1), ('What the CoE Has Delivered', 'timeline', 'Timeline', 1),
+       ('APEX Ad Sprint', 'adsprint', 'Delivered', 1), ('Globally Acclaimed', 'masterclasses', 'Masterclasses', 0), ('Influencia 2.0', 'inf2', 'Influencia 2.0', 0),
        ('Two Programmes', 'iip', 'Programmes', 1), ('World’s First Creator Marathon', 'cmtrend', 'Creator Marathon', 1), ('Five Real Brands', 'cmdays', 'Marathon days', 0),
        ('Influencia 3.0', 'events', 'Influencia 3.0', 1), ('What the Creators Said', 'voices', 'Creator voices', 0), ('Creator X:', 'creatorx', 'Creator X', 1),
        ('World Influencer Day', 'wid', 'World Influencer Day', 0), ('Real Clients', 'clients', 'Clients', 1), ('Nine Clients', 'roster', 'Client roster', 0),
@@ -204,7 +204,7 @@ TS = [('cpu', '7+', 'AI-incorporated digital products', 'Monetisable SaaS produc
       ('globe', '11', 'major national &amp; international projects delivered', '₹5.18L earned · 9 clients', '#clients'),
       ('grad', '5,000+', 'hours of training', '900+ students trained or engaged', '#masterclasses'),
       ('hand', '160+', 'creator MoUs', 'Signed across our flagship events', '#events'),
-      ('phone', '150M+', 'combined audience reach', 'Across our flagship events', '#delivered'),
+      ('phone', '150M+', 'combined audience reach', 'Across our flagship events', '#events'),
       ('award', '22', 'Advisory Board members', '7 international · India, USA, Europe, Africa', '#board')]
 def ttv(k):
     if k == 'COE': return '<div class="ttv red"><img class="lg" src="img/coe_d.png" alt="" style="filter:brightness(0) invert(1)"></div>'
