@@ -138,6 +138,8 @@ dr_st = [('₹5.18L', 'projects &amp; consultancy'), ('7+', 'digital products'),
 dl_f = ['World’s first Creator Marathon', 'India’s first IIP']
 dr_f = ['Biggest creator gathering in India', 'India’s first joint certification with Schbang']
 def gvis(k):
+    if k == 'COE': return '<div class="gv red"><img src="img/coe_d.png" alt="" style="position:absolute;left:50%;top:30%;width:50%;height:auto;transform:translate(-50%,-50%);filter:brightness(0) invert(1)"></div>'
+    if k == 'GRAD': return '<div class="gv red"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;left:50%;top:30%;transform:translate(-50%,-50%)"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>'
     if k == 'CLIENTS':
         return '<div class="gv red"><div class="glg">' + ''.join(f'<img src="img/{p}" alt="">' for p in ['millipixel.png', 'skilllab.png', 'yellowstone.png', 'b_swiggy.png']) + '</div></div>'
     if k == 'BOARD':
@@ -156,6 +158,25 @@ GD = ['17 Nov 2026. 200+ creators with 148M+ combined reach took the Creators’
       '160+ creator MoUs signed in 2026, and a co-branded certification with Schbang arriving in 2027, a first for India.',
       '22 members from India, the USA, Europe and Africa, from companies such as Adobe, SAS, JPMorgan Chase and the Future of Privacy Forum. Quarterly meetings from March 2027.']
 gtiles = ''.join(f'<a class="gt" href="{h}" style="--d:{i}">{gvis(v)}<div class="gtx"><span class="gk">{k}</span><h3>{t}</h3><div class="gn">' + ''.join(f'<div><b>{num(a)}</b><small>{b}</small></div>' for a, b in st) + f'</div><p class="gd">{GD[i]}<span>View full section →</span></p></div></a>' for i, (v, k, t, st, h) in enumerate(gt))
+G18 = [('COE', '21 Feb', 'CoE Launch', [('1st', 'CoE in DM &amp; AI in India')], '#story', 'The Centre of Excellence in Digital Marketing &amp; AI opened at Chandigarh University.'),
+       ('adsprint', '21–22 Feb', 'APEX Ad Sprint', [('24 hrs', 'AI marketing hackathon'), ('₹1 Cr', 'worth of certifications')], '#adsprint', 'Students ran real campaigns in an AI-powered simulation.'),
+       ('masterclass', '28 Mar', 'Content Masterclass', [('80+', 'students trained')], '#masterclasses', 'A content masterclass by a globally acclaimed expert.'),
+       ('aiaction', '15 Apr', 'AI in Action', [('100+', 'students trained')], '#masterclasses', 'From autonomous design to real-world deployment.'),
+       ('inf2', '17 Apr', 'Influencia 2.0', [('25+', 'creators'), ('25', 'MoUs signed')], '#inf2', 'A zero-cost event honouring influencers. No influencer was paid.'),
+       ('cm_shopsy', '20 May', 'IIP Launch', [('500+', 'registrations')], '#iip', 'India’s first university-run influencer incubation programme.'),
+       ('GRAD', 'Jul', 'MBA – AI for Business', [('80+', 'admissions')], '#iip', 'A new MBA programme in AI for Business.'),
+       ('cm1', '8–12 Sep', 'Creator Marathon', [('692', 'reels in 120 hours'), ('2.14M', 'views')], '#cmtrend', 'The world’s first Creator Marathon: 5 brands in 5 days.'),
+       ('inf3_hall', '17 Nov', 'Influencia 3.0', [('200+', 'creators'), ('135', 'MoUs signed')], '#events', 'The biggest creator gathering in the country.'),
+       ('creatorx', '17 Nov', 'Creator X', [('12', 'weeks'), ('3', 'academic credits')], '#creatorx', 'India’s first university influencer certification. First batch in January 2027.'),
+       ('wid', '2 Dec', 'World Influencer Day', [('24', 'creators'), ('2.5M+', 'combined reach')], '#wid', 'A zero-cost event. No influencer was paid.'),
+       ('PAGES', 'Nov – Dec', 'Student pages', [('1.5M+', 'views a month'), ('905', 'posts')], '#pages', 'Seven campus pages run by the CoE team.'),
+       ('p_ripplr', 'Digital products', 'Monetisable SaaS products', [('7+', 'AI-incorporated digital products'), ('250+', 'creators on Ripplr')], '#built', 'Monetisable SaaS products, designed and built at the CoE.'),
+       ('CLIENTS', 'Projects &amp; consultancy', 'Major projects delivered', [('11', 'national &amp; international projects'), ('₹5.18L', 'earned')], '#clients', '9 clients, from startups to Swiggy, in India and abroad.'),
+       ('masterclass', 'Training', 'Expert-led training', [('5,000+', 'hours of training'), ('900+', 'students')], '#masterclasses', 'Masterclasses, workshops and live projects.'),
+       ('felicitated', 'Partnerships', 'Creator network', [('160+', 'creator MoUs'), ('1st', 'joint certification with Schbang')], '#schbang', 'Signed across our flagship events.'),
+       ('inf3_crowd', 'Reach', 'Combined reach', [('150M+', 'audience reached'), ('629', 'campus hashtag mentions')], '#delivered', 'Across our flagship events.'),
+       ('BOARD', 'Advisory board', 'Board of Advisory', [('22', 'members'), ('7', 'international')], '#board', 'Leaders from India, the USA, Europe and Africa.')]
+gtiles = ''.join(f'<a class="gt" href="{h}" style="--d:{i * .45:.2f}">{gvis(v)}<div class="gtx"><span class="gk">{k}</span><h3>{t}</h3><div class="gn">' + ''.join(f'<div><b>{num(a)}</b><small>{b}</small></div>' for a, b in st) + f'</div><p class="gd">{d}<span>View full section →</span></p></div></a>' for i, (v, k, t, st, h, d) in enumerate(G18))
 dst = lambda xs: '<div class="dst">' + ''.join(f'<div><b>{num(a)}</b><small>{b}</small></div>' for a, b in xs) + '</div>'
 dfs = lambda xs: '<ul class="dfs">' + ''.join(f'<li>★ {x}</li>' for x in xs) + '</ul>'
 
@@ -202,8 +223,7 @@ ttrows += '</div></div>'
 add(f"""<section class="gate" id="gate" aria-label="Achievements at a glance"><div class="gstick">
 <div class="gbg" aria-hidden="true">{img("inf3_hall", "", "", False)}</div>
 <div class="ginner"><p class="glbl">Centre of Excellence · February to December 2026</p><h2 class="gh">What the CoE <em>Has Delivered</em></h2>
-<div class="gtiles">{gtiles}</div>
-<div class="gband">{''.join(f'<div><b>{num(a)}</b><small>{b}</small></div>' for a, b in gband)}</div></div>
+<div class="gtiles g18">{gtiles}</div></div>
 <div class="gdoor dl" aria-hidden="true"><div class="dpan"><i></i></div><span class="dshine"></span><div class="dtxt"><small>Centre of Excellence</small><b>Eight</b>{dst(dl_st)}{dfs(dl_f)}</div><span class="knob"></span></div>
 <div class="gdoor dr" aria-hidden="true"><div class="dpan"><i></i></div><span class="dshine"></span><div class="dtxt"><small>Digital Marketing &amp; AI</small><b>months</b>{dst(dr_st)}{dfs(dr_f)}</div><span class="knob"></span></div>
 <div class="gseal" aria-hidden="true"><div class="gsb"><img src="img/coe.png" alt=""></div><span>Scroll to open ↓</span></div>
@@ -619,7 +639,7 @@ add(sec('march', 'First 90 days · by 31 March 2027', 'What we will deliver|by M
 # ------------------------------------------------------------ SECTION DOTS (fixed, right side)
 H[:] = H[:GATE_END]
 for sid, lab, nv, t, sl in DECK:
-    add(f'<section class="band pdf" id="{sid}" aria-label="{t}"><div class="pdfs"><template shadowrootmode="open"><link rel="stylesheet" href="deck/deck2.css"><style>:host{{display:block;width:960px;height:540px;font-family:Inter,sans-serif;color:#17171A;font-size:11px;line-height:1.45;text-align:left}}</style>{sl}</template></div></section>')
+    add(f'<section class="band pdf" id="{sid}" aria-label="{t}"><div class="pdfs"><template shadowrootmode="open"><link rel="stylesheet" href="deck/deck2.css"><style>:host{{display:block;width:960px;height:476px;overflow:hidden;font-family:Inter,sans-serif;color:#17171A;font-size:11px;line-height:1.45;text-align:left}} .s{{margin-top:-64px}} .hd{{visibility:hidden}}</style>{sl}</template></div></section>')
 dotl = [('top', 'Cover'), ('gate', 'What the CoE has delivered')] + [(i, t) for i, l, nv, t, h in DECK] + [('end', 'Thank you')]
 add('<nav class="dots" aria-label="Sections">' + ''.join(f'<a href="#{a}" aria-label="{b}"><span>{b}</span></a>' for a, b in dotl) + '</nav>')
 add('''<footer class="foot" id="end"><div class="wrap"><img src="img/coe.png" alt="Centre of Excellence logo"><h2>Thank you</h2><p>Centre of Excellence in Digital Marketing &amp; AI · Chandigarh University</p><a href="https://coe.xperiia.com">coe.xperiia.com</a></div></footer>''')
