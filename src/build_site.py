@@ -126,13 +126,13 @@ gt = [('inf3_hall', 'Events', 'Influencia 3.0: the biggest creator gathering in 
       ('cm_hero', 'Creator Marathon', 'The world’s first Creator Marathon: 5 brands in 5 days', [('692', 'reels in 120 hours'), ('2.14M', 'views, zero paid media')], '#cmtrend'),
       ('cm_shopsy', 'IIP', 'India’s first university-run influencer incubation program', [('500+', 'IIP registrations'), ('1st', 'CU influencer certification')], '#iip'),
       ('creatorx', 'Creator X', 'Creator X: a 12-week, credit-bearing influencer certification', [('45', 'hours of learning'), ('3', 'academic credits')], '#creatorx'),
-      ('CLIENTS', 'Projects &amp; consultancy', 'National and international projects, from startups to Swiggy', [('₹5.18L', 'from projects &amp; consultancy'), ('11', 'projects, India &amp; abroad')], '#clients'),
-      ('p_ripplr', 'Digital products', '7+ SaaS tools built inside the CoE, ready to monetise', [('7+', 'SaaS tools built at the CoE'), ('250+', 'verified creators on Ripplr')], '#built'),
+      ('CLIENTS', 'Projects &amp; consultancy', 'Major national and international projects, from startups to Swiggy', [('11', 'major national &amp; international projects delivered'), ('₹5.18L', 'from projects &amp; consultancy')], '#clients'),
+      ('p_ripplr', 'Digital products', '7+ AI-incorporated digital products, built in-house and monetisable as SaaS', [('7+', 'AI-incorporated digital products'), ('250+', 'verified creators on Ripplr')], '#built'),
       ('masterclass', 'Training', 'Globally acclaimed experts, teaching on our campus', [('5,000+', 'hours of training'), ('900+', 'students trained')], '#masterclasses'),
       ('PAGES', 'Digital reach', 'Seven student pages that put CU in every feed', [('1.5M+', 'views every month'), ('10,000+', 'followers')], '#pages'),
       ('felicitated', 'Partnerships', 'The most creator MoUs signed by any university in the world', [('160+', 'creator MoUs'), ('1st', 'joint certification with Schbang')], '#schbang'),
       ('BOARD', 'Advisory board', 'National and international leaders who set our direction', [('22', 'board members'), ('7', 'international members')], '#board')]
-gband = [('11', 'national &amp; international projects delivered'), ('150M+', 'combined reach'), ('2.14M', 'Creator Marathon views'), ('629', '#ChandigarhUniversity mentions'), ('₹0', 'paid to 200+ creators at Influencia 3.0'), ('80+', 'MBA – AI for Business admissions')]
+gband = [('11', 'major national &amp; international projects delivered'), ('150M+', 'combined reach'), ('2.14M', 'Creator Marathon views'), ('629', '#ChandigarhUniversity mentions'), ('₹0', 'paid to 200+ creators at Influencia 3.0'), ('80+', 'MBA – AI for Business admissions')]
 dl_st = [('150M+', 'combined reach'), ('11', 'national &amp; international projects'), ('160', 'creator MoUs')]
 dr_st = [('₹5.18L', 'projects &amp; consultancy'), ('7+', 'digital products'), ('2.14M', 'reel views')]
 dl_f = ['World’s first Creator Marathon', 'India’s first IIP']
@@ -202,7 +202,8 @@ ttrows += '</div></div>'
 add(f"""<section class="gate" id="gate" aria-label="Achievements at a glance"><div class="gstick">
 <div class="gbg" aria-hidden="true">{img("inf3_hall", "", "", False)}</div>
 <div class="ginner"><p class="glbl">Centre of Excellence · February to December 2026</p><h2 class="gh">What the CoE <em>Has Delivered</em></h2>
-<div class="tts">{ttrows}</div></div>
+<div class="gtiles">{gtiles}</div>
+<div class="gband">{''.join(f'<div><b>{num(a)}</b><small>{b}</small></div>' for a, b in gband)}</div></div>
 <div class="gdoor dl" aria-hidden="true"><div class="dpan"><i></i></div><span class="dshine"></span><div class="dtxt"><small>Centre of Excellence</small><b>Eight</b>{dst(dl_st)}{dfs(dl_f)}</div><span class="knob"></span></div>
 <div class="gdoor dr" aria-hidden="true"><div class="dpan"><i></i></div><span class="dshine"></span><div class="dtxt"><small>Digital Marketing &amp; AI</small><b>months</b>{dst(dr_st)}{dfs(dr_f)}</div><span class="knob"></span></div>
 <div class="gseal" aria-hidden="true"><div class="gsb"><img src="img/coe.png" alt=""></div><span>Scroll to open ↓</span></div>
