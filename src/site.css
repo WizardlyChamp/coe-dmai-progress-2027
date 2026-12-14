@@ -716,3 +716,4 @@ html{scroll-snap-type:y proximity}
 .gseal span{letter-spacing:.22em;color:rgba(255,255,255,.85)}
 @media(prefers-reduced-motion:reduce){.dshine{animation:none;opacity:0}}
 .knob{top:74%}
+@media(min-width:901px){.knob{display:block}}
