@@ -158,25 +158,25 @@ GD = ['17 Nov 2026. 200+ creators with 148M+ combined reach took the Creators’
       '160+ creator MoUs signed in 2026, and a co-branded certification with Schbang arriving in 2027, a first for India.',
       '22 members from India, the USA, Europe and Africa, from companies such as Adobe, SAS, JPMorgan Chase and the Future of Privacy Forum. Quarterly meetings from March 2027.']
 gtiles = ''.join(f'<a class="gt" href="{h}" style="--d:{i}">{gvis(v)}<div class="gtx"><span class="gk">{k}</span><h3>{t}</h3><div class="gn">' + ''.join(f'<div><b>{num(a)}</b><small>{b}</small></div>' for a, b in st) + f'</div><p class="gd">{GD[i]}<span>View full section →</span></p></div></a>' for i, (v, k, t, st, h) in enumerate(gt))
-G18 = [('COE', '21 Feb', 'CoE Launch', [('1st', 'CoE in DM &amp; AI in India')], '#story', 'The Centre of Excellence in Digital Marketing &amp; AI opened at Chandigarh University.'),
-       ('adsprint', '21–22 Feb', 'APEX Ad Sprint', [('24 hrs', 'AI marketing hackathon'), ('₹1 Cr', 'worth of certifications')], '#adsprint', 'Students ran real campaigns in an AI-powered simulation.'),
-       ('masterclass', '28 Mar', 'Content Masterclass', [('80+', 'students trained')], '#masterclasses', 'A content masterclass by a globally acclaimed expert.'),
-       ('aiaction', '15 Apr', 'AI in Action', [('100+', 'students trained')], '#masterclasses', 'From autonomous design to real-world deployment.'),
-       ('inf2', '17 Apr', 'Influencia 2.0', [('25+', 'creators'), ('25', 'MoUs signed')], '#inf2', 'A zero-cost event honouring influencers. No influencer was paid.'),
-       ('cm_shopsy', '20 May', 'IIP Launch', [('500+', 'registrations')], '#iip', 'India’s first university-run influencer incubation programme.'),
-       ('GRAD', 'Jul', 'MBA – AI for Business', [('80+', 'admissions')], '#iip', 'A new MBA programme in AI for Business.'),
-       ('cm1', '8–12 Sep', 'Creator Marathon', [('692', 'reels in 120 hours'), ('2.14M', 'views')], '#cmtrend', 'The world’s first Creator Marathon: 5 brands in 5 days.'),
-       ('inf3_hall', '17 Nov', 'Influencia 3.0', [('200+', 'creators'), ('135', 'MoUs signed')], '#events', 'The biggest creator gathering in the country.'),
-       ('creatorx', '17 Nov', 'Creator X', [('12', 'weeks'), ('3', 'academic credits')], '#creatorx', 'India’s first university influencer certification. First batch in January 2027.'),
-       ('wid', '2 Dec', 'World Influencer Day', [('24', 'creators'), ('2.5M+', 'combined reach')], '#wid', 'A zero-cost event. No influencer was paid.'),
-       ('PAGES', 'Nov – Dec', 'Student pages', [('1.5M+', 'views a month'), ('905', 'posts')], '#pages', 'Seven campus pages run by the CoE team.'),
-       ('p_ripplr', 'Digital products', 'Monetisable SaaS products', [('7+', 'AI-incorporated digital products'), ('250+', 'creators on Ripplr')], '#built', 'Monetisable SaaS products, designed and built at the CoE.'),
-       ('CLIENTS', 'Projects &amp; consultancy', 'Major projects delivered', [('11', 'national &amp; international projects'), ('₹5.18L', 'earned')], '#clients', '9 clients, from startups to Swiggy, in India and abroad.'),
-       ('masterclass', 'Training', 'Expert-led training', [('5,000+', 'hours of training'), ('900+', 'students')], '#masterclasses', 'Masterclasses, workshops and live projects.'),
-       ('felicitated', 'Partnerships', 'Creator network', [('160+', 'creator MoUs'), ('1st', 'joint certification with Schbang')], '#schbang', 'Signed across our flagship events.'),
-       ('inf3_crowd', 'Reach', 'Combined reach', [('150M+', 'audience reached'), ('629', 'campus hashtag mentions')], '#delivered', 'Across our flagship events.'),
-       ('BOARD', 'Advisory board', 'Board of Advisory', [('22', 'members'), ('7', 'international')], '#board', 'Leaders from India, the USA, Europe and Africa.')]
-gtiles = ''.join(f'<a class="gt" href="{h}" style="--d:{i * .45:.2f}">{gvis(v)}<div class="gtx"><span class="gk">{k}</span><h3>{t}</h3><div class="gn">' + ''.join(f'<div><b>{num(a)}</b><small>{b}</small></div>' for a, b in st) + f'</div><p class="gd">{d}<span>View full section →</span></p></div></a>' for i, (v, k, t, st, h, d) in enumerate(G18))
+G18 = [('COE', '21 Feb', 'CoE Launch', '1st', 'CoE in DM &amp; AI in India', 'Launched at CU AI Fest', '#story'),
+       ('adsprint', '21–22 Feb', 'APEX Ad Sprint', '24-hour', 'AI hackathon', '₹1 Cr worth of certifications', '#adsprint'),
+       ('masterclass', '28 Mar', 'Content Masterclass', '80+', 'students trained', 'Led by a globally acclaimed expert', '#masterclasses'),
+       ('aiaction', '15 Apr', 'AI in Action', '100+', 'students trained', 'From autonomous design to deployment', '#masterclasses'),
+       ('inf2', '17 Apr', 'Influencia 2.0', '25+', 'creators · 25 MoUs', 'Zero-cost event', '#inf2'),
+       ('cm_shopsy', '20 May', 'IIP Launch', '500+', 'registrations', 'India’s first university-run IIP', '#iip'),
+       ('GRAD', 'Jul', 'MBA – AI for Business', '80+', 'admissions', 'A new programme in its first year', '#iip'),
+       ('cm1', '8–12 Sep', 'Creator Marathon', '2.14M', 'views · 692 reels', 'World’s first Creator Marathon', '#cmtrend'),
+       ('inf3_hall', '17 Nov', 'Influencia 3.0', '200+', 'creators · 135 MoUs', 'The biggest creator gathering in the country', '#events'),
+       ('creatorx', '17 Nov', 'Creator X', '12', 'weeks · Creator Lab + certification', 'India’s first university influencer certification', '#creatorx'),
+       ('wid', '2 Dec', 'World Influencer Day', '2.5M+', 'combined reach · 24 creators', 'Zero-cost event', '#wid'),
+       ('PAGES', 'Nov – Dec', 'Student pages', '1.5M+', 'views a month · 905 posts', 'Seven campus pages run by the CoE', '#pages'),
+       ('p_ripplr', 'Built', 'Digital products', '7+', 'AI-incorporated digital products created', 'Monetisable SaaS products', '#built'),
+       ('CLIENTS', 'Earned', 'Projects &amp; consulting', '11', 'major national &amp; international projects delivered', '₹5.18L earned · 9 clients', '#clients'),
+       ('masterclass', 'Trained', 'Training', '5,000+', 'hours of training', '900+ students trained or engaged', '#masterclasses'),
+       ('felicitated', 'Signed', 'Creator network', '160+', 'creator MoUs', 'Signed across our flagship events', '#events'),
+       ('inf3_crowd', 'Reached', 'Combined reach', '150M+', 'combined audience reach', 'Across our flagship events', '#delivered'),
+       ('BOARD', 'Advisory', 'Board of Advisory', '22', 'Advisory Board members', '7 international · India, USA, Europe, Africa', '#board')]
+gtiles = ''.join(f'<a class="gt hx{" st" if i >= 12 else ""}" href="{h}" style="--d:{i * .45:.2f}">{gvis(v)}<div class="gtx"><div class="hxt"><span class="gk">{k}</span><h3>{t}</h3></div><div class="hxb"><b class="hxn">{num(n)}</b><span class="hxl">{l}</span><span class="hxe">{e}</span></div></div></a>' for i, (v, k, t, n, l, e, h) in enumerate(G18))
 dst = lambda xs: '<div class="dst">' + ''.join(f'<div><b>{num(a)}</b><small>{b}</small></div>' for a, b in xs) + '</div>'
 dfs = lambda xs: '<ul class="dfs">' + ''.join(f'<li>★ {x}</li>' for x in xs) + '</ul>'
 
