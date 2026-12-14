@@ -287,8 +287,7 @@ cxu = [('Unit I · Weeks 1–3', 'Creator identity &amp; storytelling', 'Psychol
        ('Unit III · Weeks 8–10', 'The business of influence', 'ASCI and consumer-protection rules, income beyond brand deals, media kits and pricing, pitching, contracts, GST and repeat deals.'),
        ('Capstone · Weeks 11–12', 'Capstone clinic and Demo Day', 'Each learner presents a complete brand campaign and campaign report to a brand and industry jury.')]
 cxr = [('Certification', 'External learners, working professionals and creators', 'Certificate of Completion'),
-       ('Value Added Course', 'CU students', 'CU credit certificate'),
-       ('Open Elective', 'CU students across programmes', 'Credits on the grade sheet')]
+       ('Value Added Course', 'CU students', 'CU credit certificate')]
 cf = ''.join(f'<div class="card tc" style="padding:6px 10px"><div class="num" style="font-size:20px">{a}</div><div class="lab" style="font-size:9px">{b}</div></div>' for a, b in cxf)
 cu = ''.join(f'<div class="card" style="padding:9px 12px;border-left:3px solid var(--red)"><div class="tag" style="font-size:8px">{a}</div><div class="F" style="font-weight:600;font-size:13px;margin-top:2px">{b}</div><div class="lab" style="font-size:9px;margin-top:2px">{c}</div></div>' for a, b, c in cxu)
 cr = ''.join(f'<div style="flex:1;border-top:2px solid var(--red);padding-top:6px"><div class="F" style="font-weight:600;font-size:12.5px">{a}</div><div class="lab" style="font-size:9px;margin-top:1px">{b}</div><div style="font-size:9px;font-weight:600;color:var(--red);margin-top:2px">{c}</div></div>' for a, b, c in cxr)
@@ -300,7 +299,7 @@ slide(f'''<div class="bd">{head('Certification programme · first batch January 
   <div style="font-size:8.5px;color:var(--mute);margin-top:6px;line-height:1.35">Live evening classes online, recordings on the LMS, Demo Day in hybrid mode. No prerequisites: a smartphone and an Instagram or YouTube account.</div>
  </div>
  <div style="flex:1"><div style="display:grid;grid-template-columns:1fr 1fr;gap:7px">{cu}</div>
- <div class="tag" style="margin-top:10px">Three ways to take it</div><div class="row" style="margin-top:5px;gap:12px">{cr}</div></div>
+ <div class="tag" style="margin-top:10px">Two ways to take it</div><div class="row" style="margin-top:5px;gap:12px">{cr}</div></div>
 </div>
 </div>''', foot='Part 01 · Flagship events · 29 of 45 hours are practical · ASCI and IIGC are proposed industry partners')
 
