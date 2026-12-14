@@ -159,21 +159,28 @@ GD = ['17 Nov 2026. 200+ creators with 148M+ combined reach took the Creators’
       '22 members from India, the USA, Europe and Africa, from companies such as Adobe, SAS, JPMorgan Chase and the Future of Privacy Forum. Quarterly meetings from March 2027.']
 gtiles = ''.join(f'<a class="gt" href="{h}" style="--d:{i}">{gvis(v)}<div class="gtx"><span class="gk">{k}</span><h3>{t}</h3><div class="gn">' + ''.join(f'<div><b>{num(a)}</b><small>{b}</small></div>' for a, b in st) + f'</div><p class="gd">{GD[i]}<span>View full section →</span></p></div></a>' for i, (v, k, t, st, h) in enumerate(gt))
 G18 = [('adsprint', '21–22 Feb', 'APEX Ad Sprint', 'India’s first 24-hour agentic-AI marketing hackathon.', [('₹1 Cr', 'worth of certifications')], 'Real briefs from startups and industry partners', '#adsprint'),
-       ('masterclass', 'Mar – Apr', 'Masterclasses', 'Globally acclaimed experts, teaching on our campus.', [('5,000+', 'hours of training')], '900+ students · Content Masterclass and AI in Action', '#masterclasses'),
+       ('masterclass', 'Mar – Apr', 'New Knowledge Creation', 'Globally acclaimed experts, teaching on our campus.', [('5,000+', 'hours of training')], '900+ students · Content Masterclass and AI in Action', '#masterclasses'),
        ('cm_shopsy', '20 May', 'IIP', 'India’s first university-run influencer incubation programme.', [('500+', 'registrations')], 'Students learn scripting, shooting, growth and brand deals', '#iip'),
        ('cm1', '8–12 Sep', 'Creator Marathon', 'The world’s first Creator Marathon: 5 brands in 5 days.', [('2.14M', 'views · 692 reels')], 'Zero paid media', '#cmtrend'),
        ('inf3_hall', '17 Nov', 'Influencia 3.0', 'The biggest creator gathering in the country.', [('150M+', 'combined audience reach')], '200+ creators · 160+ creator MoUs signed in 2026', '#events'),
        ('creatorx', 'Jan 2027', 'Creator X', 'India’s first university influencer certification.', [('45', 'hours · 12-week certification')], '3 academic credits (proposed) · first batch January 2027', '#creatorx'),
-       ('PAGES', 'Nov – Dec', 'Student pages', 'Seven campus pages that put CU in every feed.', [('1.5M+', 'views a month')], '905 posts · run by the CoE team', '#pages'),
-       ('p_ripplr', 'Built', 'Digital products', 'Built in-house at the CoE and ready to monetise as SaaS.', [('7+', 'AI-incorporated digital products created')], 'Hallmark, Ripplr, Profile Lab, Niche Finder and more', '#built'),
-       ('CLIENTS', 'Earned', 'Projects', 'Real client revenue, from startups to Swiggy.', [('11', 'major national &amp; international projects delivered'), ('₹5.18L', 'revenue earned')], '9 clients in India and abroad', '#clients'),
+       ('PAGES', 'Nov – Dec', 'Student Community Building', 'Seven campus pages that put CU in every feed.', [('1.5M+', 'views a month')], '905 posts · run by the CoE team', '#pages'),
+       ('p_ripplr', 'Built', 'AI-Incorporated Digital Products', 'Built in-house at the CoE and ready to monetise as SaaS.', [('7+', 'products created')], '', '#built'),
+       ('CLIENTS', 'Earned', 'Projects', '9 clients, from startups to Swiggy.', [('11', 'major national &amp; international projects delivered'), ('₹5.18L', 'revenue earned')], '', '#clients'),
        ('BOARD', 'Advisory', 'Board of Advisory', 'National and international leaders who set our direction.', [('22', 'Advisory Board members')], '7 international · India, USA, Europe, Africa', '#board')]
+def strip(k):
+    g = gvis(k)
+    if 'class="gv red"><div' in g:
+        return g.replace('<div class="gv red">', '', 1)[:-6]
+    return ''
+def gbg(k):
+    return '<div class="gv red"></div>' if k in ('PAGES', 'BOARD', 'CLIENTS') else gvis(k)
 def hxn(st):
     if len(st) == 1:
         n, l = st[0]; return f'<b class="hxn">{num(n)}</b><span class="hxl">{l}</span>'
     (n, l), (r, rl) = st
     return f'<b class="hxn">{num(n)}</b><span class="hxl">{l}</span><span class="hxr"><b>{num(r)}</b> {rl}</span>'
-gtiles = ''.join(f'<a class="gt hx{" hs" if i >= 7 else ""}" href="{h}" style="--d:{i * .45:.2f}">{gvis(v)}<div class="gtx"><div class="hxt"><span class="gk">{k}</span><h3>{t}</h3></div><div class="hxb"><p class="hxc">{c}</p>{hxn(st)}<span class="hxe">{e}</span></div></div></a>' for i, (v, k, t, c, st, e, h) in enumerate(G18))
+gtiles = ''.join(f'<a class="gt hx{" hs" if i >= 7 else ""}" href="{h}" style="--d:{i * .45:.2f}">{gbg(v)}<div class="gtx"><div class="hxt"><span class="gk">{k}</span><h3>{t}</h3>{strip(v)}</div><div class="hxb"><p class="hxc">{c}</p>{hxn(st)}{f'<span class="hxe">{e}</span>' if e else ''}</div></div></a>' for i, (v, k, t, c, st, e, h) in enumerate(G18))
 dst = lambda xs: '<div class="dst">' + ''.join(f'<div><b>{num(a)}</b><small>{b}</small></div>' for a, b in xs) + '</div>'
 dfs = lambda xs: '<ul class="dfs">' + ''.join(f'<li>★ {x}</li>' for x in xs) + '</ul>'
 
@@ -191,7 +198,7 @@ TT = [('Feb – May', [
         ('17 Nov', 'Influencia 3.0', '200+ creators · 135 MoUs', 'inf3_hall', '#events'),
         ('17 Nov', 'Creator X', 'Creator Lab + certification', 'creatorx', '#creatorx'),
         ('2 Dec', 'World Influencer Day', '2.5M+ combined reach', 'wid', '#wid'),
-        ('Nov – Dec', 'Student pages', '1.5M+ views a month', 'PAGES', '#pages')]),
+        ('Nov – Dec', 'Student Community Building', '1.5M+ views a month', 'PAGES', '#pages')]),
       ]
 TS = [('cpu', '7+', 'AI-incorporated digital products', 'Monetisable SaaS products, built in-house', '#built'),
       ('globe', '11', 'major national &amp; international projects delivered', '₹5.18L earned · 9 clients', '#clients'),
