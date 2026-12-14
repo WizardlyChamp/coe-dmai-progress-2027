@@ -95,11 +95,13 @@ add(f'''<nav class="nav" id="nav" aria-label="Sections menu"><div class="navin">
 gt = [('inf3_hall', 'Events', 'Influencia 3.0: the biggest creator gathering in the country', [('200+', 'creators'), ('148M+', 'combined reach')], '#events'),
       ('cm_hero', 'Creator Marathon', 'The world’s first Creator Marathon: 5 brands in 5 days', [('692', 'reels in 120 hours'), ('2.14M', 'views, zero paid media')], '#cmtrend'),
       ('cm_shopsy', 'IIP', 'India’s first university-run influencer incubation program', [('500+', 'IIP registrations'), ('1st', 'CU influencer certification')], '#iip'),
+      ('creatorx', 'Creator X', 'Creator X: a 12-week, credit-bearing influencer certification', [('45', 'hours of learning'), ('3', 'academic credits')], '#creatorx'),
       ('CLIENTS', 'Projects &amp; consultancy', 'National and international projects, from startups to Swiggy', [('₹5.18L', 'from projects &amp; consultancy'), ('11', 'projects, India &amp; abroad')], '#clients'),
       ('p_ripplr', 'Digital products', '7+ SaaS tools built inside the CoE, ready to monetise', [('7+', 'SaaS tools built at the CoE'), ('250+', 'verified creators on Ripplr')], '#built'),
       ('masterclass', 'Training', 'Globally acclaimed experts, teaching on our campus', [('5,000+', 'hours of training'), ('900+', 'students trained')], '#masterclasses'),
       ('PAGES', 'Digital reach', 'Seven student pages that put CU in every feed', [('1.5M+', 'views every month'), ('10,000+', 'followers')], '#pages'),
-      ('felicitated', 'Partnerships', 'The most creator MoUs signed by any university in the world', [('160+', 'creator MoUs'), ('1st', 'joint certification with Schbang')], '#schbang')]
+      ('felicitated', 'Partnerships', 'The most creator MoUs signed by any university in the world', [('160+', 'creator MoUs'), ('1st', 'joint certification with Schbang')], '#schbang'),
+      ('BOARD', 'Advisory board', 'National and international leaders who set our direction', [('22', 'board members'), ('7', 'international members')], '#board')]
 gband = [('11', 'national &amp; international projects delivered'), ('150M+', 'combined reach'), ('2.14M', 'Creator Marathon views'), ('629', '#ChandigarhUniversity mentions'), ('₹0', 'paid to 200+ creators at Influencia 3.0'), ('80+', 'MBA – AI for Business admissions')]
 dl_st = [('150M+', 'combined reach'), ('11', 'major projects delivered'), ('160', 'creator MoUs')]
 dr_st = [('₹5.18L', 'projects &amp; consultancy'), ('7+', 'digital products'), ('2.14M', 'reel views')]
@@ -108,17 +110,21 @@ dr_f = ['Biggest creator gathering in India', 'India’s first joint certificati
 def gvis(k):
     if k == 'CLIENTS':
         return '<div class="gv red"><div class="glg">' + ''.join(f'<img src="img/{p}" alt="">' for p in ['millipixel.png', 'skilllab.png', 'yellowstone.png', 'b_swiggy.png']) + '</div></div>'
+    if k == 'BOARD':
+        return '<div class="gv red"><div class="gav">' + ''.join(f'<img src="img/{a}.jpg" alt="">' for a in ['adv_shweta', 'adv_harjeet', 'adv_harpreet', 'adv_freddy', 'adv2_sindhu', 'adv2_djpatil', 'adv2_jules', 'adv2_angelica']) + '</div></div>'
     if k == 'PAGES':
         return '<div class="gv red"><div class="gav">' + ''.join(f'<img src="img/av_{a}.png" alt="">' for a in ['coe', 'zindagi', 'ladlee', 'litti', 'iip', 'upvibes', 'south']) + '</div></div>'
     return f'<div class="gv">{img(k)}</div>'
 GD = ['17 Nov 2026. 200+ creators with 148M+ combined reach took the Creators’ Sankalp, 135 signed MoUs, and Creator X was launched on stage. No influencer was paid to attend.',
       '8–12 Sep 2026. BBLUNT, Shopsy, upGrad, Aqualogica and Charmacy Milano: one brand a day, 24 hours per brief, and 2.14M views with zero paid media.',
       'Launched 20 May 2026. Students learn scripting, shooting, growth and brand deals, and IIP creators promote CU events and admissions on their own pages.',
+      'Launched on stage at Influencia 3.0. 12 weeks, 45 hours and 3 credits take a learner from a first post to a paid, compliant brand partnership. First batch in January 2027.',
       '10 engagements for 9 clients, including Millipixel, SkillLab, YellowStone, Swiggy and a Dubai-based company. Each project also becomes a live classroom case.',
       'Hallmark, Ripplr, Profile Lab, Niche Finder, SEO Terminal, Xperiia Pulse and the Creator Marathon platform, all designed and built at the CoE.',
       'Masterclasses by globally acclaimed experts, plus workshops and live projects: 5,000+ hours of training for 900+ students.',
       'Seven campus pages run by the CoE team, including zindagiatcu, carry every event and campaign to 1.5M+ views a month.',
-      '160+ creator MoUs signed in 2026, and a co-branded certification with Schbang arriving in 2027, a first for India.']
+      '160+ creator MoUs signed in 2026, and a co-branded certification with Schbang arriving in 2027, a first for India.',
+      '22 members from India, the USA, Europe and Africa, from companies such as Adobe, SAS, JPMorgan Chase and the Future of Privacy Forum. Quarterly meetings from March 2027.']
 gtiles = ''.join(f'<a class="gt" href="{h}" style="--d:{i}">{gvis(v)}<div class="gtx"><span class="gk">{k}</span><h3>{t}</h3><div class="gn">' + ''.join(f'<div><b>{num(a)}</b><small>{b}</small></div>' for a, b in st) + f'</div><p class="gd">{GD[i]}<span>View full section →</span></p></div></a>' for i, (v, k, t, st, h) in enumerate(gt))
 dst = lambda xs: '<div class="dst">' + ''.join(f'<div><b>{num(a)}</b><small>{b}</small></div>' for a, b in xs) + '</div>'
 dfs = lambda xs: '<ul class="dfs">' + ''.join(f'<li>★ {x}</li>' for x in xs) + '</ul>'
